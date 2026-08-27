@@ -1,0 +1,82 @@
+{
+  "landmarks": [
+    {
+      "id": "hassan_ii_mosque",
+      "scan_type": "Macro",
+      "landmark_name": "Hassan II Mosque",
+      "era_or_style": "Contemporary Moroccan / Neo-Moorish (completed 1993)",
+      "materials_detected": ["carved cedar wood", "marble", "granite", "zellige tilework", "titanium door plating"],
+      "historical_context": "Commissioned by King Hassan II and designed by French architect Michel Pinseau, this is the largest functioning mosque in Africa and home to the world's tallest minaret at 210 meters. Built partly on land reclaimed from the Atlantic Ocean, it fulfills a Quranic verse describing God's throne upon the water. Over 6,000 Moroccan artisans worked for years hand-crafting its zellige, carved stucco, and cedar ceilings.",
+      "persona": "The Royal Heritage Historian",
+      "quest_unlock_id": "quest_mosque_minaret",
+      "quest_prompt": "Look toward the minaret's retractable roof, find the small plaque describing the laser that points toward Mecca, then head to the Habous Quarter for your next discovery.",
+      "xp_awarded": 100,
+      "badge_unlocked": "Ocean Sentinel"
+    },
+    {
+      "id": "zellige_tile",
+      "scan_type": "Micro",
+      "landmark_name": "Zellige Mosaic Tilework",
+      "era_or_style": "Traditional Moroccan geometric craftsmanship (Marinid era origins, 14th century)",
+      "materials_detected": ["glazed terracotta", "hand-cut enamel tesserae", "lime mortar"],
+      "historical_context": "Zellige is created by hand-chiseling individually glazed terracotta tiles into small geometric pieces, then assembling them face-down into intricate mosaics, a technique passed down through generations of maalems (master craftsmen) in Fez. Each star, cross, and polygon shape is cut using a mizwaq (chisel-hammer) without any measuring template, relying purely on trained muscle memory.",
+      "persona": "The Traditional Artisan",
+      "quest_unlock_id": "quest_zellige_pattern",
+      "quest_prompt": "Count the number of points on the central star pattern you just scanned, then find a stucco (gebs) carving nearby to compare craftsmanship techniques.",
+      "xp_awarded": 50,
+      "badge_unlocked": "Habous Master"
+    },
+    {
+      "id": "cinema_rialto",
+      "scan_type": "Macro",
+      "landmark_name": "Cinéma Rialto",
+      "era_or_style": "Art Deco (opened 1930)",
+      "materials_detected": ["reinforced concrete", "stucco relief moulding", "neon signage"],
+      "historical_context": "Opened in 1930 during the French Protectorate era, the Rialto is one of Casablanca's finest surviving Art Deco cinemas, designed by architect Pierre Bousquet. Its symmetrical facade, geometric relief patterns, and grand marquee reflect the boulevard-cinema culture that flourished in downtown Casablanca throughout the 1930s and 40s, when the city was nicknamed a laboratory of modern urbanism.",
+      "persona": "The Art Deco Historian",
+      "quest_unlock_id": "quest_rialto_marquee",
+      "quest_prompt": "Spot the geometric sunburst motif above the entrance, then walk toward Boulevard Mohammed V to find another Art Deco facade.",
+      "xp_awarded": 75,
+      "badge_unlocked": "Art Deco Explorer"
+    },
+    {
+      "id": "sacre_coeur",
+      "scan_type": "Macro",
+      "landmark_name": "Cathédrale du Sacré-Cœur",
+      "era_or_style": "Neo-Gothic / Art Deco hybrid (completed 1930)",
+      "materials_detected": ["reinforced concrete", "stained glass", "cast stone tracery"],
+      "historical_context": "Designed by architect Paul Tournon and completed in 1930, this former Catholic cathedral blends Gothic verticality with Art Deco geometric simplicity, a hybrid style unique to French colonial-era Casablanca. Deconsecrated after Moroccan independence, it no longer holds religious services but stands as one of the city's most photographed landmarks, its twin spires and pale concrete facade visible from Parc de la Ligue Arabe.",
+      "persona": "The Art Deco Historian",
+      "quest_unlock_id": "quest_sacre_coeur_glass",
+      "quest_prompt": "Look up at the empty stained-glass window frames, then head into Parc de la Ligue Arabe to find your next quest marker.",
+      "xp_awarded": 75,
+      "badge_unlocked": "Art Deco Explorer"
+    },
+    {
+      "id": "stucco_gebs",
+      "scan_type": "Micro",
+      "landmark_name": "Carved Stucco (Gebs)",
+      "era_or_style": "Traditional Moroccan plasterwork craftsmanship",
+      "materials_detected": ["gypsum plaster", "hand-carved relief"],
+      "historical_context": "Gebs is carved by hand while the plaster is still wet, using small chisels to cut intricate arabesque and calligraphic patterns before the surface fully hardens, leaving no room for error or correction. This technique, found in madrasas and riads across Morocco, often takes master craftsmen years of apprenticeship to master, with motifs frequently referencing Quranic calligraphy and endless geometric interlace symbolizing the infinite nature of creation.",
+      "persona": "The Traditional Artisan",
+      "quest_unlock_id": "quest_gebs_calligraphy",
+      "quest_prompt": "Try to find a hidden word or phrase carved into the plasterwork, then look for cedar wood carvings nearby to compare.",
+      "xp_awarded": 50,
+      "badge_unlocked": "Habous Master"
+    },
+    {
+      "id": "cedar_wood",
+      "scan_type": "Micro",
+      "landmark_name": "Carved Cedar Wood (Arz)",
+      "era_or_style": "Traditional Moroccan woodworking craftsmanship",
+      "materials_detected": ["Atlas cedar wood", "hand-carved muqarnas relief"],
+      "historical_context": "Cedar sourced from Morocco's Middle Atlas Mountains has been used for centuries in ceilings, doors, and muqarnas (honeycomb vaulting) because of its resistance to insects and its rich, aromatic grain. Artisans in Fez and Marrakech hand-carve geometric and floral motifs into cedar panels using techniques largely unchanged since the Marinid dynasty, often taking months to complete a single ceiling.",
+      "persona": "The Traditional Artisan",
+      "quest_unlock_id": "quest_cedar_muqarnas",
+      "quest_prompt": "Look up for a honeycomb-shaped muqarnas ceiling nearby, then find a zellige wall panel to complete the craftsmanship trio.",
+      "xp_awarded": 50,
+      "badge_unlocked": "Habous Master"
+    }
+  ]
+}
