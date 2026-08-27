@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getServerDictionary } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/session";
 import { LANGUAGES } from "@/lib/types";
+import CamelMascot from "@/components/CamelMascot";
 import HeroBackgroundVideo from "@/components/HeroBackgroundVideo";
 import HeroEntrance from "@/components/HeroEntrance";
 import HowItWorks from "@/components/HowItWorks";
@@ -115,8 +116,29 @@ export default async function LandingPage() {
         </Reveal>
       </section>
 
-      <footer className="px-5 py-8 border-t border-border-strong text-center text-xs text-muted">
-        {t.footer}
+      <footer className="border-t border-border-strong">
+        <CamelMascot />
+        <div className="px-5 pb-8 flex flex-col items-center gap-2 text-center text-xs text-muted">
+          <p>{t.footer}</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <a href="mailto:contact@techermanos.org" className="hover:text-cobalt transition-colors">
+              contact@techermanos.org
+            </a>
+            <span className="opacity-40">·</span>
+            <a href="tel:0703285402" className="hover:text-cobalt transition-colors">
+              0703285402
+            </a>
+            <span className="opacity-40">·</span>
+            <a
+              href="https://techermanos.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-cobalt transition-colors"
+            >
+              techermanos.org
+            </a>
+          </div>
+        </div>
       </footer>
     </main>
   );
