@@ -1,0 +1,76 @@
+{
+  "scans": [
+    {
+      "landmark_id": "hassan_ii_mosque",
+      "language": "es",
+      "result": {
+        "scan_type": "Macro",
+        "landmark_name": "Mezquita Hassan II",
+        "confidence": 0.97,
+        "era_or_style": "Marroquí contemporáneo / neomorisco (terminada en 1993)",
+        "materials_detected": ["madera de cedro tallada", "mármol", "granito", "mosaicos de zellige", "puertas de titanio"],
+        "historical_context": "Encargada por el rey Hassan II y diseñada por el arquitecto francés Michel Pinseau, es la mezquita en funcionamiento más grande de África y alberga el minarete más alto del mundo, con 210 metros. Construida en parte sobre terreno ganado al océano Atlántico, cumple un versículo coránico que describe el trono de Dios sobre el agua. Más de 6.000 artesanos marroquíes trabajaron durante años tallando a mano su zellige, estuco y techos de cedro.",
+        "persona": "El Historiador del Patrimonio Real",
+        "narrative_script": "Bienvenido a la Mezquita Hassan II, una obra maestra que se alza sobre el océano Atlántico. Más de seis mil artesanos marroquíes trabajaron durante años para tallar a mano cada detalle de zellige, estuco y cedro que ves aquí. Su minarete, el más alto del mundo con 210 metros, guía a los fieles y a los visitantes por igual. Fíjate en cómo la piedra y el mar parecen fundirse en un mismo horizonte.",
+        "quest_unlock_id": "quest_mosque_minaret",
+        "quest_prompt": "Busca la placa junto al minarete que describe el rayo láser apuntando hacia La Meca, y luego dirígete al barrio de Habous para tu próximo descubrimiento.",
+        "xp_awarded": 100,
+        "badge_unlocked": "Centinela del Océano"
+      }
+    },
+    {
+      "landmark_id": "zellige_tile",
+      "language": "darija",
+      "result": {
+        "scan_type": "Micro",
+        "landmark_name": "الزليج",
+        "confidence": 0.95,
+        "era_or_style": "الصنعة المغربية التقليدية (أصلها من العهد المريني، القرن 14)",
+        "materials_detected": ["الطين المزجج", "قطع الزليج المقطوعة يدويًا", "الجير"],
+        "historical_context": "الزليج كيتصنع بيد المعلم اللي كيقطع الطوب المزجج بيدو، شي حتة شي حتة، بالمزواق، من غير ما يستعمل شي قالب. هاد الصنعة جاية من فاس من قرون، وكل شكل مثلث ولا نجمة كيتقاس بالخبرة ديال ليدين، ماشي بالمسطرة.",
+        "persona": "الصانع التقليدي",
+        "narrative_script": "شوف معايا هاد الزليج، هاد الصنعة ما هي غير فن، هي تاريخ كامل. المعلم كيقطع كل حتة بيدو بالمزواق، من غير ما يقيس بشي قالب، غير بالخبرة ديال ليدين اللي تعلمها من جدوده. هاد النجمة اللي شايفها فالوسط، كل جوج ديال الحيوط كيتلاقاو بالضبط، وهادشي كيتعمل من قرون هنا فالمغرب. مبروك عليك، دابا فهمتي شنو كاين ورا هاد الفن.",
+        "quest_unlock_id": "quest_zellige_pattern",
+        "quest_prompt": "عد النقط ديال النجمة اللي فالنص، ومن بعد قلب على شي نقشة ديال الجبس باش تقارن بين الصنايع.",
+        "xp_awarded": 50,
+        "badge_unlocked": "معلم الحبوس"
+      }
+    },
+    {
+      "landmark_id": "hassan_ii_mosque",
+      "language": "en",
+      "result": {
+        "scan_type": "Macro",
+        "landmark_name": "Hassan II Mosque",
+        "confidence": 0.97,
+        "era_or_style": "Contemporary Moroccan / Neo-Moorish (completed 1993)",
+        "materials_detected": ["carved cedar wood", "marble", "granite", "zellige tilework", "titanium door plating"],
+        "historical_context": "Commissioned by King Hassan II and designed by French architect Michel Pinseau, this is the largest functioning mosque in Africa and home to the world's tallest minaret at 210 meters. Built partly on land reclaimed from the Atlantic Ocean, it fulfills a Quranic verse describing God's throne upon the water. Over 6,000 Moroccan artisans worked for years hand-crafting its zellige, carved stucco, and cedar ceilings.",
+        "persona": "The Royal Heritage Historian",
+        "narrative_script": "Welcome to the Hassan II Mosque, a masterpiece rising straight out of the Atlantic Ocean. Over six thousand Moroccan artisans spent years hand-carving every piece of zellige, stucco, and cedar you see around you. Its minaret, the tallest in the world at two hundred ten meters, guides worshippers and visitors alike. Notice how the stone and the sea seem to blend into one shared horizon.",
+        "quest_unlock_id": "quest_mosque_minaret",
+        "quest_prompt": "Look toward the minaret's retractable roof, find the small plaque describing the laser that points toward Mecca, then head to the Habous Quarter for your next discovery.",
+        "xp_awarded": 100,
+        "badge_unlocked": "Ocean Sentinel"
+      }
+    },
+    {
+      "landmark_id": "zellige_tile",
+      "language": "en",
+      "result": {
+        "scan_type": "Micro",
+        "landmark_name": "Zellige Mosaic Tilework",
+        "confidence": 0.95,
+        "era_or_style": "Traditional Moroccan geometric craftsmanship (Marinid era origins, 14th century)",
+        "materials_detected": ["glazed terracotta", "hand-cut enamel tesserae", "lime mortar"],
+        "historical_context": "Zellige is created by hand-chiseling individually glazed terracotta tiles into small geometric pieces, then assembling them face-down into intricate mosaics, a technique passed down through generations of maalems in Fez. Each star, cross, and polygon shape is cut using a mizwaq without any measuring template, relying purely on trained muscle memory.",
+        "persona": "The Traditional Artisan",
+        "narrative_script": "Take a close look at this zellige. Each tiny piece was chiseled by hand by a master craftsman using nothing but a small hammer-chisel called a mizwaq. No ruler, no template, just decades of trained muscle memory passed down from his own teacher in Fez. Notice how every point of this star meets its neighbor perfectly. This exact technique has barely changed in seven hundred years.",
+        "quest_unlock_id": "quest_zellige_pattern",
+        "quest_prompt": "Count the number of points on the central star pattern you just scanned, then find a stucco carving nearby to compare craftsmanship techniques.",
+        "xp_awarded": 50,
+        "badge_unlocked": "Habous Master"
+      }
+    }
+  ]
+}
