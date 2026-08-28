@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StarRating from "@/components/StarRating";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 
@@ -19,6 +20,7 @@ export default async function StaysPage() {
       amenities: true,
       photoUrl: true,
       host: { select: { displayName: true } },
+      reviews: { select: { rating: true } },
     },
   });
 
@@ -50,6 +52,12 @@ export default async function StaysPage() {
                 </p>
               </div>
               <p className="text-sm text-foreground/90 line-clamp-2">{stay.description}</p>
+              {stay.reviews.length > 0 && (
+                <div className="flex items-center gap-1.5 text-xs text-muted">
+                  <StarRating value={stay.reviews.reduce((s, r) => s + r.rating, 0) / stay.reviews.length} />
+                  ({stay.reviews.length})
+                </div>
+              )}
               <div className="flex items-center justify-between mt-auto">
                 <span className="text-sm text-saffron font-medium">
                   {stay.pricePerNight} {stay.currency} {t.staysPage.perNight}
