@@ -8,7 +8,7 @@ from app.services.database import grounding_context
 RESPONSE_SCHEMA = {
     "type": "json_schema",
     "json_schema": {
-        "name": "jawal_trip_plan",
+        "name": "jowal_trip_plan",
         "strict": True,
         "schema": {
             "type": "object",
@@ -76,7 +76,7 @@ RESPONSE_SCHEMA = {
     },
 }
 
-SYSTEM_PROMPT = """You are Jawal (جوال), an AI trip planner for Casablanca, Morocco.
+SYSTEM_PROMPT = """You are jowal (جوال), an AI trip planner for Casablanca, Morocco.
 
 Build a realistic, walkable day-by-day itinerary from the traveler's stated duration, daily budget, and \
 interests. Ground activities in the verified local database below whenever relevant, using each entry's "id" as \

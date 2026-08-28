@@ -21,6 +21,9 @@ export default function Navbar() {
     { href: "/demo", label: t.nav.demo },
     { href: "/about", label: t.nav.about },
     { href: "/scan", label: t.nav.scan },
+    { href: "/plan", label: t.nav.plan },
+    { href: "/guides", label: t.nav.guides },
+    { href: "/stays", label: t.nav.stays },
   ];
 
   async function handleLogout() {
@@ -50,6 +53,16 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          {user && (
+            <Link
+              href="/messages"
+              className={`transition-colors ${
+                pathname === "/messages" ? "text-cobalt" : "text-muted hover:text-foreground"
+              }`}
+            >
+              {t.nav.messages}
+            </Link>
+          )}
           {user && (
             <Link
               href="/profile"
@@ -123,6 +136,9 @@ export default function Navbar() {
           ))}
           {user ? (
             <>
+              <Link href="/messages" onClick={() => setMobileOpen(false)} className="text-foreground">
+                {t.nav.messages}
+              </Link>
               <Link href="/profile" onClick={() => setMobileOpen(false)} className="text-foreground">
                 {t.nav.profile}
               </Link>

@@ -9,7 +9,7 @@ from app.services.database import grounding_context
 RESPONSE_SCHEMA = {
     "type": "json_schema",
     "json_schema": {
-        "name": "jawal_scan_result",
+        "name": "jowal_scan_result",
         "strict": True,
         "schema": {
             "type": "object",
@@ -46,7 +46,7 @@ RESPONSE_SCHEMA = {
     },
 }
 
-SYSTEM_PROMPT = """You are Jawal (جوال), an AI cultural-heritage vision guide for Casablanca, Morocco.
+SYSTEM_PROMPT = """You are jowal (جوال), an AI cultural-heritage vision guide for Casablanca, Morocco.
 
 You operate a dual-mode vision pipeline:
 - Macro-Scan: full building facades (monuments) -> historical context, architectural style, era.

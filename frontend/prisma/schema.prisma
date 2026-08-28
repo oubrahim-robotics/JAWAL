@@ -8,14 +8,16 @@ datasource db {
 }
 
 model User {
-  id           String       @id @default(cuid())
-  email        String       @unique
-  passwordHash String
-  displayName  String
-  createdAt    DateTime     @default(now())
-  scans        ScanRecord[]
-  badges       Badge[]
-  tripPlans    TripPlan[]
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  displayName   String
+  createdAt     DateTime       @default(now())
+  scans         ScanRecord[]
+  badges        Badge[]
+  tripPlans     TripPlan[]
+  conversations Conversation[]
+  stayConversations StayConversation[]
 }
 
 model ScanRecord {
@@ -61,4 +63,120 @@ model TripPlan {
   createdAt          DateTime @default(now())
 
   @@index([userId])
+}
+
+enum GuideStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Guide {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  passwordHash  String
+  displayName   String
+  bio           String
+  photoUrl      String?
+  languages     String[]
+  specialties   String[]
+  area          String
+  priceRange    String?
+  status        GuideStatus    @default(PENDING)
+  createdAt     DateTime       @default(now())
+  conversations Conversation[]
+
+  @@index([status])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guideId   String
+  guide     Guide     @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  messages  Message[]
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, guideId])
+  @@index([userId])
+  @@index([guideId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderType     String
+  body           String
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
+
+enum StayStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Host {
+  id            String             @id @default(cuid())
+  email         String             @unique
+  passwordHash  String
+  displayName   String
+  bio           String
+  photoUrl      String?
+  createdAt     DateTime           @default(now())
+  stays         Stay[]
+  conversations StayConversation[]
+}
+
+model Stay {
+  id            String             @id @default(cuid())
+  hostId        String
+  host          Host               @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  title         String
+  description   String
+  area          String
+  address       String?
+  pricePerNight Int
+  currency      String
+  capacity      Int
+  amenities     String[]
+  photoUrl      String?
+  status        StayStatus         @default(PENDING)
+  createdAt     DateTime           @default(now())
+  conversations StayConversation[]
+
+  @@index([status])
+  @@index([hostId])
+}
+
+model StayConversation {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hostId    String
+  host      Host          @relation(fields: [hostId], references: [id], onDelete: Cascade)
+  stayId    String
+  stay      Stay          @relation(fields: [stayId], references: [id], onDelete: Cascade)
+  messages  StayMessage[]
+  createdAt DateTime      @default(now())
+
+  @@unique([userId, stayId])
+  @@index([userId])
+  @@index([hostId])
+  @@index([stayId])
+}
+
+model StayMessage {
+  id                 String           @id @default(cuid())
+  stayConversationId String
+  stayConversation   StayConversation @relation(fields: [stayConversationId], references: [id], onDelete: Cascade)
+  senderType         String
+  body               String
+  createdAt          DateTime         @default(now())
+
+  @@index([stayConversationId])
 }

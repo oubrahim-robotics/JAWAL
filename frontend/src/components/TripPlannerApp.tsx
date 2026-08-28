@@ -1,0 +1,241 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import LanguageSelector from "@/components/LanguageSelector";
+import { generateTripPlan } from "@/lib/api";
+import { saveTripPlan } from "@/lib/accountApi";
+import { INTERESTS, Interest, LanguageCode, TripPlanResult } from "@/lib/types";
+import { useLocale } from "./LocaleProvider";
+
+type ViewState = "form" | "loading" | "result" | "error";
+
+const CURRENCIES = ["MAD", "EUR", "USD"];
+
+const fade = {
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -10 },
+  transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const },
+};
+
+export default function TripPlannerApp() {
+  const { dict: t } = useLocale();
+  const [view, setView] = useState<ViewState>("form");
+  const [language, setLanguage] = useState<LanguageCode>("en");
+  const [days, setDays] = useState(3);
+  const [dailyBudget, setDailyBudget] = useState(500);
+  const [currency, setCurrency] = useState("MAD");
+  const [interests, setInterests] = useState<Interest[]>([]);
+  const [result, setResult] = useState<TripPlanResult | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  function toggleInterest(interest: Interest) {
+    setInterests((prev) => (prev.includes(interest) ? prev.filter((i) => i !== interest) : [...prev, interest]));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setView("loading");
+    setErrorMessage(null);
+    try {
+      const plan = await generateTripPlan({ days, dailyBudget, currency, interests, language });
+      setResult(plan);
+      setView("result");
+      try {
+        await saveTripPlan({
+          destination: plan.destination,
+          days,
+          dailyBudget,
+          currency,
+          interests,
+          language,
+          totalEstimatedCost: plan.total_estimated_cost,
+          budgetNote: plan.budget_note,
+          itinerary: plan,
+        });
+        setSaved(true);
+      } catch {
+        setSaved(false);
+      }
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : t.planner.genericError);
+      setView("error");
+    }
+  }
+
+  function resetForm() {
+    setResult(null);
+    setSaved(false);
+    setErrorMessage(null);
+    setView("form");
+  }
+
+  return (
+    <main className="flex-1 flex flex-col items-center px-5 py-10 gap-8 zellige-pattern">
+      <AnimatePresence mode="wait">
+        {view === "result" && result ? (
+          <motion.div key="result" {...fade} className="w-full flex justify-center">
+            <div className="w-full max-w-2xl flex flex-col gap-6">
+              <div className="text-center">
+                <p className="eyebrow text-cobalt text-sm mb-1">{t.planner.resultKicker}</p>
+                <h1 className="font-display text-2xl">{result.destination}</h1>
+                <p className="text-sm text-muted mt-1">
+                  {t.planner.totalLabel}: {result.total_estimated_cost} {result.currency}
+                </p>
+                <p className="text-xs text-muted mt-1">{result.budget_note}</p>
+                {saved && <p className="text-xs text-saffron mt-2">✓ {t.planner.savedNote}</p>}
+              </div>
+
+              <div className="flex flex-col gap-5">
+                {result.days.map((day) => (
+                  <div key={day.day_number} className="border border-border-strong bg-surface p-5">
+                    <div className="flex items-center justify-between mb-3 gap-3">
+                      <p className="font-display text-lg">
+                        {t.planner.dayLabel} {day.day_number} · {day.theme}
+                      </p>
+                      <span className="text-sm text-saffron shrink-0">
+                        {day.day_total_cost} {result.currency}
+                      </span>
+                    </div>
+                    <div className="border-t border-border">
+                      {day.blocks.map((block, i) => (
+                        <div key={i} className="flex gap-4 border-b border-border py-3">
+                          <span className="text-xs text-muted shrink-0 w-14">{block.time}</span>
+                          <div className="flex-1">
+                            <p className="text-sm font-medium">{block.title}</p>
+                            <p className="text-xs text-muted mt-0.5">{block.description}</p>
+                          </div>
+                          <span className="text-xs text-muted shrink-0">
+                            {block.estimated_cost} {result.currency}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                onClick={resetForm}
+                className="border border-border-strong py-3 text-sm font-medium hover:bg-border-strong hover:text-surface transition-colors"
+              >
+                {t.planner.planAgain}
+              </button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div key={view} {...fade} className="w-full flex flex-col items-center gap-6">
+            <div className="w-full max-w-sm text-center">
+              <p className="eyebrow text-cobalt text-sm mb-1">{t.planner.kicker}</p>
+              <h1 className="font-display text-2xl leading-tight">
+                {t.planner.titlePrefix} <em className="not-italic text-cobalt">{t.planner.titleEmphasis}</em>{" "}
+                {t.planner.titleSuffix}
+              </h1>
+              <p className="text-sm text-muted mt-3">{t.planner.body}</p>
+            </div>
+
+            {view === "form" && (
+              <form onSubmit={handleSubmit} className="w-full max-w-sm flex flex-col gap-5">
+                <LanguageSelector value={language} onChange={setLanguage} />
+
+                <label className="flex flex-col gap-1 text-sm">
+                  {t.planner.daysLabel}
+                  <input
+                    type="number"
+                    min={1}
+                    max={14}
+                    required
+                    value={days}
+                    onChange={(e) => setDays(Number(e.target.value))}
+                    className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+                  />
+                </label>
+
+                <div className="flex gap-3">
+                  <label className="flex flex-1 flex-col gap-1 text-sm">
+                    {t.planner.budgetLabel}
+                    <input
+                      type="number"
+                      min={0}
+                      required
+                      value={dailyBudget}
+                      onChange={(e) => setDailyBudget(Number(e.target.value))}
+                      className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+                    />
+                  </label>
+                  <div className="flex flex-col gap-1 text-sm">
+                    {t.planner.currencyLabel}
+                    <div className="flex gap-1.5">
+                      {CURRENCIES.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() => setCurrency(c)}
+                          className={`px-3 py-2 text-xs font-medium border transition-colors ${
+                            currency === c
+                              ? "bg-cobalt text-surface border-cobalt"
+                              : "bg-surface text-muted border-border"
+                          }`}
+                        >
+                          {c}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2 text-sm">
+                  {t.planner.interestsLabel}
+                  <div className="flex flex-wrap gap-1.5">
+                    {INTERESTS.map((interest) => (
+                      <button
+                        key={interest}
+                        type="button"
+                        onClick={() => toggleInterest(interest)}
+                        className={`px-3 py-1.5 text-xs font-medium border transition-colors ${
+                          interests.includes(interest)
+                            ? "bg-cobalt text-surface border-cobalt"
+                            : "bg-surface text-muted border-border"
+                        }`}
+                      >
+                        {t.planner.interests[interest]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  className="mt-1 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt transition-colors"
+                >
+                  {t.planner.submit}
+                </button>
+              </form>
+            )}
+
+            {view === "loading" && (
+              <div className="flex flex-col items-center gap-4 py-16">
+                <div className="h-10 w-10 rounded-full border-2 border-cobalt border-t-transparent animate-spin" />
+                <p className="eyebrow text-sm text-muted">{t.planner.submitting}</p>
+              </div>
+            )}
+
+            {view === "error" && (
+              <div className="w-full max-w-sm flex flex-col items-center gap-4 border border-dashed border-brick px-4 py-6 text-center">
+                <p className="text-sm text-brick">{errorMessage}</p>
+                <button
+                  onClick={resetForm}
+                  className="border border-border-strong px-5 py-2 text-sm font-medium hover:bg-border-strong hover:text-surface transition-colors"
+                >
+                  {t.planner.planAgain}
+                </button>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}

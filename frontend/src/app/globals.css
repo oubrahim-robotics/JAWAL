@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette pulled from the Jawal logo: brush-red "ج", Moroccan flag green star, black wordmark */
+  /* Palette pulled from the jowal logo: brush-red "ج", Moroccan flag green star, black wordmark */
   --background: #f5efe0;
   --surface: #fdfaf2;
   --surface-raised: #ffffff;

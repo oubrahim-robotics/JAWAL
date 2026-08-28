@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Jawal (جوال)",
-    short_name: "Jawal",
-    description: "Your travel companion for Casablanca — scan a monument or a craft detail and hear its story, in your language.",
+    name: "jowal (جوال)",
+    short_name: "jowal",
+    description: "Your travel companion for Casablanca: scan a monument or a craft detail and hear its story, in your language.",
     start_url: "/",
     display: "standalone",
     background_color: "#f5efe0",

@@ -1,6 +1,6 @@
-# Jawal (جوال)
+# jowal (جوال)
 
-_Formerly ATHAR. This repo is being rebuilt into Jawal, a broader smart-tourism travel companion — the scanning/narration feature below is now Jawal's "Digital Guide" pillar; more pillars (AI trip planner, local guide directory, homestay directory, trust scores) are being added incrementally._
+_Formerly ATHAR. This repo is being rebuilt into jowal, a broader smart-tourism travel companion — the scanning/narration feature below is now jowal's "Digital Guide" pillar; more pillars (AI trip planner, local guide directory, homestay directory, trust scores) are being added incrementally._
 
 AI-powered PWA that turns a phone camera into a cultural lens for Casablanca's heritage: dual-mode vision (Macro monuments / Micro craftsmanship), multilingual AI narration, gamified quests, and real user accounts.
 

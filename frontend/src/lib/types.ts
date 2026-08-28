@@ -120,3 +120,110 @@ export interface TripPlanDTO {
   itinerary: TripPlanResult;
   createdAt: string;
 }
+
+export type GuideStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export interface PublicGuideDTO {
+  id: string;
+  displayName: string;
+  bio: string;
+  photoUrl: string | null;
+  languages: string[];
+  specialties: string[];
+  area: string;
+  priceRange: string | null;
+}
+
+export interface GuideProfile extends PublicGuideDTO {
+  email: string;
+  status: GuideStatus;
+}
+
+export interface AdminGuideDTO extends GuideProfile {
+  createdAt: string;
+}
+
+export interface MessageDTO {
+  id: string;
+  conversationId: string;
+  senderType: "user" | "guide";
+  body: string;
+  createdAt: string;
+}
+
+export interface TouristConversationDTO {
+  id: string;
+  guide: { id: string; displayName: string; photoUrl: string | null };
+  lastMessage: MessageDTO | null;
+}
+
+export interface GuideConversationDTO {
+  id: string;
+  user: { id: string; displayName: string };
+  lastMessage: MessageDTO | null;
+}
+
+export type StayStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export interface PublicStayDTO {
+  id: string;
+  title: string;
+  description: string;
+  area: string;
+  address?: string | null;
+  pricePerNight: number;
+  currency: string;
+  capacity: number;
+  amenities: string[];
+  photoUrl: string | null;
+  host: { displayName: string };
+}
+
+export interface HostStayDTO {
+  id: string;
+  hostId: string;
+  title: string;
+  description: string;
+  area: string;
+  address: string | null;
+  pricePerNight: number;
+  currency: string;
+  capacity: number;
+  amenities: string[];
+  photoUrl: string | null;
+  status: StayStatus;
+  createdAt: string;
+}
+
+export interface AdminStayDTO extends HostStayDTO {
+  host: { displayName: string; email: string };
+}
+
+export interface HostProfile {
+  id: string;
+  email: string;
+  displayName: string;
+  bio: string;
+  photoUrl: string | null;
+}
+
+export interface StayMessageDTO {
+  id: string;
+  stayConversationId: string;
+  senderType: "user" | "host";
+  body: string;
+  createdAt: string;
+}
+
+export interface TouristStayConversationDTO {
+  id: string;
+  stay: { id: string; title: string; photoUrl: string | null };
+  lastMessage: StayMessageDTO | null;
+}
+
+export interface HostConversationDTO {
+  id: string;
+  user: { id: string; displayName: string };
+  stay: { id: string; title: string };
+  lastMessage: StayMessageDTO | null;
+}

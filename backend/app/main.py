@@ -10,7 +10,7 @@ DEMO_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
 settings = get_settings()
 
-app = FastAPI(title="Jawal API", description="AI-powered cultural heritage vision & storytelling API", version="0.1.0")
+app = FastAPI(title="jowal API", description="AI-powered cultural heritage vision & storytelling API", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -30,4 +30,4 @@ app.mount("/demo-audio", StaticFiles(directory=DEMO_AUDIO_DIR), name="demo-audio
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "Jawal API"}
+    return {"status": "ok", "service": "jowal API"}

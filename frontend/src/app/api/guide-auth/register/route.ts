@@ -1,0 +1,55 @@
+import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
+import { prisma } from "@/lib/prisma";
+import { createGuideSessionToken, guideSessionCookieOptions, GUIDE_SESSION_COOKIE_NAME, hashPassword } from "@/lib/guideAuth";
+
+export async function POST(request: Request) {
+  const body = await request.json().catch(() => null);
+  const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+  const password = typeof body?.password === "string" ? body.password : "";
+  const displayName = typeof body?.displayName === "string" ? body.displayName.trim() : "";
+  const bio = typeof body?.bio === "string" ? body.bio.trim() : "";
+  const area = typeof body?.area === "string" ? body.area.trim() : "";
+  const languages = Array.isArray(body?.languages) ? body.languages.filter((l: unknown) => typeof l === "string") : [];
+  const specialties = Array.isArray(body?.specialties) ? body.specialties.filter((s: unknown) => typeof s === "string") : [];
+  const priceRange = typeof body?.priceRange === "string" ? body.priceRange.trim() : null;
+
+  if (!email || !email.includes("@")) {
+    return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
+  }
+  if (password.length < 8) {
+    return NextResponse.json({ error: "Password must be at least 8 characters." }, { status: 400 });
+  }
+  if (!displayName || !bio || !area) {
+    return NextResponse.json({ error: "Name, bio, and area are required." }, { status: 400 });
+  }
+
+  const existing = await prisma.guide.findUnique({ where: { email } });
+  if (existing) {
+    return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
+  }
+
+  const passwordHash = await hashPassword(password);
+  const guide = await prisma.guide.create({
+    data: { email, passwordHash, displayName, bio, area, languages, specialties, priceRange },
+  });
+
+  const token = await createGuideSessionToken(guide.id);
+  const cookieStore = await cookies();
+  cookieStore.set(GUIDE_SESSION_COOKIE_NAME, token, guideSessionCookieOptions());
+
+  return NextResponse.json({
+    guide: {
+      id: guide.id,
+      email: guide.email,
+      displayName: guide.displayName,
+      bio: guide.bio,
+      photoUrl: guide.photoUrl,
+      languages: guide.languages,
+      specialties: guide.specialties,
+      area: guide.area,
+      priceRange: guide.priceRange,
+      status: guide.status,
+    },
+  });
+}

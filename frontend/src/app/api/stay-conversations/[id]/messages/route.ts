@@ -1,0 +1,56 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { getCurrentHostId } from "@/lib/hostSession";
+import { getCurrentUserId } from "@/lib/session";
+
+async function resolveViewer(stayConversationId: string) {
+  const conversation = await prisma.stayConversation.findUnique({ where: { id: stayConversationId } });
+  if (!conversation) return null;
+
+  const userId = await getCurrentUserId();
+  if (userId && userId === conversation.userId) {
+    return { conversation, senderType: "user" as const };
+  }
+
+  const hostId = await getCurrentHostId();
+  if (hostId && hostId === conversation.hostId) {
+    return { conversation, senderType: "host" as const };
+  }
+
+  return null;
+}
+
+export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const viewer = await resolveViewer(id);
+  if (!viewer) {
+    return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  }
+
+  const messages = await prisma.stayMessage.findMany({
+    where: { stayConversationId: id },
+    orderBy: { createdAt: "asc" },
+  });
+
+  return NextResponse.json({ messages, viewerType: viewer.senderType });
+}
+
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const viewer = await resolveViewer(id);
+  if (!viewer) {
+    return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const text = typeof body?.body === "string" ? body.body.trim() : "";
+  if (!text) {
+    return NextResponse.json({ error: "Message body is required." }, { status: 400 });
+  }
+
+  const message = await prisma.stayMessage.create({
+    data: { stayConversationId: id, senderType: viewer.senderType, body: text },
+  });
+
+  return NextResponse.json({ message });
+}

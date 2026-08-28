@@ -16,6 +16,12 @@ export default async function ProfilePage() {
     take: 30,
   });
 
+  const tripPlans = await prisma.tripPlan.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    take: 20,
+  });
+
   const { level, progress, nextLevelXp } = levelForXp(user.xp);
 
   return (
@@ -80,6 +86,32 @@ export default async function ProfilePage() {
                   </p>
                 </div>
                 <span className="text-sm text-saffron font-medium shrink-0">+{scan.xpAwarded} XP</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="w-full max-w-2xl">
+        <p className="eyebrow text-cobalt text-sm mb-4">{t.profile.myTripsHeading}</p>
+        {tripPlans.length === 0 ? (
+          <p className="text-sm text-muted">{t.profile.noTrips}</p>
+        ) : (
+          <div className="border-t border-border-strong">
+            {tripPlans.map((trip) => (
+              <div
+                key={trip.id}
+                className="flex items-center justify-between border-b border-border py-3.5"
+              >
+                <div>
+                  <p className="font-display text-sm">{trip.destination}</p>
+                  <p className="text-xs text-muted">
+                    {trip.days} {t.planner.dayLabel.toLowerCase()} · {trip.language}
+                  </p>
+                </div>
+                <span className="text-sm text-saffron font-medium shrink-0">
+                  {trip.totalEstimatedCost} {trip.currency}
+                </span>
               </div>
             ))}
           </div>
