@@ -312,6 +312,17 @@ const ar: Dictionary = {
     saveChanges: "حفظ التغييرات",
     noConversations: "لا توجد رسائل بعد.",
   },
+  reviews: {
+    heading: "التقييمات",
+    noReviews: "لا توجد تقييمات بعد.",
+    leaveReview: "أضف تقييمًا",
+    ratingLabel: "تقييمك",
+    commentLabel: "تعليق (اختياري)",
+    submit: "إرسال التقييم",
+    submitting: "جارٍ الإرسال…",
+    updated: "تم حفظ تقييمك.",
+    signInToReview: "سجّل الدخول لإضافة تقييم",
+  },
   about: {
     kicker: "عن المشروع",
     titlePrefix: "أدلة التراث ",

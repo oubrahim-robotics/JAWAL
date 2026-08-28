@@ -312,6 +312,17 @@ const es: Dictionary = {
     saveChanges: "Guardar cambios",
     noConversations: "Aún no hay mensajes.",
   },
+  reviews: {
+    heading: "Reseñas",
+    noReviews: "Aún no hay reseñas.",
+    leaveReview: "Dejar una reseña",
+    ratingLabel: "Tu calificación",
+    commentLabel: "Comentario (opcional)",
+    submit: "Enviar reseña",
+    submitting: "Enviando…",
+    updated: "Tu reseña ha sido guardada.",
+    signInToReview: "Inicia sesión para dejar una reseña",
+  },
   about: {
     kicker: "Sobre el proyecto",
     titlePrefix: "Las guías del patrimonio se quedaron ",

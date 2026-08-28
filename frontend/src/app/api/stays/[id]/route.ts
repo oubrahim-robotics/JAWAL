@@ -18,6 +18,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       photoUrl: true,
       status: true,
       host: { select: { displayName: true } },
+      reviews: { select: { rating: true } },
     },
   });
 
@@ -25,5 +26,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Stay not found." }, { status: 404 });
   }
 
-  return NextResponse.json({ stay });
+  const { reviews, ...rest } = stay;
+  return NextResponse.json({
+    stay: {
+      ...rest,
+      reviewCount: reviews.length,
+      averageRating: reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null,
+    },
+  });
 }

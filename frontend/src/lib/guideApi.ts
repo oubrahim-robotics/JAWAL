@@ -4,6 +4,7 @@ import {
   GuideProfile,
   MessageDTO,
   PublicGuideDTO,
+  ReviewsResponse,
   TouristConversationDTO,
 } from "./types";
 
@@ -112,6 +113,20 @@ export async function sendMessage(conversationId: string, body: string): Promise
   });
   const data = await parseJsonOrThrow(res);
   return data.message;
+}
+
+export async function fetchGuideReviews(guideId: string): Promise<ReviewsResponse> {
+  const res = await fetch(`/api/guides/${guideId}/reviews`);
+  return parseJsonOrThrow(res);
+}
+
+export async function submitGuideReview(guideId: string, rating: number, comment: string): Promise<void> {
+  const res = await fetch(`/api/guides/${guideId}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ rating, comment }),
+  });
+  await parseJsonOrThrow(res);
 }
 
 export async function fetchAdminGuides(): Promise<AdminGuideDTO[]> {

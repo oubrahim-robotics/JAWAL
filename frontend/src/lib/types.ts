@@ -132,6 +132,8 @@ export interface PublicGuideDTO {
   specialties: string[];
   area: string;
   priceRange: string | null;
+  averageRating: number | null;
+  reviewCount: number;
 }
 
 export interface GuideProfile extends PublicGuideDTO {
@@ -177,6 +179,8 @@ export interface PublicStayDTO {
   amenities: string[];
   photoUrl: string | null;
   host: { displayName: string };
+  averageRating: number | null;
+  reviewCount: number;
 }
 
 export interface HostStayDTO {
@@ -226,4 +230,18 @@ export interface HostConversationDTO {
   user: { id: string; displayName: string };
   stay: { id: string; title: string };
   lastMessage: StayMessageDTO | null;
+}
+
+export interface ReviewDTO {
+  id: string;
+  rating: number;
+  comment: string | null;
+  createdAt: string;
+  reviewerName: string;
+}
+
+export interface ReviewsResponse {
+  reviews: ReviewDTO[];
+  average: number | null;
+  count: number;
 }

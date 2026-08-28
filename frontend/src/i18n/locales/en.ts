@@ -310,6 +310,17 @@ const en = {
     saveChanges: "Save changes",
     noConversations: "No messages yet.",
   },
+  reviews: {
+    heading: "Reviews",
+    noReviews: "No reviews yet.",
+    leaveReview: "Leave a review",
+    ratingLabel: "Your rating",
+    commentLabel: "Comment (optional)",
+    submit: "Submit review",
+    submitting: "Submitting…",
+    updated: "Your review has been saved.",
+    signInToReview: "Sign in to leave a review",
+  },
   about: {
     kicker: "About the project",
     titlePrefix: "Heritage guides went ",

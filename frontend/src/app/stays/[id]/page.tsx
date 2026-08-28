@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MessageHostButton from "@/components/MessageHostButton";
+import ReviewSection from "@/components/ReviewSection";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 
@@ -77,6 +78,10 @@ export default async function StayDetailPage({ params }: { params: Promise<{ id:
         </div>
 
         <MessageHostButton stayId={stay.id} />
+      </section>
+
+      <section className="w-full max-w-xl">
+        <ReviewSection kind="stay" targetId={stay.id} />
       </section>
     </main>
   );

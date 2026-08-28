@@ -14,7 +14,15 @@ export async function GET() {
       specialties: true,
       area: true,
       priceRange: true,
+      reviews: { select: { rating: true } },
     },
   });
-  return NextResponse.json({ guides });
+
+  return NextResponse.json({
+    guides: guides.map(({ reviews, ...g }) => ({
+      ...g,
+      reviewCount: reviews.length,
+      averageRating: reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null,
+    })),
+  });
 }

@@ -312,6 +312,17 @@ const de: Dictionary = {
     saveChanges: "Änderungen speichern",
     noConversations: "Noch keine Nachrichten.",
   },
+  reviews: {
+    heading: "Bewertungen",
+    noReviews: "Noch keine Bewertungen.",
+    leaveReview: "Bewertung abgeben",
+    ratingLabel: "Deine Bewertung",
+    commentLabel: "Kommentar (optional)",
+    submit: "Bewertung senden",
+    submitting: "Wird gesendet…",
+    updated: "Deine Bewertung wurde gespeichert.",
+    signInToReview: "Melde dich an, um eine Bewertung abzugeben",
+  },
   about: {
     kicker: "Über das Projekt",
     titlePrefix: "Reiseführer zum Kulturerbe sind ",

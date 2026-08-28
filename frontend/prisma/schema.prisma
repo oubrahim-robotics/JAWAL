@@ -18,6 +18,8 @@ model User {
   tripPlans     TripPlan[]
   conversations Conversation[]
   stayConversations StayConversation[]
+  guideReviews  GuideReview[]
+  stayReviews   StayReview[]
 }
 
 model ScanRecord {
@@ -85,6 +87,7 @@ model Guide {
   status        GuideStatus    @default(PENDING)
   createdAt     DateTime       @default(now())
   conversations Conversation[]
+  reviews       GuideReview[]
 
   @@index([status])
 }
@@ -148,6 +151,7 @@ model Stay {
   status        StayStatus         @default(PENDING)
   createdAt     DateTime           @default(now())
   conversations StayConversation[]
+  reviews       StayReview[]
 
   @@index([status])
   @@index([hostId])
@@ -179,4 +183,32 @@ model StayMessage {
   createdAt          DateTime         @default(now())
 
   @@index([stayConversationId])
+}
+
+model GuideReview {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guideId   String
+  guide     Guide    @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, guideId])
+  @@index([guideId])
+}
+
+model StayReview {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stayId    String
+  stay      Stay     @relation(fields: [stayId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, stayId])
+  @@index([stayId])
 }

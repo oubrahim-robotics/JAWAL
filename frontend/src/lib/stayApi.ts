@@ -4,6 +4,7 @@ import {
   HostProfile,
   HostStayDTO,
   PublicStayDTO,
+  ReviewsResponse,
   StayMessageDTO,
   TouristStayConversationDTO,
 } from "./types";
@@ -149,6 +150,20 @@ export async function sendStayMessage(conversationId: string, body: string): Pro
   });
   const data = await parseJsonOrThrow(res);
   return data.message;
+}
+
+export async function fetchStayReviews(stayId: string): Promise<ReviewsResponse> {
+  const res = await fetch(`/api/stays/${stayId}/reviews`);
+  return parseJsonOrThrow(res);
+}
+
+export async function submitStayReview(stayId: string, rating: number, comment: string): Promise<void> {
+  const res = await fetch(`/api/stays/${stayId}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ rating, comment }),
+  });
+  await parseJsonOrThrow(res);
 }
 
 export async function fetchAdminStays(): Promise<AdminStayDTO[]> {

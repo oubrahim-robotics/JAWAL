@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StarRating from "@/components/StarRating";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 
@@ -17,6 +18,7 @@ export default async function GuidesPage() {
       specialties: true,
       area: true,
       priceRange: true,
+      reviews: { select: { rating: true } },
     },
   });
 
@@ -50,6 +52,12 @@ export default async function GuidesPage() {
                   <p className="text-xs text-muted">{guide.area}</p>
                 </div>
               </div>
+              {guide.reviews.length > 0 && (
+                <div className="flex items-center gap-1.5 text-xs text-muted">
+                  <StarRating value={guide.reviews.reduce((s, r) => s + r.rating, 0) / guide.reviews.length} />
+                  ({guide.reviews.length})
+                </div>
+              )}
               <p className="text-sm text-foreground/90 line-clamp-2">{guide.bio}</p>
               {guide.languages.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">

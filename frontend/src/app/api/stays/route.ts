@@ -16,7 +16,15 @@ export async function GET() {
       amenities: true,
       photoUrl: true,
       host: { select: { displayName: true } },
+      reviews: { select: { rating: true } },
     },
   });
-  return NextResponse.json({ stays });
+
+  return NextResponse.json({
+    stays: stays.map(({ reviews, ...s }) => ({
+      ...s,
+      reviewCount: reviews.length,
+      averageRating: reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null,
+    })),
+  });
 }

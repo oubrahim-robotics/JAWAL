@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import MessageGuideButton from "@/components/MessageGuideButton";
+import ReviewSection from "@/components/ReviewSection";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 
@@ -84,6 +85,10 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
         </div>
 
         <MessageGuideButton guideId={guide.id} />
+      </section>
+
+      <section className="w-full max-w-xl">
+        <ReviewSection kind="guide" targetId={guide.id} />
       </section>
     </main>
   );

@@ -312,6 +312,17 @@ const zh: Dictionary = {
     saveChanges: "保存更改",
     noConversations: "暂无消息。",
   },
+  reviews: {
+    heading: "评价",
+    noReviews: "暂无评价。",
+    leaveReview: "写评价",
+    ratingLabel: "你的评分",
+    commentLabel: "评论(可选)",
+    submit: "提交评价",
+    submitting: "提交中…",
+    updated: "你的评价已保存。",
+    signInToReview: "登录后可以写评价",
+  },
   about: {
     kicker: "关于本项目",
     titlePrefix: "文化遗产导览变得",

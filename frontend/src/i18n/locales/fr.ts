@@ -312,6 +312,17 @@ const fr: Dictionary = {
     saveChanges: "Enregistrer les modifications",
     noConversations: "Aucun message pour l'instant.",
   },
+  reviews: {
+    heading: "Avis",
+    noReviews: "Aucun avis pour l'instant.",
+    leaveReview: "Laisser un avis",
+    ratingLabel: "Votre note",
+    commentLabel: "Commentaire (facultatif)",
+    submit: "Envoyer l'avis",
+    submitting: "Envoi en cours…",
+    updated: "Votre avis a été enregistré.",
+    signInToReview: "Connectez-vous pour laisser un avis",
+  },
   about: {
     kicker: "À propos du projet",
     titlePrefix: "Les guides du patrimoine se sont ",

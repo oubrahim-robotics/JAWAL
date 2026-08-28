@@ -15,6 +15,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       area: true,
       priceRange: true,
       status: true,
+      reviews: { select: { rating: true } },
     },
   });
 
@@ -22,5 +23,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Guide not found." }, { status: 404 });
   }
 
-  return NextResponse.json({ guide });
+  const { reviews, ...rest } = guide;
+  return NextResponse.json({
+    guide: {
+      ...rest,
+      reviewCount: reviews.length,
+      averageRating: reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null,
+    },
+  });
 }

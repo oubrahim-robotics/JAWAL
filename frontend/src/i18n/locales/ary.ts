@@ -312,6 +312,17 @@ const ary: Dictionary = {
     saveChanges: "سجل التغييرات",
     noConversations: "مازال ماكاين حتى رسالة.",
   },
+  reviews: {
+    heading: "التقييمات",
+    noReviews: "مازال ماكاين حتى تقييم.",
+    leaveReview: "زيد تقييم",
+    ratingLabel: "التقييم ديالك",
+    commentLabel: "تعليق (اختياري)",
+    submit: "صيفط التقييم",
+    submitting: "كنصيفطو…",
+    updated: "تسجل التقييم ديالك.",
+    signInToReview: "دخل لحسابك باش تزيد تقييم",
+  },
   about: {
     kicker: "علاش هاد المشروع",
     titlePrefix: "الأدلة السياحية ",
