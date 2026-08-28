@@ -35,19 +35,19 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-strong bg-surface">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3.5">
+    <header className="sticky top-0 z-50 border-b border-border bg-surface/95 backdrop-blur-xl">
+      <div className="app-container flex h-[72px] items-center justify-between">
         <Link href="/" onClick={() => setMobileOpen(false)}>
           <Logo />
         </Link>
 
-        <nav className="hidden sm:flex items-center gap-7 text-sm">
+        <nav className="hidden lg:flex items-center gap-1 rounded-full border border-border bg-background/60 p-1 text-sm">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`transition-colors ${
-                pathname === link.href ? "text-cobalt" : "text-muted hover:text-foreground"
+              className={`rounded-full px-3.5 py-2 transition-all ${
+                pathname === link.href ? "bg-foreground text-surface" : "text-muted hover:bg-surface-raised hover:text-foreground"
               }`}
             >
               {link.label}
@@ -56,8 +56,8 @@ export default function Navbar() {
           {user && (
             <Link
               href="/messages"
-              className={`transition-colors ${
-                pathname === "/messages" ? "text-cobalt" : "text-muted hover:text-foreground"
+              className={`rounded-full px-3.5 py-2 transition-all ${
+                pathname === "/messages" ? "bg-foreground text-surface" : "text-muted hover:bg-surface-raised hover:text-foreground"
               }`}
             >
               {t.nav.messages}
@@ -66,8 +66,8 @@ export default function Navbar() {
           {user && (
             <Link
               href="/profile"
-              className={`transition-colors ${
-                pathname === "/profile" ? "text-cobalt" : "text-muted hover:text-foreground"
+              className={`rounded-full px-3.5 py-2 transition-all ${
+                pathname === "/profile" ? "bg-foreground text-surface" : "text-muted hover:bg-surface-raised hover:text-foreground"
               }`}
             >
               {t.nav.profile}
@@ -76,25 +76,25 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="hidden sm:block">
+          <div className="hidden md:block">
             <LanguageSwitcher />
           </div>
 
           {!loading && !user && (
             <>
-              <Link href="/login" className="hidden sm:inline text-sm text-muted hover:text-foreground transition-colors">
+              <Link href="/login" className="hidden md:inline text-sm text-muted hover:text-foreground transition-colors">
                 {t.nav.login}
               </Link>
               <Link
                 href="/register"
-                className="hidden sm:inline-block border border-border-strong px-4 py-1.5 text-sm font-medium hover:bg-border-strong hover:text-surface transition-colors"
+                className="hidden md:inline-block rounded-full bg-cobalt px-5 py-2.5 text-sm font-medium text-white hover:bg-cobalt-light transition-colors"
               >
                 {t.nav.signup}
               </Link>
             </>
           )}
           {!loading && user && (
-            <div className="relative hidden sm:block">
+            <div className="relative hidden md:block">
               <button
                 onClick={() => setMenuOpen((v) => !v)}
                 className="flex items-center gap-2 border border-border px-3 py-1.5 text-sm hover:border-border-strong transition-colors"
@@ -119,7 +119,7 @@ export default function Navbar() {
 
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="sm:hidden flex h-8 w-8 items-center justify-center border border-border-strong"
+            className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-border"
             aria-label="Toggle menu"
           >
             <span className="text-sm">{mobileOpen ? "✕" : "☰"}</span>
@@ -128,9 +128,9 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="sm:hidden border-t border-border-strong bg-surface px-5 py-4 flex flex-col gap-4 text-sm">
+        <div className="lg:hidden border-t border-border bg-surface px-5 py-5 grid grid-cols-2 gap-2 text-sm shadow-xl">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="text-foreground">
+            <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="rounded-xl bg-background px-4 py-3 text-foreground">
               {link.label}
             </Link>
           ))}
@@ -156,7 +156,7 @@ export default function Navbar() {
               </Link>
             </>
           )}
-          <div className="pt-2 border-t border-border">
+          <div className="col-span-2 pt-3 border-t border-border">
             <LanguageSwitcher />
           </div>
         </div>

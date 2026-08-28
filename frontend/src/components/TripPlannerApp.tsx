@@ -73,24 +73,29 @@ export default function TripPlannerApp() {
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-5 py-10 gap-8 zellige-pattern">
+    <main className="relative flex-1 py-10 lg:py-16 overflow-hidden">
+      <div className="grid-fade absolute inset-0 pointer-events-none" />
+      <div className="app-container relative">
       <AnimatePresence mode="wait">
         {view === "result" && result ? (
           <motion.div key="result" {...fade} className="w-full flex justify-center">
-            <div className="w-full max-w-2xl flex flex-col gap-6">
-              <div className="text-center">
+            <div className="w-full max-w-6xl flex flex-col gap-8">
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 border-b border-border pb-7">
+                <div>
                 <p className="eyebrow text-cobalt text-sm mb-1">{t.planner.resultKicker}</p>
                 <h1 className="font-display text-2xl">{result.destination}</h1>
                 <p className="text-sm text-muted mt-1">
                   {t.planner.totalLabel}: {result.total_estimated_cost} {result.currency}
                 </p>
                 <p className="text-xs text-muted mt-1">{result.budget_note}</p>
-                {saved && <p className="text-xs text-saffron mt-2">✓ {t.planner.savedNote}</p>}
+                  {saved && <p className="text-xs text-saffron mt-2">✓ {t.planner.savedNote}</p>}
+                </div>
+                <button onClick={resetForm} className="rounded-full border border-border-strong px-6 py-3 text-sm hover:bg-foreground hover:text-surface transition-colors">{t.planner.planAgain}</button>
               </div>
 
-              <div className="flex flex-col gap-5">
+              <div className="grid gap-5 lg:grid-cols-2">
                 {result.days.map((day) => (
-                  <div key={day.day_number} className="border border-border-strong bg-surface p-5">
+                  <div key={day.day_number} className="panel-raised p-6">
                     <div className="flex items-center justify-between mb-3 gap-3">
                       <p className="font-display text-lg">
                         {t.planner.dayLabel} {day.day_number} · {day.theme}
@@ -117,28 +122,24 @@ export default function TripPlannerApp() {
                 ))}
               </div>
 
-              <button
-                onClick={resetForm}
-                className="border border-border-strong py-3 text-sm font-medium hover:bg-border-strong hover:text-surface transition-colors"
-              >
-                {t.planner.planAgain}
-              </button>
             </div>
           </motion.div>
         ) : (
-          <motion.div key={view} {...fade} className="w-full flex flex-col items-center gap-6">
-            <div className="w-full max-w-sm text-center">
+          <motion.div key={view} {...fade} className="w-full grid gap-10 lg:grid-cols-[minmax(320px,0.7fr)_minmax(560px,1.3fr)] lg:gap-20 items-start">
+            <div className="lg:sticky lg:top-28 pt-3">
               <p className="eyebrow text-cobalt text-sm mb-1">{t.planner.kicker}</p>
-              <h1 className="font-display text-2xl leading-tight">
+              <h1 className="font-display text-4xl lg:text-6xl leading-[1.02] tracking-[-0.03em]">
                 {t.planner.titlePrefix} <em className="not-italic text-cobalt">{t.planner.titleEmphasis}</em>{" "}
                 {t.planner.titleSuffix}
               </h1>
-              <p className="text-sm text-muted mt-3">{t.planner.body}</p>
+              <p className="text-base text-muted mt-5 max-w-lg leading-relaxed">{t.planner.body}</p>
             </div>
 
             {view === "form" && (
-              <form onSubmit={handleSubmit} className="w-full max-w-sm flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="panel-raised w-full grid sm:grid-cols-2 gap-6 p-6 lg:p-9">
+                <div className="sm:col-span-2">
                 <LanguageSelector value={language} onChange={setLanguage} />
+                </div>
 
                 <label className="flex flex-col gap-1 text-sm">
                   {t.planner.daysLabel}
@@ -186,15 +187,15 @@ export default function TripPlannerApp() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2 text-sm">
+                <div className="sm:col-span-2 flex flex-col gap-3 text-sm border-t border-border pt-5">
                   {t.planner.interestsLabel}
-                  <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                     {INTERESTS.map((interest) => (
                       <button
                         key={interest}
                         type="button"
                         onClick={() => toggleInterest(interest)}
-                        className={`px-3 py-1.5 text-xs font-medium border transition-colors ${
+                        className={`rounded-full px-4 py-2 text-xs font-medium border transition-colors ${
                           interests.includes(interest)
                             ? "bg-cobalt text-surface border-cobalt"
                             : "bg-surface text-muted border-border"
@@ -208,7 +209,7 @@ export default function TripPlannerApp() {
 
                 <button
                   type="submit"
-                  className="mt-1 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt transition-colors"
+                  className="sm:col-span-2 mt-1 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light transition-colors"
                 >
                   {t.planner.submit}
                 </button>
@@ -216,14 +217,14 @@ export default function TripPlannerApp() {
             )}
 
             {view === "loading" && (
-              <div className="flex flex-col items-center gap-4 py-16">
+              <div className="panel-raised flex flex-col items-center gap-4 py-24">
                 <div className="h-10 w-10 rounded-full border-2 border-cobalt border-t-transparent animate-spin" />
                 <p className="eyebrow text-sm text-muted">{t.planner.submitting}</p>
               </div>
             )}
 
             {view === "error" && (
-              <div className="w-full max-w-sm flex flex-col items-center gap-4 border border-dashed border-brick px-4 py-6 text-center">
+              <div className="panel-raised w-full flex flex-col items-center gap-4 border-brick px-6 py-16 text-center">
                 <p className="text-sm text-brick">{errorMessage}</p>
                 <button
                   onClick={resetForm}
@@ -236,6 +237,7 @@ export default function TripPlannerApp() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </main>
   );
 }

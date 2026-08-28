@@ -20,6 +20,8 @@ model User {
   stayConversations StayConversation[]
   guideReviews  GuideReview[]
   stayReviews   StayReview[]
+  guideBookings GuideBooking[]
+  stayBookings  StayBooking[]
 }
 
 model ScanRecord {
@@ -84,10 +86,13 @@ model Guide {
   specialties   String[]
   area          String
   priceRange    String?
+  dailyRate     Int?
+  currency      String         @default("MAD")
   status        GuideStatus    @default(PENDING)
   createdAt     DateTime       @default(now())
   conversations Conversation[]
   reviews       GuideReview[]
+  bookings      GuideBooking[]
 
   @@index([status])
 }
@@ -152,6 +157,7 @@ model Stay {
   createdAt     DateTime           @default(now())
   conversations StayConversation[]
   reviews       StayReview[]
+  bookings      StayBooking[]
 
   @@index([status])
   @@index([hostId])
@@ -210,5 +216,46 @@ model StayReview {
   createdAt DateTime @default(now())
 
   @@unique([userId, stayId])
+  @@index([stayId])
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  PAID
+  CANCELLED
+}
+
+model GuideBooking {
+  id         String        @id @default(cuid())
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  guideId    String
+  guide      Guide         @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  date       DateTime
+  days       Int
+  totalPrice Int
+  currency   String
+  status     BookingStatus @default(PENDING_PAYMENT)
+  createdAt  DateTime      @default(now())
+
+  @@index([userId])
+  @@index([guideId])
+}
+
+model StayBooking {
+  id         String        @id @default(cuid())
+  userId     String
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stayId     String
+  stay       Stay          @relation(fields: [stayId], references: [id], onDelete: Cascade)
+  checkIn    DateTime
+  checkOut   DateTime
+  guests     Int
+  totalPrice Int
+  currency   String
+  status     BookingStatus @default(PENDING_PAYMENT)
+  createdAt  DateTime      @default(now())
+
+  @@index([userId])
   @@index([stayId])
 }

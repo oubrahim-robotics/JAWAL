@@ -245,3 +245,32 @@ export interface ReviewsResponse {
   average: number | null;
   count: number;
 }
+
+export type BookingStatus = "PENDING_PAYMENT" | "PAID" | "CANCELLED";
+
+export interface GuideBookingDTO {
+  id: string;
+  guideId: string;
+  guide?: { displayName: string };
+  user?: { displayName: string };
+  date: string;
+  days: number;
+  totalPrice: number;
+  currency: string;
+  status: BookingStatus;
+  createdAt: string;
+}
+
+export interface StayBookingDTO {
+  id: string;
+  stayId: string;
+  stay?: { title: string };
+  user?: { displayName: string };
+  checkIn: string;
+  checkOut: string;
+  guests: number;
+  totalPrice: number;
+  currency: string;
+  status: BookingStatus;
+  createdAt: string;
+}

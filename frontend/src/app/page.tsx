@@ -23,9 +23,9 @@ export default async function LandingPage() {
   return (
     <main className="flex-1 overflow-x-hidden">
       {/* HERO: full screen, asymmetric layout, text left, "passport page" specimen right */}
-      <section className="relative min-h-[calc(100svh-65px)] flex items-center px-5 py-14">
+      <section className="relative min-h-[calc(100svh-72px)] flex items-center py-14 lg:py-20">
         <HeroBackgroundVideo />
-        <div className="relative z-10 mx-auto max-w-5xl grid gap-14 lg:grid-cols-[1.1fr_0.9fr] items-center w-full">
+        <div className="app-container relative z-10 grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(520px,1.1fr)] items-center">
           <HeroEntrance user={!!user} primaryHref={primaryHref} />
           <PassportPanel />
         </div>
@@ -33,8 +33,8 @@ export default async function LandingPage() {
       </section>
 
       {/* HOW IT WORKS: a route of passport stamps */}
-      <section className="px-5 py-16 border-t border-border-strong">
-        <div className="mx-auto max-w-3xl">
+      <section className="py-20 lg:py-28 border-t border-border">
+        <div className="app-container">
           <Reveal>
             <p className="eyebrow text-cobalt text-sm mb-10">{t.howItWorks.eyebrow}</p>
           </Reveal>
@@ -43,20 +43,20 @@ export default async function LandingPage() {
       </section>
 
       {/* CRAFTSMANSHIP: what Micro-Scan actually reveals */}
-      <section className="px-5 py-16 border-t border-border-strong">
-        <div className="mx-auto max-w-4xl">
+      <section className="py-20 lg:py-28 border-t border-border bg-surface/45">
+        <div className="app-container">
           <Reveal>
             <p className="eyebrow text-cobalt text-sm mb-2">{t.craft.eyebrow}</p>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="font-display text-2xl sm:text-3xl mb-10 max-w-lg">{t.craft.heading}</h2>
+            <h2 className="font-display text-3xl sm:text-5xl mb-12 max-w-3xl">{t.craft.heading}</h2>
           </Reveal>
-          <div className="grid sm:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-3 gap-4 lg:gap-7">
             {t.craft.items.map((item, i) => (
               <Reveal key={item.label} delay={i * 0.08}>
-                <figure className="border border-border-strong bg-surface">
-                  <div className="relative aspect-[4/5]">
-                    <Image src={craftImages[i]} alt={item.label} fill className="object-cover" sizes="(min-width: 640px) 33vw, 100vw" />
+                <figure className="group border border-border bg-surface overflow-hidden transition-transform duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-soft)]">
+                  <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden">
+                    <Image src={craftImages[i]} alt={item.label} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 33vw, 100vw" />
                   </div>
                   <figcaption className="px-4 py-3 border-t border-border-strong">
                     <p className="font-display text-base">{item.label}</p>
@@ -70,8 +70,8 @@ export default async function LandingPage() {
       </section>
 
       {/* FEATURES: field-guide index list */}
-      <section className="px-5 py-16 border-t border-border-strong">
-        <div className="mx-auto max-w-4xl">
+      <section className="py-20 lg:py-28 border-t border-border">
+        <div className="app-container">
           <Reveal>
             <p className="eyebrow text-cobalt text-sm mb-10">{t.features.eyebrow}</p>
           </Reveal>
@@ -99,10 +99,10 @@ export default async function LandingPage() {
       </section>
 
       {/* CLOSING BAND: inverted for contrast */}
-      <section className="px-5 py-20 bg-foreground text-surface zellige-pattern-cobalt relative overflow-hidden">
+      <section className="px-5 py-24 lg:py-36 bg-foreground text-surface zellige-pattern-cobalt relative overflow-hidden">
         <Reveal>
-          <div className="mx-auto max-w-xl flex flex-col items-center text-center gap-6 relative">
-            <h2 className="text-3xl sm:text-4xl font-display">
+          <div className="mx-auto max-w-4xl flex flex-col items-center text-center gap-8 relative">
+            <h2 className="text-4xl sm:text-6xl font-display">
               {t.closing.prefix}
               <span className="italic">{t.closing.emphasis}</span>
               {t.closing.suffix}

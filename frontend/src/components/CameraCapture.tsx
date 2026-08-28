@@ -75,8 +75,8 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
   }
 
   return (
-    <div className="flex flex-col items-center gap-5 w-full">
-      <div className="relative w-full max-w-sm aspect-[3/4] overflow-hidden bg-surface border border-border-strong">
+    <div className="grid w-full gap-6 xl:grid-cols-[minmax(0,1fr)_180px] items-center">
+      <div className="relative w-full aspect-[4/3] min-h-[420px] max-h-[680px] overflow-hidden bg-foreground border border-border-strong">
         <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
         {!cameraReady && !cameraError && (
           <div className="absolute inset-0 flex items-center justify-center text-muted text-sm">
@@ -98,7 +98,7 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col items-center gap-5">
         <button
           onClick={captureFromVideo}
           disabled={disabled || !cameraReady}
@@ -110,8 +110,6 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
             <span className="pulse-ring absolute inset-0 rounded-full border-2 border-cobalt" />
           )}
         </button>
-      </div>
-
       <button
         onClick={() => fileInputRef.current?.click()}
         disabled={disabled}
@@ -127,6 +125,7 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
         className="hidden"
         onChange={handleFileChange}
       />
+      </div>
     </div>
   );
 }

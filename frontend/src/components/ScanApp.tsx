@@ -96,8 +96,16 @@ export default function ScanApp() {
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-5 py-6 gap-6 zellige-pattern">
-      <GamificationHeader xp={user?.xp ?? 0} badgeCount={user?.badges.length ?? 0} />
+    <main className="relative flex-1 py-8 lg:py-12 overflow-hidden">
+      <div className="grid-fade absolute inset-0 pointer-events-none" />
+      <div className="app-container relative">
+      <div className="mb-8 flex items-center justify-between gap-5 border-b border-border pb-5">
+        <div>
+          <p className="eyebrow text-cobalt text-sm">{t.scanApp.demoModeSubtitle}</p>
+          <h1 className="font-display text-3xl lg:text-5xl">{t.nav.scan}</h1>
+        </div>
+        <GamificationHeader xp={user?.xp ?? 0} badgeCount={user?.badges.length ?? 0} />
+      </div>
 
       <AnimatePresence mode="wait">
         {view === "result" && result ? (
@@ -105,8 +113,9 @@ export default function ScanApp() {
             <ResultCard result={result} audioUrl={audioUrl} isNewBadge={isNewBadge} onScanAgain={resetHome} />
           </motion.div>
         ) : (
-          <motion.div key={view} {...fade} className="w-full flex flex-col items-center gap-6">
-            <div className="w-full max-w-sm flex items-center justify-between border border-border-strong bg-surface px-4 py-3">
+          <motion.div key={view} {...fade} className="w-full grid gap-7 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)] items-start">
+            <aside className="panel-raised flex flex-col gap-6 p-6 lg:sticky lg:top-28">
+            <div className="w-full flex items-center justify-between border-b border-border pb-5">
               <div>
                 <p className="text-sm">{t.scanApp.demoModeTitle}</p>
                 <p className="text-xs text-muted">{t.scanApp.demoModeSubtitle}</p>
@@ -129,12 +138,12 @@ export default function ScanApp() {
             <LanguageSelector value={language} onChange={setLanguage} />
 
             {!demoMode && (
-              <div className="flex gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {(["Macro", "Micro"] as ScanType[]).map((type) => (
                   <button
                     key={type}
                     onClick={() => setScanTypeHint(scanTypeHint === type ? undefined : type)}
-                    className={`px-4 py-1.5 text-xs font-medium border transition-colors ${
+                    className={`px-4 py-3 text-xs font-medium border transition-colors ${
                       scanTypeHint === type
                         ? "bg-cobalt text-surface border-cobalt"
                         : "bg-surface text-muted border-border"
@@ -145,7 +154,9 @@ export default function ScanApp() {
                 ))}
               </div>
             )}
+            </aside>
 
+            <section className="panel-raised min-h-[620px] flex items-center justify-center p-5 lg:p-8">
             {view === "home" && !demoMode && <CameraCapture onCapture={(blob) => handleCapture(blob)} />}
 
             {view === "home" && demoMode && (
@@ -171,9 +182,11 @@ export default function ScanApp() {
                 </button>
               </div>
             )}
+            </section>
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </main>
   );
 }

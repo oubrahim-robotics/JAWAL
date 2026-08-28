@@ -5,7 +5,7 @@ import ZelligeStar from "./ZelligeStar";
 
 export default function PassportPanel() {
   return (
-    <div className="relative mx-auto w-full max-w-sm aspect-square">
+    <div className="relative mx-auto w-full max-w-2xl aspect-[4/3] lg:aspect-[5/4]">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, rotate: 0 }}
         animate={{ opacity: 1, scale: 1, rotate: 2 }}
