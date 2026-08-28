@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
+import { fetchCurrentGuide, logoutGuide } from "@/lib/guideApi";
+import type { GuideProfile } from "@/lib/types";
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
@@ -15,6 +17,13 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [guide, setGuide] = useState<GuideProfile | null>(null);
+  const [guideLoading, setGuideLoading] = useState(!user);
+
+  useEffect(() => {
+    if (user) return;
+    fetchCurrentGuide().then(setGuide).catch(() => setGuide(null)).finally(() => setGuideLoading(false));
+  }, [user]);
 
   const NAV_LINKS = [
     { href: "/", label: t.nav.home },
@@ -28,6 +37,15 @@ export default function Navbar() {
 
   async function handleLogout() {
     await logout();
+    setMenuOpen(false);
+    setMobileOpen(false);
+    router.push("/");
+    router.refresh();
+  }
+
+  async function handleGuideLogout() {
+    await logoutGuide();
+    setGuide(null);
     setMenuOpen(false);
     setMobileOpen(false);
     router.push("/");
@@ -80,7 +98,7 @@ export default function Navbar() {
             <LanguageSwitcher />
           </div>
 
-          {!loading && !user && (
+          {!loading && !guideLoading && !user && !guide && (
             <>
               <Link href="/login" className="hidden md:inline text-sm text-muted hover:text-foreground transition-colors">
                 {t.nav.login}
@@ -116,6 +134,18 @@ export default function Navbar() {
               )}
             </div>
           )}
+          {!user && !guideLoading && guide && (
+            <div className="relative hidden md:block">
+              <button onClick={() => setMenuOpen(v => !v)} className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm hover:border-border-strong">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-saffron text-xs text-white">{guide.displayName.charAt(0).toUpperCase()}</span>
+                <span>{guide.displayName}</span>
+              </button>
+              {menuOpen && <div className="absolute right-0 mt-2 w-52 border border-border bg-surface-raised p-2 shadow-xl">
+                <Link href="/guide/dashboard" onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm hover:bg-background">Dashboard</Link>
+                <button onClick={handleGuideLogout} className="block w-full px-3 py-2 text-left text-sm text-brick hover:bg-background">{t.nav.logout}</button>
+              </div>}
+            </div>
+          )}
 
           <button
             onClick={() => setMobileOpen((v) => !v)}
@@ -145,6 +175,11 @@ export default function Navbar() {
               <button onClick={handleLogout} className="text-left text-brick">
                 {t.nav.logout}
               </button>
+            </>
+          ) : guide ? (
+            <>
+              <Link href="/guide/dashboard" onClick={() => setMobileOpen(false)} className="rounded-xl bg-background px-4 py-3">{guide.displayName} · Dashboard</Link>
+              <button onClick={handleGuideLogout} className="rounded-xl bg-background px-4 py-3 text-left text-brick">{t.nav.logout}</button>
             </>
           ) : (
             <>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { loginGuide } from "@/lib/guideApi";
+import AuthSplit from "@/components/AuthSplit";
 
 export default function GuideLoginPage() {
   const { dict: t } = useLocale();
@@ -30,15 +31,11 @@ export default function GuideLoginPage() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-5 py-16 zellige-pattern">
+    <AuthSplit eyebrow={t.guideAuth.login.kicker} title={t.guideAuth.login.title} variant="guide">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm flex flex-col gap-4 bg-surface border border-border-strong p-7"
+        className="flex w-full flex-col gap-5"
       >
-        <div className="text-center mb-2">
-          <p className="eyebrow text-cobalt text-sm mb-1">{t.guideAuth.login.kicker}</p>
-          <h1 className="font-display text-2xl">{t.guideAuth.login.title}</h1>
-        </div>
 
         {error && <p className="text-sm text-brick border border-dashed border-brick px-3 py-2">{error}</p>}
 
@@ -67,7 +64,7 @@ export default function GuideLoginPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+          className="mt-2 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light disabled:opacity-50 transition-colors"
         >
           {submitting ? t.guideAuth.login.submitting : t.guideAuth.login.submit}
         </button>
@@ -79,6 +76,6 @@ export default function GuideLoginPage() {
           </Link>
         </p>
       </form>
-    </main>
+    </AuthSplit>
   );
 }

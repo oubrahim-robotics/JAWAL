@@ -10,6 +10,7 @@ interface CameraCaptureProps {
 
 export default function CameraCapture({ onCapture, disabled }: CameraCaptureProps) {
   const { dict: t } = useLocale();
+  const cameraUnavailable = t.scanApp.cameraUnavailable;
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -35,7 +36,7 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
           setCameraReady(true);
         }
       } catch {
-        setCameraError(t.scanApp.cameraUnavailable);
+        setCameraError(cameraUnavailable);
       }
     }
 
@@ -45,7 +46,7 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
       cancelled = true;
       streamRef.current?.getTracks().forEach((t) => t.stop());
     };
-  }, []);
+  }, [cameraUnavailable]);
 
   function captureFromVideo() {
     const video = videoRef.current;

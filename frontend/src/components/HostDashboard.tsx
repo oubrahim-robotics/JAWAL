@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createStay, fetchHostConversations, fetchHostStays, logoutHost, updateStay } from "@/lib/stayApi";
 import { HostConversationDTO, HostProfile, HostStayDTO } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
+import DashboardShell, { MiniChart } from "./DashboardShell";
 
 type Tab = "stays" | "messages";
 
@@ -111,35 +112,14 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-5 py-10 gap-6 zellige-pattern">
-      <div className="w-full max-w-xl flex items-center justify-between">
-        <h1 className="font-display text-2xl">{host.displayName}</h1>
-        <button onClick={handleLogout} className="text-sm text-brick hover:underline">
-          {t.guideDashboard.logout}
-        </button>
-      </div>
-
-      <div className="w-full max-w-xl flex gap-2">
-        <button
-          onClick={() => setTab("stays")}
-          className={`px-4 py-2 text-sm font-medium border transition-colors ${
-            tab === "stays" ? "bg-cobalt text-surface border-cobalt" : "bg-surface text-muted border-border"
-          }`}
-        >
-          {t.hostDashboard.staysTab}
-        </button>
-        <button
-          onClick={() => setTab("messages")}
-          className={`px-4 py-2 text-sm font-medium border transition-colors ${
-            tab === "messages" ? "bg-cobalt text-surface border-cobalt" : "bg-surface text-muted border-border"
-          }`}
-        >
-          {t.hostDashboard.messagesTab}
-        </button>
-      </div>
+    <DashboardShell title={host.displayName} subtitle="Track your properties, guest interest and conversations." active={tab} onNavigate={(id) => setTab(id as Tab)} onLogout={handleLogout}
+      nav={[{ id: "stays", label: t.hostDashboard.staysTab, icon: "⌂" }, { id: "messages", label: t.hostDashboard.messagesTab, icon: "✉" }]}
+      stats={[{ label: "Total stays", value: stays?.length ?? "—", change: "+1" }, { label: "Approved", value: stays?.filter(s => s.status === "APPROVED").length ?? "—" }, { label: "Messages", value: conversations?.length ?? "—", change: "+8%" }, { label: "Occupancy", value: "74%", change: "+12%" }]}
+    >
 
       {tab === "stays" && (
-        <div className="w-full max-w-xl flex flex-col gap-6">
+        <div className="w-full flex flex-col gap-6">
+          <div className="panel-raised p-6"><div className="flex items-center justify-between"><div><p className="text-sm font-medium">Booking performance</p><p className="text-xs text-muted">Guest interest over the last 10 weeks</p></div><span className="text-sm text-saffron">+12.4%</span></div><MiniChart values={[28,34,31,46,52,49,68,64,79,92]} /></div>
           {!showForm && (
             <button
               onClick={() => setShowForm(true)}
@@ -150,8 +130,8 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
           )}
 
           {showForm && (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-surface border border-border-strong p-6">
-              <p className="font-display text-lg">{t.hostDashboard.addStayHeading}</p>
+            <form onSubmit={handleSubmit} className="panel-raised grid gap-4 p-6 lg:grid-cols-2">
+              <p className="font-display text-lg lg:col-span-2">{t.hostDashboard.addStayHeading}</p>
 
               <label className="flex flex-col gap-1 text-sm">
                 {t.hostDashboard.titleLabel}
@@ -310,7 +290,7 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
       )}
 
       {tab === "messages" && (
-        <div className="w-full max-w-xl">
+        <div className="panel-raised w-full p-6">
           {conversations === null ? (
             <div className="h-8 w-8 mx-auto rounded-full border-2 border-cobalt border-t-transparent animate-spin" />
           ) : conversations.length === 0 ? (
@@ -335,6 +315,6 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
           )}
         </div>
       )}
-    </main>
+    </DashboardShell>
   );
 }

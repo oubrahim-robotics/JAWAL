@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { useLocale } from "@/components/LocaleProvider";
+import AuthSplit from "@/components/AuthSplit";
 
 function LoginForm() {
   const { login } = useAuth();
@@ -32,15 +33,11 @@ function LoginForm() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-5 py-16 zellige-pattern">
+    <AuthSplit eyebrow={t.auth.login.kicker} title={t.auth.login.title}>
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-sm flex flex-col gap-4 bg-surface border border-border-strong p-7"
+        className="flex w-full flex-col gap-5"
       >
-        <div className="text-center mb-2">
-          <p className="eyebrow text-cobalt text-sm mb-1">{t.auth.login.kicker}</p>
-          <h1 className="font-display text-2xl">{t.auth.login.title}</h1>
-        </div>
 
         {error && <p className="text-sm text-brick border border-dashed border-brick px-3 py-2">{error}</p>}
 
@@ -51,7 +48,7 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+            className="border border-border bg-surface-raised px-4 py-3.5 text-sm outline-none focus:border-cobalt"
           />
         </label>
 
@@ -62,14 +59,14 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+            className="border border-border bg-surface-raised px-4 py-3.5 text-sm outline-none focus:border-cobalt"
           />
         </label>
 
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+          className="mt-2 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light disabled:opacity-50 transition-colors"
         >
           {submitting ? t.auth.login.submitting : t.auth.login.submit}
         </button>
@@ -81,7 +78,7 @@ function LoginForm() {
           </Link>
         </p>
       </form>
-    </main>
+    </AuthSplit>
   );
 }
 

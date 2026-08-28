@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { registerHost } from "@/lib/stayApi";
+import AuthSplit from "@/components/AuthSplit";
 
 export default function HostRegisterPage() {
   const { dict: t } = useLocale();
@@ -32,15 +33,11 @@ export default function HostRegisterPage() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-5 py-16 zellige-pattern">
+    <AuthSplit eyebrow={t.hostAuth.register.kicker} title={t.hostAuth.register.title} variant="host">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md flex flex-col gap-4 bg-surface border border-border-strong p-7"
+        className="flex w-full flex-col gap-5"
       >
-        <div className="text-center mb-2">
-          <p className="eyebrow text-cobalt text-sm mb-1">{t.hostAuth.register.kicker}</p>
-          <h1 className="font-display text-2xl">{t.hostAuth.register.title}</h1>
-        </div>
 
         {error && <p className="text-sm text-brick border border-dashed border-brick px-3 py-2">{error}</p>}
 
@@ -93,7 +90,7 @@ export default function HostRegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+          className="mt-2 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light disabled:opacity-50 transition-colors"
         >
           {submitting ? t.hostAuth.register.submitting : t.hostAuth.register.submit}
         </button>
@@ -105,6 +102,6 @@ export default function HostRegisterPage() {
           </Link>
         </p>
       </form>
-    </main>
+    </AuthSplit>
   );
 }

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { fetchGuideConversations, logoutGuide, updateGuideProfile } from "@/lib/guideApi";
-import { GuideConversationDTO, GuideProfile, LANGUAGES } from "@/lib/types";
+import { useEffect, useMemo, useState } from "react";
+import { fetchGuideConversations, fetchGuideIncomingBookings, fetchGuideReviews, logoutGuide, updateGuideProfile } from "@/lib/guideApi";
+import { GuideBookingDTO, GuideConversationDTO, GuideProfile, LANGUAGES, ReviewsResponse } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
+import DashboardShell, { MiniChart } from "./DashboardShell";
 
 type Tab = "profile" | "messages";
 
@@ -23,6 +24,29 @@ export default function GuideDashboard({ initialGuide }: { initialGuide: GuidePr
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [conversations, setConversations] = useState<GuideConversationDTO[] | null>(null);
+  const [bookings, setBookings] = useState<GuideBookingDTO[] | null>(null);
+  const [reviews, setReviews] = useState<ReviewsResponse | null>(null);
+
+  useEffect(() => {
+    Promise.all([
+      fetchGuideConversations().then(setConversations),
+      fetchGuideIncomingBookings().then(setBookings),
+      fetchGuideReviews(initialGuide.id).then(setReviews),
+    ]).catch(() => undefined);
+  }, [initialGuide.id]);
+
+  const paidBookings = useMemo(() => bookings?.filter((booking) => booking.status === "PAID") ?? [], [bookings]);
+  const revenue = paidBookings.reduce((sum, booking) => sum + booking.totalPrice, 0);
+  const currency = paidBookings[0]?.currency ?? guide.currency;
+  const averageRating = reviews?.average ?? 0;
+  const bookingTrend = useMemo(() => {
+    const now = new Date();
+    return Array.from({ length: 8 }, (_, index) => {
+      const start = new Date(now.getFullYear(), now.getMonth() - (7 - index), 1);
+      const end = new Date(now.getFullYear(), now.getMonth() - (6 - index), 1);
+      return paidBookings.filter((booking) => { const date = new Date(booking.createdAt); return date >= start && date < end; }).length;
+    });
+  }, [paidBookings]);
 
   useEffect(() => {
     if (tab === "messages" && conversations === null) {
@@ -66,52 +90,32 @@ export default function GuideDashboard({ initialGuide }: { initialGuide: GuidePr
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-5 py-10 gap-6 zellige-pattern">
-      <div className="w-full max-w-xl flex items-center justify-between">
-        <h1 className="font-display text-2xl">{guide.displayName}</h1>
-        <button onClick={handleLogout} className="text-sm text-brick hover:underline">
-          {t.guideDashboard.logout}
-        </button>
-      </div>
+    <DashboardShell title={guide.displayName} subtitle="Manage your public profile, conversations and traveler activity." active={tab} onNavigate={(id) => setTab(id as Tab)} onLogout={handleLogout}
+      nav={[{ id: "profile", label: t.guideDashboard.profileTab, icon: "◈" }, { id: "messages", label: t.guideDashboard.messagesTab, icon: "✉" }]}
+      stats={[{ label: "Paid bookings", value: bookings ? paidBookings.length : "—" }, { label: "Revenue", value: bookings ? `${revenue} ${currency}` : "—" }, { label: "Rating", value: reviews ? (averageRating ? `${averageRating.toFixed(1)}/5` : "No reviews") : "—" }, { label: "Conversations", value: conversations?.length ?? "—" }]}
+    >
 
       {guide.status === "PENDING" && (
-        <p className="w-full max-w-xl border border-dashed border-saffron px-4 py-3 text-sm text-saffron">
+        <p className="mb-6 w-full border border-dashed border-saffron px-4 py-3 text-sm text-saffron">
           {t.guideDashboard.pendingBanner}
         </p>
       )}
       {guide.status === "REJECTED" && (
-        <p className="w-full max-w-xl border border-dashed border-brick px-4 py-3 text-sm text-brick">
+        <p className="mb-6 w-full border border-dashed border-brick px-4 py-3 text-sm text-brick">
           {t.guideDashboard.rejectedBanner}
         </p>
       )}
       {guide.status === "APPROVED" && (
-        <p className="w-full max-w-xl border border-dashed border-cobalt px-4 py-3 text-sm text-cobalt">
+        <p className="mb-6 w-full border border-dashed border-cobalt px-4 py-3 text-sm text-cobalt">
           {t.guideDashboard.approvedBanner}
         </p>
       )}
 
-      <div className="w-full max-w-xl flex gap-2">
-        <button
-          onClick={() => setTab("profile")}
-          className={`px-4 py-2 text-sm font-medium border transition-colors ${
-            tab === "profile" ? "bg-cobalt text-surface border-cobalt" : "bg-surface text-muted border-border"
-          }`}
-        >
-          {t.guideDashboard.profileTab}
-        </button>
-        <button
-          onClick={() => setTab("messages")}
-          className={`px-4 py-2 text-sm font-medium border transition-colors ${
-            tab === "messages" ? "bg-cobalt text-surface border-cobalt" : "bg-surface text-muted border-border"
-          }`}
-        >
-          {t.guideDashboard.messagesTab}
-        </button>
-      </div>
-
       {tab === "profile" && (
-        <form onSubmit={handleSaveProfile} className="w-full max-w-xl flex flex-col gap-4 bg-surface border border-border-strong p-7">
-          <label className="flex flex-col gap-1 text-sm">
+        <div className="grid items-start gap-6 xl:grid-cols-[.8fr_1.2fr]">
+        <div className="panel-raised p-6"><div className="flex items-center justify-between"><div><p className="text-sm font-medium">Booking activity</p><p className="text-xs text-muted">Paid bookings over the last 8 months</p></div><span className="text-sm text-saffron">{paidBookings.length} total</span></div><MiniChart values={bookingTrend} />{bookingTrend.every(value => value === 0) && <p className="-mt-8 text-center text-xs text-muted">No paid booking activity yet.</p>}</div>
+        <form onSubmit={handleSaveProfile} className="panel-raised w-full grid gap-4 p-7 sm:grid-cols-2">
+          <label className="sm:col-span-2 flex flex-col gap-1 text-sm">
             {t.guideAuth.register.displayName}
             <input
               type="text"
@@ -144,7 +148,7 @@ export default function GuideDashboard({ initialGuide }: { initialGuide: GuidePr
             />
           </label>
 
-          <div className="flex flex-col gap-2 text-sm">
+          <div className="sm:col-span-2 flex flex-col gap-2 text-sm">
             {t.guideAuth.register.languagesLabel}
             <div className="flex flex-wrap gap-1.5">
               {LANGUAGES.map((lang) => (
@@ -187,16 +191,16 @@ export default function GuideDashboard({ initialGuide }: { initialGuide: GuidePr
           <button
             type="submit"
             disabled={saving}
-            className="mt-2 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+            className="sm:col-span-2 mt-2 bg-cobalt text-white py-3 text-sm font-medium hover:bg-cobalt-light disabled:opacity-50 transition-colors"
           >
             {t.guideDashboard.saveProfile}
           </button>
           {saved && <p className="text-xs text-saffron text-center">{t.guideDashboard.saved}</p>}
-        </form>
+        </form></div>
       )}
 
       {tab === "messages" && (
-        <div className="w-full max-w-xl">
+        <div className="panel-raised w-full p-6">
           {conversations === null ? (
             <div className="h-8 w-8 mx-auto rounded-full border-2 border-cobalt border-t-transparent animate-spin" />
           ) : conversations.length === 0 ? (
@@ -221,6 +225,6 @@ export default function GuideDashboard({ initialGuide }: { initialGuide: GuidePr
           )}
         </div>
       )}
-    </main>
+    </DashboardShell>
   );
 }

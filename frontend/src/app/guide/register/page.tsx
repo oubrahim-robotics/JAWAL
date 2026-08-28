@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { registerGuide } from "@/lib/guideApi";
 import { LANGUAGES } from "@/lib/types";
+import AuthSplit from "@/components/AuthSplit";
 
 export default function GuideRegisterPage() {
   const { dict: t } = useLocale();
@@ -53,19 +54,15 @@ export default function GuideRegisterPage() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center px-5 py-16 zellige-pattern">
+    <AuthSplit eyebrow={t.guideAuth.register.kicker} title={t.guideAuth.register.title} variant="guide">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md flex flex-col gap-4 bg-surface border border-border-strong p-7"
+        className="grid w-full gap-4 sm:grid-cols-2"
       >
-        <div className="text-center mb-2">
-          <p className="eyebrow text-cobalt text-sm mb-1">{t.guideAuth.register.kicker}</p>
-          <h1 className="font-display text-2xl">{t.guideAuth.register.title}</h1>
-        </div>
 
-        {error && <p className="text-sm text-brick border border-dashed border-brick px-3 py-2">{error}</p>}
+        {error && <p className="sm:col-span-2 text-sm text-brick border border-dashed border-brick px-3 py-2">{error}</p>}
 
-        <label className="flex flex-col gap-1 text-sm">
+        <label className="sm:col-span-2 flex flex-col gap-1 text-sm">
           {t.guideAuth.register.displayName}
           <input
             type="text"
@@ -122,7 +119,7 @@ export default function GuideRegisterPage() {
           />
         </label>
 
-        <div className="flex flex-col gap-2 text-sm">
+        <div className="sm:col-span-2 flex flex-col gap-2 text-sm">
           {t.guideAuth.register.languagesLabel}
           <div className="flex flex-wrap gap-1.5">
             {LANGUAGES.map((lang) => (
@@ -167,20 +164,20 @@ export default function GuideRegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-2 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+          className="sm:col-span-2 mt-2 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light disabled:opacity-50 transition-colors"
         >
           {submitting ? t.guideAuth.register.submitting : t.guideAuth.register.submit}
         </button>
 
-        <p className="text-xs text-muted text-center">{t.guideAuth.register.pendingNote}</p>
+        <p className="sm:col-span-2 text-xs text-muted text-center">{t.guideAuth.register.pendingNote}</p>
 
-        <p className="text-center text-sm text-muted">
+        <p className="sm:col-span-2 text-center text-sm text-muted">
           {t.guideAuth.register.haveAccount}{" "}
           <Link href="/guide/login" className="text-cobalt underline underline-offset-4">
             {t.guideAuth.register.loginLink}
           </Link>
         </p>
       </form>
-    </main>
+    </AuthSplit>
   );
 }
