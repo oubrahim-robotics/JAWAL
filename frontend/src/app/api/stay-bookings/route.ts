@@ -1,0 +1,18 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { getCurrentUserId } from "@/lib/session";
+
+export async function GET() {
+  const userId = await getCurrentUserId();
+  if (!userId) {
+    return NextResponse.json({ error: "You must be signed in." }, { status: 401 });
+  }
+
+  const bookings = await prisma.stayBooking.findMany({
+    where: { userId },
+    orderBy: { createdAt: "desc" },
+    include: { stay: { select: { title: true } } },
+  });
+
+  return NextResponse.json({ bookings });
+}

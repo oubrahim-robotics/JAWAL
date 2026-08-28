@@ -15,6 +15,8 @@ export async function PATCH(request: Request) {
   const languages = Array.isArray(body?.languages) ? body.languages.filter((l: unknown) => typeof l === "string") : [];
   const specialties = Array.isArray(body?.specialties) ? body.specialties.filter((s: unknown) => typeof s === "string") : [];
   const priceRange = typeof body?.priceRange === "string" ? body.priceRange.trim() : null;
+  const dailyRate = Number.isFinite(body?.dailyRate) && body.dailyRate > 0 ? Math.trunc(body.dailyRate) : null;
+  const currency = typeof body?.currency === "string" && body.currency ? body.currency : "MAD";
 
   if (!displayName || !bio || !area) {
     return NextResponse.json({ error: "Name, bio, and area are required." }, { status: 400 });
@@ -22,7 +24,7 @@ export async function PATCH(request: Request) {
 
   const guide = await prisma.guide.update({
     where: { id: guideId },
-    data: { displayName, bio, area, languages, specialties, priceRange },
+    data: { displayName, bio, area, languages, specialties, priceRange, dailyRate, currency },
   });
 
   return NextResponse.json({
@@ -36,6 +38,8 @@ export async function PATCH(request: Request) {
       specialties: guide.specialties,
       area: guide.area,
       priceRange: guide.priceRange,
+      dailyRate: guide.dailyRate,
+      currency: guide.currency,
       status: guide.status,
     },
   });

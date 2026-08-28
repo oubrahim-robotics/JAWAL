@@ -14,6 +14,8 @@ export async function GET() {
       specialties: true,
       area: true,
       priceRange: true,
+      dailyRate: true,
+      currency: true,
       reviews: { select: { rating: true } },
     },
   });

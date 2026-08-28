@@ -14,6 +14,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       specialties: true,
       area: true,
       priceRange: true,
+      dailyRate: true,
+      currency: true,
       status: true,
       reviews: { select: { rating: true } },
     },

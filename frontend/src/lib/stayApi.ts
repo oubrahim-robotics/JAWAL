@@ -5,6 +5,7 @@ import {
   HostStayDTO,
   PublicStayDTO,
   ReviewsResponse,
+  StayBookingDTO,
   StayMessageDTO,
   TouristStayConversationDTO,
 } from "./types";
@@ -164,6 +165,45 @@ export async function submitStayReview(stayId: string, rating: number, comment: 
     body: JSON.stringify({ rating, comment }),
   });
   await parseJsonOrThrow(res);
+}
+
+export async function createStayBooking(
+  stayId: string,
+  checkIn: string,
+  checkOut: string,
+  guests: number
+): Promise<StayBookingDTO> {
+  const res = await fetch(`/api/stays/${stayId}/bookings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ checkIn, checkOut, guests }),
+  });
+  const data = await parseJsonOrThrow(res);
+  return data.booking;
+}
+
+export async function fetchStayBooking(id: string): Promise<StayBookingDTO> {
+  const res = await fetch(`/api/stay-bookings/${id}`);
+  const data = await parseJsonOrThrow(res);
+  return data.booking;
+}
+
+export async function payStayBooking(id: string): Promise<StayBookingDTO> {
+  const res = await fetch(`/api/stay-bookings/${id}/pay`, { method: "POST" });
+  const data = await parseJsonOrThrow(res);
+  return data.booking;
+}
+
+export async function fetchMyStayBookings(): Promise<StayBookingDTO[]> {
+  const res = await fetch("/api/stay-bookings");
+  const data = await parseJsonOrThrow(res);
+  return data.bookings;
+}
+
+export async function fetchHostIncomingBookings(): Promise<StayBookingDTO[]> {
+  const res = await fetch("/api/host/bookings");
+  const data = await parseJsonOrThrow(res);
+  return data.bookings;
 }
 
 export async function fetchAdminStays(): Promise<AdminStayDTO[]> {

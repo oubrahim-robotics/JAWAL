@@ -49,6 +49,8 @@ export async function POST(request: Request) {
       specialties: guide.specialties,
       area: guide.area,
       priceRange: guide.priceRange,
+      dailyRate: guide.dailyRate,
+      currency: guide.currency,
       status: guide.status,
     },
   });

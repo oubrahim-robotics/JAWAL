@@ -1,5 +1,6 @@
 import {
   AdminGuideDTO,
+  GuideBookingDTO,
   GuideConversationDTO,
   GuideProfile,
   MessageDTO,
@@ -25,6 +26,8 @@ export interface RegisterGuideInput {
   languages: string[];
   specialties: string[];
   priceRange: string;
+  dailyRate?: number;
+  currency?: string;
 }
 
 export async function registerGuide(input: RegisterGuideInput): Promise<GuideProfile> {
@@ -127,6 +130,40 @@ export async function submitGuideReview(guideId: string, rating: number, comment
     body: JSON.stringify({ rating, comment }),
   });
   await parseJsonOrThrow(res);
+}
+
+export async function createGuideBooking(guideId: string, date: string, days: number): Promise<GuideBookingDTO> {
+  const res = await fetch(`/api/guides/${guideId}/bookings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ date, days }),
+  });
+  const data = await parseJsonOrThrow(res);
+  return data.booking;
+}
+
+export async function fetchGuideBooking(id: string): Promise<GuideBookingDTO> {
+  const res = await fetch(`/api/guide-bookings/${id}`);
+  const data = await parseJsonOrThrow(res);
+  return data.booking;
+}
+
+export async function payGuideBooking(id: string): Promise<GuideBookingDTO> {
+  const res = await fetch(`/api/guide-bookings/${id}/pay`, { method: "POST" });
+  const data = await parseJsonOrThrow(res);
+  return data.booking;
+}
+
+export async function fetchMyGuideBookings(): Promise<GuideBookingDTO[]> {
+  const res = await fetch("/api/guide-bookings");
+  const data = await parseJsonOrThrow(res);
+  return data.bookings;
+}
+
+export async function fetchGuideIncomingBookings(): Promise<GuideBookingDTO[]> {
+  const res = await fetch("/api/guide/bookings");
+  const data = await parseJsonOrThrow(res);
+  return data.bookings;
 }
 
 export async function fetchAdminGuides(): Promise<AdminGuideDTO[]> {

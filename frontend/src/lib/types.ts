@@ -132,6 +132,8 @@ export interface PublicGuideDTO {
   specialties: string[];
   area: string;
   priceRange: string | null;
+  dailyRate?: number | null;
+  currency?: string;
   averageRating?: number | null;
   reviewCount?: number;
 }

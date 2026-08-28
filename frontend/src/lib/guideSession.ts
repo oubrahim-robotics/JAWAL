@@ -12,6 +12,8 @@ export interface CurrentGuide {
   specialties: string[];
   area: string;
   priceRange: string | null;
+  dailyRate: number | null;
+  currency: string;
   status: "PENDING" | "APPROVED" | "REJECTED";
 }
 
@@ -39,6 +41,8 @@ export async function getCurrentGuide(): Promise<CurrentGuide | null> {
     specialties: guide.specialties,
     area: guide.area,
     priceRange: guide.priceRange,
+    dailyRate: guide.dailyRate,
+    currency: guide.currency,
     status: guide.status,
   };
 }
