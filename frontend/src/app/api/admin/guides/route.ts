@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdminSession } from "@/lib/adminSession";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/session";
 
 export async function GET() {
-  const user = await getCurrentUser();
-  if (!user || !isAdminEmail(user.email)) {
+  if (!(await isAdminSession())) {
     return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   }
 
