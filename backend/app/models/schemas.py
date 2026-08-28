@@ -29,3 +29,49 @@ class DemoLandmarkOption(BaseModel):
     id: str
     landmark_name: str
     scan_type: ScanType
+
+
+Interest = Literal[
+    "culture",
+    "history",
+    "gastronomy",
+    "nature",
+    "shopping",
+    "nightlife",
+    "photography",
+    "heritage",
+    "adventure",
+    "family",
+]
+
+
+class TripPlanRequest(BaseModel):
+    days: int = Field(ge=1, le=14)
+    daily_budget: int = Field(ge=0)
+    currency: str = Field(min_length=1, max_length=8)
+    interests: list[Interest]
+    language: LanguageCode
+
+
+class TripBlock(BaseModel):
+    time: str
+    title: str
+    description: str
+    category: str
+    estimated_cost: int
+    landmark_id: str | None = None
+
+
+class TripDay(BaseModel):
+    day_number: int
+    theme: str
+    day_total_cost: int
+    blocks: list[TripBlock]
+
+
+class TripPlanResult(BaseModel):
+    destination: str
+    currency: str
+    total_estimated_cost: int
+    budget_note: str
+    days: list[TripDay]

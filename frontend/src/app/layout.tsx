@@ -24,17 +24,17 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: "ATHAR (أثر)",
-  description: "Point your phone at Casablanca's heritage and hear it speak.",
+  title: "Jawal (جوال)",
+  description: "Your travel companion for Casablanca — scan a monument or a craft detail and hear its story, in your language.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "ATHAR",
+    title: "Jawal",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3ecdb",
+  themeColor: "#f5efe0",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,

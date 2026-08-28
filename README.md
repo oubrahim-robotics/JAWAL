@@ -1,4 +1,6 @@
-# ATHAR (أثر)
+# Jawal (جوال)
+
+_Formerly ATHAR. This repo is being rebuilt into Jawal, a broader smart-tourism travel companion — the scanning/narration feature below is now Jawal's "Digital Guide" pillar; more pillars (AI trip planner, local guide directory, homestay directory, trust scores) are being added incrementally._
 
 AI-powered PWA that turns a phone camera into a cultural lens for Casablanca's heritage: dual-mode vision (Macro monuments / Micro craftsmanship), multilingual AI narration, gamified quests, and real user accounts.
 
@@ -32,7 +34,7 @@ python -m venv venv
 venv/Scripts/activate        # or `source venv/bin/activate` on macOS/Linux
 pip install -r requirements.txt
 cp .env.example .env         # then paste your OPENAI_API_KEY into .env
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 Health check: `curl http://localhost:8000/api/health`

@@ -1,4 +1,4 @@
-import { AuthUser, ScanRecordDTO } from "./types";
+import { AuthUser, ScanRecordDTO, TripPlanDTO, TripPlanResult } from "./types";
 
 async function parseJsonOrThrow(res: Response) {
   const data = await res.json().catch(() => ({}));
@@ -72,4 +72,31 @@ export async function fetchScanHistory(): Promise<ScanRecordDTO[]> {
   const res = await fetch("/api/scans");
   const data = await parseJsonOrThrow(res);
   return data.scans;
+}
+
+export interface SaveTripPlanInput {
+  destination: string;
+  days: number;
+  dailyBudget: number;
+  currency: string;
+  interests: string[];
+  language: string;
+  totalEstimatedCost: number;
+  budgetNote: string;
+  itinerary: TripPlanResult;
+}
+
+export async function saveTripPlan(input: SaveTripPlanInput): Promise<{ id: string }> {
+  const res = await fetch("/api/trip-plans", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  return parseJsonOrThrow(res);
+}
+
+export async function fetchTripPlans(): Promise<TripPlanDTO[]> {
+  const res = await fetch("/api/trip-plans");
+  const data = await parseJsonOrThrow(res);
+  return data.tripPlans;
 }

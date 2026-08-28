@@ -13,7 +13,7 @@ const en = {
     eyebrow: "Casablanca, read aloud",
     headline1: "Walls remember more",
     headline2: "than plaques admit.",
-    body: "Point your phone at a facade or a hand-cut tile, and ATHAR reads it the way a local historian would, then narrates the story back to you, in your own language.",
+    body: "Point your phone at a facade or a hand-cut tile, and Jawal reads it the way a local historian would, then narrates the story back to you, in your own language.",
     ctaStart: "Start scanning",
     ctaSignup: "Sign up free",
     ctaLogin: "Log in",
@@ -63,7 +63,7 @@ const en = {
     emphasis: "Casablanca's",
     suffix: " heritage?",
   },
-  footer: "ATHAR (أثر). Built for Smart Tourism & Smart Culture.",
+  footer: "Jawal (جوال). Built for Smart Tourism & Smart Culture.",
   auth: {
     login: {
       kicker: "Welcome back",
@@ -126,7 +126,7 @@ const en = {
     titlePrefix: "Heritage guides went ",
     titleEmphasis: "quiet",
     titleSuffix: ". We're giving them a voice back.",
-    intro: "Most cultural guides are static text on a laminated sign, if they exist at all. ATHAR is our attempt to replace that with something that actually looks back at you: a phone camera that reads a facade or a tile the way a local historian would, then tells you about it in your own language.",
+    intro: "Most cultural guides are static text on a laminated sign, if they exist at all. Jawal is our attempt to replace that with something that actually looks back at you: a phone camera that reads a facade or a tile the way a local historian would, then tells you about it in your own language.",
     pillarsKicker: "What we're building toward",
     pillars: [
       { title: "Accuracy over hallucination", body: "Every scan is checked against a grounding database of verified Casablanca landmarks and craftsmanship before the AI narrates anything, so the story you hear is anchored in real research, not a guess." },
@@ -137,7 +137,7 @@ const en = {
     facadeCaption: "1930s facade relief",
     whyKicker: "Why Casablanca",
     whyPara1: "Casablanca doesn't get talked about as a heritage city the way Fez or Marrakech do, but its streets carry two distinct architectural memories at once: centuries of Moroccan craftsmanship in zellige, gebs, and carved cedar, layered against a remarkable stretch of 1920s-30s Art Deco built during the French protectorate. Most visitors walk past both without knowing what they're looking at.",
-    whyPara2: "ATHAR starts there, grounded in real landmarks like the Hassan II Mosque, Cinéma Rialto, and the Habous quarter, because a smart tourism tool is only as good as the place it actually knows.",
+    whyPara2: "Jawal starts there, grounded in real landmarks like the Hassan II Mosque, Cinéma Rialto, and the Habous quarter, because a smart tourism tool is only as good as the place it actually knows.",
     fieldNotesKicker: "Field notes on the build",
     fieldNotes: [
       { label: "Vision", value: "GPT-4o-mini, grounded against a curated landmark database" },

@@ -1,7 +1,14 @@
+import { readFileSync } from "fs";
+import { join } from "path";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+
+function logoDataUri() {
+  const buffer = readFileSync(join(process.cwd(), "public", "jwala-trimmed.png"));
+  return `data:image/png;base64,${buffer.toString("base64")}`;
+}
 
 export default function AppleIcon() {
   return new ImageResponse(
@@ -13,35 +20,11 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f3ecdb",
+          background: "#f5efe0",
         }}
       >
-        <div style={{ position: "relative", width: 100, height: 100, display: "flex" }}>
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: 100,
-              height: 100,
-              border: "7px solid #1c4a80",
-              transform: "rotate(0deg)",
-              display: "flex",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: 100,
-              height: 100,
-              border: "7px solid #241d13",
-              transform: "rotate(45deg)",
-              display: "flex",
-            }}
-          />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoDataUri()} width={148} height={148} style={{ objectFit: "contain" }} alt="" />
       </div>
     ),
     { ...size }

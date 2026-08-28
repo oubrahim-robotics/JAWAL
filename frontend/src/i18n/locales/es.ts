@@ -15,7 +15,7 @@ const es: Dictionary = {
     eyebrow: "Casablanca, contada en voz alta",
     headline1: "Los muros recuerdan más",
     headline2: "de lo que admite una placa.",
-    body: "Apunta tu teléfono a una fachada o a un azulejo tallado a mano, y ATHAR lo lee como lo haría un historiador local, luego te narra la historia, en tu propio idioma.",
+    body: "Apunta tu teléfono a una fachada o a un azulejo tallado a mano, y Jawal lo lee como lo haría un historiador local, luego te narra la historia, en tu propio idioma.",
     ctaStart: "Empezar a escanear",
     ctaSignup: "Regístrate gratis",
     ctaLogin: "Iniciar sesión",
@@ -65,7 +65,7 @@ const es: Dictionary = {
     emphasis: "Casablanca",
     suffix: "?",
   },
-  footer: "ATHAR (أثر). Creado para Smart Tourism & Smart Culture.",
+  footer: "Jawal (جوال). Creado para Smart Tourism & Smart Culture.",
   auth: {
     login: {
       kicker: "Bienvenido de nuevo",
@@ -128,7 +128,7 @@ const es: Dictionary = {
     titlePrefix: "Las guías del patrimonio se quedaron ",
     titleEmphasis: "calladas",
     titleSuffix: ". Les devolvemos la voz.",
-    intro: "La mayoría de las guías culturales son texto estático en un cartel plastificado, si es que existen. ATHAR es nuestro intento de reemplazar eso con algo que realmente te mira de vuelta: una cámara de teléfono que lee una fachada o un azulejo como lo haría un historiador local, y luego te lo cuenta en tu propio idioma.",
+    intro: "La mayoría de las guías culturales son texto estático en un cartel plastificado, si es que existen. Jawal es nuestro intento de reemplazar eso con algo que realmente te mira de vuelta: una cámara de teléfono que lee una fachada o un azulejo como lo haría un historiador local, y luego te lo cuenta en tu propio idioma.",
     pillarsKicker: "Hacia dónde vamos",
     pillars: [
       { title: "Precisión antes que invención", body: "Cada escaneo se verifica contra una base de datos de monumentos y artesanía de Casablanca comprobados antes de que la IA narre nada, para que la historia que escuchas esté anclada en investigación real, no en una suposición." },
@@ -139,7 +139,7 @@ const es: Dictionary = {
     facadeCaption: "Relieve de fachada de los años 1930",
     whyKicker: "Por qué Casablanca",
     whyPara1: "No se habla de Casablanca como ciudad patrimonial de la forma en que se habla de Fez o Marrakech, pero sus calles llevan dos memorias arquitectónicas distintas a la vez: siglos de artesanía marroquí en zellige, gebs y cedro tallado, superpuestos a un notable tramo de Art Déco de los años 1920-1930 construido durante el protectorado francés. La mayoría de los visitantes pasan junto a ambos sin saber qué están viendo.",
-    whyPara2: "ATHAR empieza ahí, anclado en monumentos reales como la Mezquita Hassan II, el Cinéma Rialto y el barrio Habous, porque una herramienta de turismo inteligente vale tanto como el lugar que realmente conoce.",
+    whyPara2: "Jawal empieza ahí, anclado en monumentos reales como la Mezquita Hassan II, el Cinéma Rialto y el barrio Habous, porque una herramienta de turismo inteligente vale tanto como el lugar que realmente conoce.",
     fieldNotesKicker: "Notas de campo sobre la construcción",
     fieldNotes: [
       { label: "Visión", value: "GPT-4o-mini, anclado en una base de datos de monumentos curada" },

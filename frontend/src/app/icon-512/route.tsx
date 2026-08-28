@@ -1,4 +1,11 @@
+import { readFileSync } from "fs";
+import { join } from "path";
 import { ImageResponse } from "next/og";
+
+function logoDataUri() {
+  const buffer = readFileSync(join(process.cwd(), "public", "jwala-trimmed.png"));
+  return `data:image/png;base64,${buffer.toString("base64")}`;
+}
 
 export async function GET() {
   return new ImageResponse(
@@ -10,35 +17,11 @@ export async function GET() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f3ecdb",
+          background: "#f5efe0",
         }}
       >
-        <div style={{ position: "relative", width: 260, height: 260, display: "flex" }}>
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: 260,
-              height: 260,
-              border: "16px solid #1c4a80",
-              transform: "rotate(0deg)",
-              display: "flex",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: 260,
-              height: 260,
-              border: "16px solid #241d13",
-              transform: "rotate(45deg)",
-              display: "flex",
-            }}
-          />
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoDataUri()} width={380} height={380} style={{ objectFit: "contain" }} alt="" />
       </div>
     ),
     { width: 512, height: 512 }

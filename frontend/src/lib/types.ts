@@ -57,3 +57,66 @@ export interface ScanRecordDTO {
   source: string;
   scannedAt: string;
 }
+
+export type Interest =
+  | "culture"
+  | "history"
+  | "gastronomy"
+  | "nature"
+  | "shopping"
+  | "nightlife"
+  | "photography"
+  | "heritage"
+  | "adventure"
+  | "family";
+
+export const INTERESTS: Interest[] = [
+  "culture",
+  "history",
+  "gastronomy",
+  "nature",
+  "shopping",
+  "nightlife",
+  "photography",
+  "heritage",
+  "adventure",
+  "family",
+];
+
+export interface TripBlock {
+  time: string;
+  title: string;
+  description: string;
+  category: string;
+  estimated_cost: number;
+  landmark_id: string | null;
+}
+
+export interface TripDay {
+  day_number: number;
+  theme: string;
+  day_total_cost: number;
+  blocks: TripBlock[];
+}
+
+export interface TripPlanResult {
+  destination: string;
+  currency: string;
+  total_estimated_cost: number;
+  budget_note: string;
+  days: TripDay[];
+}
+
+export interface TripPlanDTO {
+  id: string;
+  destination: string;
+  days: number;
+  dailyBudget: number;
+  currency: string;
+  interests: string[];
+  language: string;
+  totalEstimatedCost: number;
+  budgetNote: string;
+  itinerary: TripPlanResult;
+  createdAt: string;
+}

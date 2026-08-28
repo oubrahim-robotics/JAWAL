@@ -1,4 +1,4 @@
-import { DemoLandmarkOption, LanguageCode, ScanResult, ScanType } from "./types";
+import { DemoLandmarkOption, Interest, LanguageCode, ScanResult, ScanType, TripPlanResult } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -37,6 +37,31 @@ export async function fetchDemoScan(landmarkId: string, language: LanguageCode):
   if (!res.ok) {
     const detail = await res.text();
     throw new Error(`Demo scan failed (${res.status}): ${detail}`);
+  }
+  return res.json();
+}
+
+export async function generateTripPlan(input: {
+  days: number;
+  dailyBudget: number;
+  currency: string;
+  interests: Interest[];
+  language: LanguageCode;
+}): Promise<TripPlanResult> {
+  const res = await fetch(`${API_BASE}/api/plan`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      days: input.days,
+      daily_budget: input.dailyBudget,
+      currency: input.currency,
+      interests: input.interests,
+      language: input.language,
+    }),
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(`Trip plan failed (${res.status}): ${detail}`);
   }
   return res.json();
 }

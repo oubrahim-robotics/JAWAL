@@ -10,6 +10,7 @@ import HowItWorks from "@/components/HowItWorks";
 import PassportPanel from "@/components/PassportPanel";
 import Reveal from "@/components/Reveal";
 import ScrollCue from "@/components/ScrollCue";
+import SocialLinks from "@/components/SocialLinks";
 
 export default async function LandingPage() {
   const user = await getCurrentUser();
@@ -118,7 +119,8 @@ export default async function LandingPage() {
 
       <footer className="border-t border-border-strong">
         <CamelMascot />
-        <div className="px-5 pb-8 flex flex-col items-center gap-2 text-center text-xs text-muted">
+        <div className="px-5 pb-8 flex flex-col items-center gap-3 text-center text-xs text-muted">
+          <SocialLinks />
           <p>{t.footer}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <a href="mailto:contact@techermanos.org" className="hover:text-cobalt transition-colors">

@@ -15,7 +15,7 @@ const de: Dictionary = {
     eyebrow: "Casablanca, laut vorgelesen",
     headline1: "Wände erinnern sich besser",
     headline2: "als jede Tafel zugibt.",
-    body: "Richte dein Handy auf eine Fassade oder eine handgeschnittene Fliese, und ATHAR liest sie wie ein einheimischer Historiker, und erzählt dir die Geschichte anschließend in deiner eigenen Sprache.",
+    body: "Richte dein Handy auf eine Fassade oder eine handgeschnittene Fliese, und Jawal liest sie wie ein einheimischer Historiker, und erzählt dir die Geschichte anschließend in deiner eigenen Sprache.",
     ctaStart: "Jetzt scannen",
     ctaSignup: "Kostenlos registrieren",
     ctaLogin: "Anmelden",
@@ -65,7 +65,7 @@ const de: Dictionary = {
     emphasis: "Casablanca",
     suffix: " zu entdecken?",
   },
-  footer: "ATHAR (أثر). Entwickelt für Smart Tourism & Smart Culture.",
+  footer: "Jawal (جوال). Entwickelt für Smart Tourism & Smart Culture.",
   auth: {
     login: {
       kicker: "Willkommen zurück",
@@ -128,7 +128,7 @@ const de: Dictionary = {
     titlePrefix: "Reiseführer zum Kulturerbe sind ",
     titleEmphasis: "verstummt",
     titleSuffix: ". Wir geben ihnen die Stimme zurück.",
-    intro: "Die meisten Kulturführer sind statischer Text auf einem laminierten Schild, falls überhaupt vorhanden. ATHAR ist unser Versuch, das durch etwas zu ersetzen, das wirklich zurückblickt: eine Handykamera, die eine Fassade oder eine Fliese liest wie ein einheimischer Historiker und dir dann in deiner eigenen Sprache davon erzählt.",
+    intro: "Die meisten Kulturführer sind statischer Text auf einem laminierten Schild, falls überhaupt vorhanden. Jawal ist unser Versuch, das durch etwas zu ersetzen, das wirklich zurückblickt: eine Handykamera, die eine Fassade oder eine Fliese liest wie ein einheimischer Historiker und dir dann in deiner eigenen Sprache davon erzählt.",
     pillarsKicker: "Woran wir arbeiten",
     pillars: [
       { title: "Genauigkeit statt Halluzination", body: "Jeder Scan wird gegen eine Datenbank verifizierter Casablanca-Wahrzeichen und Handwerkskunst geprüft, bevor die KI etwas erzählt, damit die Geschichte auf echter Recherche beruht, nicht auf Vermutungen." },
@@ -139,7 +139,7 @@ const de: Dictionary = {
     facadeCaption: "Fassadenrelief aus den 1930ern",
     whyKicker: "Warum Casablanca",
     whyPara1: "Casablanca gilt nicht als Kulturerbe-Stadt wie Fès oder Marrakesch, doch seine Straßen tragen gleich zwei architektonische Erinnerungen: Jahrhunderte marokkanischer Handwerkskunst in Zellige, Gebs und geschnitzter Zeder, überlagert von einer bemerkenswerten Art-Déco-Strecke aus den 1920er-30er Jahren, erbaut während des französischen Protektorats. Die meisten Besucher gehen an beidem vorbei, ohne zu wissen, was sie sehen.",
-    whyPara2: "Genau dort setzt ATHAR an, verankert in echten Wahrzeichen wie der Hassan-II-Moschee, dem Cinéma Rialto und dem Habous-Viertel, denn ein smartes Tourismus-Tool ist nur so gut wie sein tatsächliches Wissen über den Ort.",
+    whyPara2: "Genau dort setzt Jawal an, verankert in echten Wahrzeichen wie der Hassan-II-Moschee, dem Cinéma Rialto und dem Habous-Viertel, denn ein smartes Tourismus-Tool ist nur so gut wie sein tatsächliches Wissen über den Ort.",
     fieldNotesKicker: "Notizen vom Bau",
     fieldNotes: [
       { label: "Vision", value: "GPT-4o-mini, verankert in einer kuratierten Wahrzeichen-Datenbank" },
