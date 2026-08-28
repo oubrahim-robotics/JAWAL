@@ -10,8 +10,8 @@ export default async function AdminStaysPage() {
   });
 
   return (
-    <main className="px-8 py-10 flex flex-col items-start gap-6">
-      <h1 className="font-display text-2xl">{t.admin.staysHeading}</h1>
+    <main className="p-5 md:p-8 xl:p-12"><div className="mx-auto max-w-[1280px]">
+      <header className="mb-8 border-b border-border pb-7"><p className="eyebrow text-sm text-cobalt">Moderation</p><h1 className="mt-1 font-display text-4xl lg:text-5xl">{t.admin.staysHeading}</h1><p className="mt-2 text-sm text-muted">Inspect submitted properties, host details, pricing and capacity.</p></header>
       <AdminStayList
         initialStays={stays.map((s) => ({
           id: s.id,
@@ -30,6 +30,6 @@ export default async function AdminStaysPage() {
           host: s.host,
         }))}
       />
-    </main>
+    </div></main>
   );
 }

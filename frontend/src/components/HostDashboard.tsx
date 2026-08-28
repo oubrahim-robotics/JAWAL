@@ -7,6 +7,7 @@ import { createStay, fetchHostConversations, fetchHostStays, logoutHost, updateS
 import { HostConversationDTO, HostProfile, HostStayDTO } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 import DashboardShell, { MiniChart } from "./DashboardShell";
+import { House, MessageSquare } from "lucide-react";
 
 type Tab = "stays" | "messages";
 
@@ -113,7 +114,7 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
 
   return (
     <DashboardShell title={host.displayName} subtitle="Track your properties, guest interest and conversations." active={tab} onNavigate={(id) => setTab(id as Tab)} onLogout={handleLogout}
-      nav={[{ id: "stays", label: t.hostDashboard.staysTab, icon: "⌂" }, { id: "messages", label: t.hostDashboard.messagesTab, icon: "✉" }]}
+      nav={[{ id: "stays", label: t.hostDashboard.staysTab, icon: House }, { id: "messages", label: t.hostDashboard.messagesTab, icon: MessageSquare }]}
       stats={[{ label: "Total stays", value: stays?.length ?? "—", change: "+1" }, { label: "Approved", value: stays?.filter(s => s.status === "APPROVED").length ?? "—" }, { label: "Messages", value: conversations?.length ?? "—", change: "+8%" }, { label: "Occupancy", value: "74%", change: "+12%" }]}
     >
 

@@ -28,7 +28,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       badges: { select: { name: true }, orderBy: { earnedAt: "asc" } },
     },
   });
-  if (!user) return null;
+  if (!user || user.banned) return null;
 
   return {
     id: user.id,

@@ -24,6 +24,9 @@ export async function POST(request: Request) {
   if (!user || !valid) {
     return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
   }
+  if (user.banned) {
+    return NextResponse.json({ error: "This account has been suspended." }, { status: 403 });
+  }
 
   const token = await createSessionToken(user.id);
   const cookieStore = await cookies();

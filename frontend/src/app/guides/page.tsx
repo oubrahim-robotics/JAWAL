@@ -44,9 +44,7 @@ export default async function GuidesPage() {
               className="flex flex-col gap-3 border border-border-strong bg-surface p-5 hover:bg-surface-raised transition-colors"
             >
               <div className="flex items-center gap-3">
-                <span className="stamp-ring flex h-12 w-12 shrink-0 items-center justify-center font-display italic text-lg">
-                  {guide.displayName.charAt(0).toUpperCase()}
-                </span>
+                <span className="stamp-ring flex h-12 w-12 shrink-0 bg-cover bg-center" style={{ backgroundImage: `url(${guide.photoUrl})` }} aria-label={`${guide.displayName} profile photo`} />
                 <div>
                   <p className="font-display text-lg leading-tight">{guide.displayName}</p>
                   <p className="text-xs text-muted">{guide.area}</p>

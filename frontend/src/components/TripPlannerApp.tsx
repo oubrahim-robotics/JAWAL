@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { Check } from "lucide-react";
 import LanguageSelector from "@/components/LanguageSelector";
 import { generateTripPlan } from "@/lib/api";
 import { saveTripPlan } from "@/lib/accountApi";
@@ -88,7 +89,7 @@ export default function TripPlannerApp() {
                   {t.planner.totalLabel}: {result.total_estimated_cost} {result.currency}
                 </p>
                 <p className="text-xs text-muted mt-1">{result.budget_note}</p>
-                  {saved && <p className="text-xs text-saffron mt-2">✓ {t.planner.savedNote}</p>}
+                  {saved && <p className="flex items-center gap-1 text-xs text-saffron mt-2"><Check size={14} />{t.planner.savedNote}</p>}
                 </div>
                 <button onClick={resetForm} className="rounded-full border border-border-strong px-6 py-3 text-sm hover:bg-foreground hover:text-surface transition-colors">{t.planner.planAgain}</button>
               </div>

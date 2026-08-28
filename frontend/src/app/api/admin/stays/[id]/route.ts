@@ -17,3 +17,10 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const stay = await prisma.stay.update({ where: { id }, data: { status } });
   return NextResponse.json({ stay });
 }
+
+export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+  if (!(await isAdminSession())) return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+  const { id } = await params;
+  await prisma.stay.delete({ where: { id } });
+  return NextResponse.json({ success: true });
+}

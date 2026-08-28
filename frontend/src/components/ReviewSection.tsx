@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Star } from "lucide-react";
 import { fetchGuideReviews, submitGuideReview } from "@/lib/guideApi";
 import { fetchStayReviews, submitStayReview } from "@/lib/stayApi";
 import { ReviewsResponse } from "@/lib/types";
@@ -93,7 +94,7 @@ export default function ReviewSection({ kind, targetId }: { kind: "guide" | "sta
                   className={`text-2xl leading-none ${n <= rating ? "text-saffron" : "text-border-strong"}`}
                   aria-label={`${n} stars`}
                 >
-                  ★
+                  <Star size={22} fill="currentColor" />
                 </button>
               ))}
             </div>

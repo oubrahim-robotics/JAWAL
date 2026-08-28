@@ -17,6 +17,9 @@ export async function POST(request: Request) {
   if (!guide || !valid) {
     return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
   }
+  if (guide.status === "REJECTED") {
+    return NextResponse.json({ error: "This guide account has been suspended." }, { status: 403 });
+  }
 
   const token = await createGuideSessionToken(guide.id);
   const cookieStore = await cookies();

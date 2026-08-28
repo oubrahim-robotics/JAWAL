@@ -29,7 +29,7 @@ export async function getCurrentGuide(): Promise<CurrentGuide | null> {
   if (!guideId) return null;
 
   const guide = await prisma.guide.findUnique({ where: { id: guideId } });
-  if (!guide) return null;
+  if (!guide || guide.status === "REJECTED") return null;
 
   return {
     id: guide.id,

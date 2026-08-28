@@ -9,6 +9,7 @@ import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 import { fetchCurrentGuide, logoutGuide } from "@/lib/guideApi";
 import type { GuideProfile } from "@/lib/types";
+import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
@@ -152,7 +153,7 @@ export default function Navbar() {
             className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-border"
             aria-label="Toggle menu"
           >
-            <span className="text-sm">{mobileOpen ? "✕" : "☰"}</span>
+            {mobileOpen ? <X size={18}/> : <Menu size={19}/>} 
           </button>
         </div>
       </div>

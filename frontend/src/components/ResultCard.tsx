@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { Award, Pause, Play } from "lucide-react";
 import { ScanResult } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 
@@ -73,7 +74,7 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
             transition={{ delay: 0.6, type: "spring", stiffness: 300, damping: 12 }}
             className="stamp-ring-saffron flex h-9 w-9 shrink-0 items-center justify-center text-xs"
           >
-            ✦
+            <Award size={17} />
           </motion.span>
           <div>
             <p className="text-[10px] uppercase tracking-wide text-muted">{t.resultCard.newBadge}</p>
@@ -89,7 +90,7 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-surface text-xs"
             aria-label={isPlaying ? "Pause narration" : "Play narration"}
           >
-            {isPlaying ? "❚❚" : "▶"}
+            {isPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
           </button>
           <div className="flex-1">
             <p className="text-sm">{t.resultCard.listen}</p>

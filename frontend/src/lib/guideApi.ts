@@ -21,6 +21,7 @@ export interface RegisterGuideInput {
   email: string;
   password: string;
   displayName: string;
+  photoUrl: string;
   bio: string;
   area: string;
   languages: string[];
@@ -52,6 +53,10 @@ export async function loginGuide(input: { email: string; password: string }): Pr
 
 export async function logoutGuide(): Promise<void> {
   await fetch("/api/guide-auth/logout", { method: "POST" });
+}
+export async function changeGuidePassword(currentPassword: string, newPassword: string): Promise<void> {
+  const res = await fetch("/api/guide-auth/password", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ currentPassword, newPassword }) });
+  await parseJsonOrThrow(res);
 }
 
 export async function fetchCurrentGuide(): Promise<GuideProfile | null> {

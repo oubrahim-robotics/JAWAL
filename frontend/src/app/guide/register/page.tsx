@@ -12,6 +12,7 @@ export default function GuideRegisterPage() {
   const { dict: t } = useLocale();
   const router = useRouter();
   const [displayName, setDisplayName] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [bio, setBio] = useState("");
@@ -35,6 +36,7 @@ export default function GuideRegisterPage() {
         email,
         password,
         displayName,
+        photoUrl,
         bio,
         area,
         languages,
@@ -72,6 +74,8 @@ export default function GuideRegisterPage() {
             className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
           />
         </label>
+
+        <label className="sm:col-span-2 flex flex-col gap-1 text-sm">Profile photo URL<input type="url" required value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder="https://example.com/portrait.jpg" className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt" /><span className="text-xs text-muted">Required. Use a clear portrait photo.</span></label>
 
         <label className="flex flex-col gap-1 text-sm">
           {t.guideAuth.register.email}

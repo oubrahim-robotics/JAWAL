@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { Music2 } from "lucide-react";
 
 const STORAGE_KEY = "athar_music_on";
 
@@ -65,7 +66,7 @@ export default function BackgroundMusic() {
             ))}
           </span>
         ) : (
-          <span className="text-sm text-muted">♪</span>
+          <Music2 size={17} className="text-muted" />
         )}
       </button>
     </>

@@ -8,6 +8,7 @@ export async function POST(request: Request) {
   const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body?.password === "string" ? body.password : "";
   const displayName = typeof body?.displayName === "string" ? body.displayName.trim() : "";
+  const photoUrl = typeof body?.photoUrl === "string" ? body.photoUrl.trim() : "";
   const bio = typeof body?.bio === "string" ? body.bio.trim() : "";
   const area = typeof body?.area === "string" ? body.area.trim() : "";
   const languages = Array.isArray(body?.languages) ? body.languages.filter((l: unknown) => typeof l === "string") : [];
@@ -20,8 +21,8 @@ export async function POST(request: Request) {
   if (password.length < 8) {
     return NextResponse.json({ error: "Password must be at least 8 characters." }, { status: 400 });
   }
-  if (!displayName || !bio || !area) {
-    return NextResponse.json({ error: "Name, bio, and area are required." }, { status: 400 });
+  if (!displayName || !photoUrl || !bio || !area) {
+    return NextResponse.json({ error: "Name, photo, bio, and area are required." }, { status: 400 });
   }
 
   const existing = await prisma.guide.findUnique({ where: { email } });
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
 
   const passwordHash = await hashPassword(password);
   const guide = await prisma.guide.create({
-    data: { email, passwordHash, displayName, bio, area, languages, specialties, priceRange },
+    data: { email, passwordHash, displayName, photoUrl, bio, area, languages, specialties, priceRange },
   });
 
   const token = await createGuideSessionToken(guide.id);

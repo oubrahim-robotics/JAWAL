@@ -3,9 +3,10 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ReactNode, useState } from "react";
+import { ArrowLeftToLine, ArrowRightFromLine, House, LogOut, type LucideIcon } from "lucide-react";
 
 type Stat = { label: string; value: string | number; change?: string };
-type NavItem = { id: string; label: string; icon: string };
+type NavItem = { id: string; label: string; icon: LucideIcon };
 
 export function MiniChart({ values }: { values: number[] }) {
   const data = values.length > 1 ? values : [0, ...(values.length ? values : [0])];
@@ -31,14 +32,14 @@ export default function DashboardShell({ title, subtitle, stats, nav, active, on
       <motion.aside animate={{ width: open ? 256 : 82 }} transition={{ type: "spring", stiffness: 280, damping: 28 }} className="sticky top-[72px] hidden h-[calc(100svh-72px)] shrink-0 overflow-hidden border-r border-border bg-foreground text-surface lg:flex lg:flex-col">
         <div className="flex h-20 items-center justify-between border-b border-white/10 px-5">
           {open && <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-display text-xl italic">Workspace</motion.span>}
-          <button onClick={() => setOpen(v => !v)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 hover:bg-white/10" aria-label={open ? "Close sidebar" : "Open sidebar"}>{open ? "←" : "→"}</button>
+          <button onClick={() => setOpen(v => !v)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 hover:bg-white/10" aria-label={open ? "Close sidebar" : "Open sidebar"}>{open ? <ArrowLeftToLine size={18}/> : <ArrowRightFromLine size={18}/>}</button>
         </div>
         <nav className="flex flex-1 flex-col gap-2 p-3 pt-6">
-          {nav.map(item => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex h-12 items-center gap-4 rounded-xl px-4 text-left text-sm transition-colors ${active === item.id ? "bg-cobalt text-white" : "text-white/60 hover:bg-white/10 hover:text-white"}`}><span className="w-5 shrink-0 text-center">{item.icon}</span>{open && <span className="whitespace-nowrap">{item.label}</span>}</button>)}
+          {nav.map(item => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex h-12 items-center gap-4 rounded-xl px-4 text-left text-sm transition-colors ${active === item.id ? "bg-cobalt text-white" : "text-white/60 hover:bg-white/10 hover:text-white"}`}><item.icon size={19} className="shrink-0"/>{open && <span className="whitespace-nowrap">{item.label}</span>}</button>)}
         </nav>
         <div className="border-t border-white/10 p-3">
-          <Link href="/" className="flex h-11 items-center gap-4 rounded-xl px-4 text-sm text-white/60 hover:bg-white/10"><span>⌂</span>{open && "Back to Jowal"}</Link>
-          <button onClick={onLogout} className="flex h-11 w-full items-center gap-4 rounded-xl px-4 text-sm text-red-300 hover:bg-white/10"><span>↗</span>{open && "Log out"}</button>
+          <Link href="/" className="flex h-11 items-center gap-4 rounded-xl px-4 text-sm text-white/60 hover:bg-white/10"><House size={18}/>{open && "Back to Jowal"}</Link>
+          <button onClick={onLogout} className="flex h-11 w-full items-center gap-4 rounded-xl px-4 text-sm text-red-300 hover:bg-white/10"><LogOut size={18}/>{open && "Log out"}</button>
         </div>
       </motion.aside>
       <section className="min-w-0 flex-1 p-5 md:p-8 xl:p-12">

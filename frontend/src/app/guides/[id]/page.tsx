@@ -38,9 +38,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
 
       <section className="w-full max-w-xl flex flex-col gap-6 border border-border-strong bg-surface p-7">
         <div className="flex items-center gap-4">
-          <span className="stamp-ring flex h-16 w-16 shrink-0 items-center justify-center font-display italic text-2xl">
-            {guide.displayName.charAt(0).toUpperCase()}
-          </span>
+          <span className="stamp-ring flex h-20 w-20 shrink-0 bg-cover bg-center" style={{ backgroundImage: `url(${guide.photoUrl})` }} aria-label={`${guide.displayName} profile photo`} />
           <div>
             <h1 className="font-display text-2xl leading-tight">{guide.displayName}</h1>
             <p className="text-sm text-muted">{guide.area}</p>
