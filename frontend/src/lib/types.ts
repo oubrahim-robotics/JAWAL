@@ -152,6 +152,7 @@ export interface AdminGuideDTO extends GuideProfile {
   createdAt: string;
   quizScore?: number | null;
   quizPassed?: boolean;
+  quizAnswers?: number[];
 }
 
 export interface MessageDTO {
@@ -213,6 +214,7 @@ export interface HostStayDTO {
 
 export interface AdminStayDTO extends HostStayDTO {
   host: { displayName: string; email: string };
+  bookings: StayBookingDTO[];
 }
 
 export interface HostProfile {
@@ -342,6 +344,7 @@ export interface ProviderServiceDTO {
 
 export interface AdminServiceDTO extends ProviderServiceDTO {
   provider: { displayName: string; email: string };
+  bookings: ServiceBookingDTO[];
 }
 
 export interface ProviderProfile {

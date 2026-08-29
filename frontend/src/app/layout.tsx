@@ -4,6 +4,7 @@ import AuthProvider from "@/components/AuthProvider";
 import BackgroundMusic from "@/components/BackgroundMusic";
 import LocaleProvider from "@/components/LocaleProvider";
 import Navbar from "@/components/Navbar";
+import BottomNav from "@/components/BottomNav";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import ChatAssistant from "@/components/ChatAssistant";
 import { LOCALE_META } from "@/i18n/config";
@@ -53,7 +54,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       dir={dir}
       className={`${bodoniModa.variable} ${bricolage.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
         <ServiceWorkerRegistration />
         <LocaleProvider initialLocale={locale}>
           <AuthProvider initialUser={user}>
@@ -61,6 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {children}
             <ChatAssistant />
             <BackgroundMusic />
+            <BottomNav />
           </AuthProvider>
         </LocaleProvider>
       </body>

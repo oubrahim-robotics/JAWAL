@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { createGuideSessionToken, guideSessionCookieOptions, GUIDE_SESSION_COOKIE_NAME, hashPassword } from "@/lib/guideAuth";
+import { GUIDE_QUIZ_CORRECT_ANSWERS, GUIDE_QUIZ_PASS_THRESHOLD } from "@/lib/guideQuiz";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
@@ -15,9 +16,9 @@ export async function POST(request: Request) {
   const specialties = Array.isArray(body?.specialties) ? body.specialties.filter((s: unknown) => typeof s === "string") : [];
   const priceRange = typeof body?.priceRange === "string" ? body.priceRange.trim() : null;
   const quizAnswers = Array.isArray(body?.quizAnswers) ? body.quizAnswers.map(Number) : [];
-  const correctAnswers = [1, 2, 1, 2];
-  const quizScore = correctAnswers.reduce((score, answer, index) => score + (quizAnswers[index] === answer ? 1 : 0), 0);
-  const quizPassed = quizScore >= 3;
+  const correctAnswers = GUIDE_QUIZ_CORRECT_ANSWERS;
+  const quizScore = correctAnswers.reduce((score: number, answer, index) => score + (quizAnswers[index] === answer ? 1 : 0), 0);
+  const quizPassed = quizScore >= GUIDE_QUIZ_PASS_THRESHOLD;
 
   if (!email || !email.includes("@")) {
     return NextResponse.json({ error: "A valid email is required." }, { status: 400 });
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
 
   const passwordHash = await hashPassword(password);
   const guide = await prisma.guide.create({
-    data: { email, passwordHash, displayName, photoUrl, bio, area, languages, specialties, priceRange, quizScore, quizPassed },
+    data: { email, passwordHash, displayName, photoUrl, bio, area, languages, specialties, priceRange, quizScore, quizPassed, quizAnswers },
   });
 
   const token = await createGuideSessionToken(guide.id);

@@ -6,7 +6,10 @@ export default async function AdminServicesPage() {
   const { dict: t } = await getServerDictionary();
   const services = await prisma.service.findMany({
     orderBy: { createdAt: "desc" },
-    include: { provider: { select: { displayName: true, email: true } } },
+    include: {
+      provider: { select: { displayName: true, email: true } },
+      bookings: { orderBy: { createdAt: "desc" }, include: { user: { select: { displayName: true } } } },
+    },
   });
 
   return (
@@ -31,6 +34,17 @@ export default async function AdminServicesPage() {
             status: s.status,
             createdAt: s.createdAt.toISOString(),
             provider: s.provider,
+            bookings: s.bookings.map((b) => ({
+              id: b.id,
+              serviceId: b.serviceId,
+              user: b.user,
+              quantity: b.quantity,
+              scheduledFor: b.scheduledFor ? b.scheduledFor.toISOString() : null,
+              totalPrice: b.totalPrice,
+              currency: b.currency,
+              status: b.status,
+              createdAt: b.createdAt.toISOString(),
+            })),
           }))}
         />
       </div>

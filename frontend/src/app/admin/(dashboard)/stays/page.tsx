@@ -6,7 +6,10 @@ export default async function AdminStaysPage() {
   const { dict: t } = await getServerDictionary();
   const stays = await prisma.stay.findMany({
     orderBy: { createdAt: "desc" },
-    include: { host: { select: { displayName: true, email: true } } },
+    include: {
+      host: { select: { displayName: true, email: true } },
+      bookings: { orderBy: { createdAt: "desc" }, include: { user: { select: { displayName: true } } } },
+    },
   });
 
   return (
@@ -30,6 +33,18 @@ export default async function AdminStaysPage() {
           status: s.status,
           createdAt: s.createdAt.toISOString(),
           host: s.host,
+          bookings: s.bookings.map((b) => ({
+            id: b.id,
+            stayId: b.stayId,
+            user: b.user,
+            checkIn: b.checkIn.toISOString(),
+            checkOut: b.checkOut.toISOString(),
+            guests: b.guests,
+            totalPrice: b.totalPrice,
+            currency: b.currency,
+            status: b.status,
+            createdAt: b.createdAt.toISOString(),
+          })),
         }))}
       />
     </div></main>

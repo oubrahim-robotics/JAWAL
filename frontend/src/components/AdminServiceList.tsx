@@ -4,7 +4,13 @@ import { useState } from "react";
 import { updateServiceStatus } from "@/lib/providerApi";
 import { AdminServiceDTO } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
-import { Ban, Briefcase, Check, Eye, MapPin, Trash2, X } from "lucide-react";
+import { Ban, Briefcase, Calendar, Check, Eye, MapPin, Trash2, X } from "lucide-react";
+
+const BOOKING_STATUS_STYLE: Record<string, string> = {
+  PAID: "bg-green-100 text-green-800",
+  PENDING_PAYMENT: "bg-amber-100 text-amber-800",
+  CANCELLED: "bg-red-100 text-red-800",
+};
 
 const STATUS_LABEL_KEY = {
   PENDING: "pending",
@@ -124,12 +130,12 @@ export default function AdminServiceList({ initialServices }: { initialServices:
       ))}
       {selected && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-4"
+          className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-black/55 p-4"
           onMouseDown={(e) => {
             if (e.target === e.currentTarget) setSelected(null);
           }}
         >
-          <div className="w-full max-w-2xl bg-surface p-7 shadow-2xl">
+          <div className="my-8 w-full max-w-2xl bg-surface p-7 shadow-2xl">
             <div className="flex justify-between">
               <div>
                 <p className="eyebrow text-sm text-cobalt">Service listing</p>
@@ -163,6 +169,37 @@ export default function AdminServiceList({ initialServices }: { initialServices:
                   {selected.price} {selected.currency} / {t.servicesPage.unit[selected.priceUnit]}
                 </p>
               </div>
+            </div>
+            <div className="mt-6 border-t border-border pt-6">
+              <p className="mb-3 flex items-center gap-1.5 text-xs text-muted">
+                <Calendar size={13} />
+                Bookings ({selected.bookings.length})
+              </p>
+              {selected.bookings.length === 0 ? (
+                <p className="text-sm text-muted">No bookings yet.</p>
+              ) : (
+                <div className="space-y-2">
+                  {selected.bookings.map((booking) => (
+                    <div key={booking.id} className="flex items-center justify-between gap-3 border border-border px-3 py-2 text-sm">
+                      <div className="min-w-0">
+                        <p className="truncate font-medium">{booking.user?.displayName ?? "Tourist"}</p>
+                        <p className="text-xs text-muted">
+                          Qty {booking.quantity}
+                          {booking.scheduledFor ? ` · ${new Date(booking.scheduledFor).toLocaleDateString()}` : ""}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span className="text-sm font-medium">
+                          {booking.totalPrice} {booking.currency}
+                        </span>
+                        <span className={`rounded-full px-2.5 py-1 text-[11px] ${BOOKING_STATUS_STYLE[booking.status]}`}>
+                          {booking.status.replace("_", " ")}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
             {selected.status === "PENDING" && (
               <div className="mt-7 flex gap-3 border-t border-border pt-6">

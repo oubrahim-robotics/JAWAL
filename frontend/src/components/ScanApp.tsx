@@ -125,75 +125,75 @@ export default function ScanApp() {
             <ResultCard result={result} audioUrl={audioUrl} isNewBadge={isNewBadge} onScanAgain={resetHome} />
           </motion.div>
         ) : (
-          <motion.div key={view} {...fade} className="w-full grid gap-7 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)] items-start">
-            <aside className="panel-raised flex flex-col gap-6 p-6 lg:sticky lg:top-28">
-            <div className="w-full flex items-center justify-between border-b border-border pb-5">
-              <div>
-                <p className="text-sm">{t.scanApp.demoModeTitle}</p>
-                <p className="text-xs text-muted">{t.scanApp.demoModeSubtitle}</p>
-              </div>
+          <motion.div key={view} {...fade} className="w-full">
+            <div className="mb-4 flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => setDemoMode((v) => !v)}
-                className={`relative h-6 w-11 shrink-0 border transition-colors ${
-                  demoMode ? "bg-cobalt border-cobalt" : "bg-surface-raised border-border-strong"
+                className={`flex shrink-0 items-center gap-2 border px-3 py-2 text-xs font-medium transition-colors ${
+                  demoMode ? "border-cobalt bg-cobalt/5 text-cobalt" : "border-border bg-surface-raised text-muted"
                 }`}
-                aria-label="Toggle demo mode"
               >
-                <motion.span
-                  className="absolute top-0.5 h-4 w-4 bg-surface"
-                  animate={{ x: demoMode ? 24 : 4 }}
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
+                <span className={`relative h-5 w-9 shrink-0 border transition-colors ${demoMode ? "bg-cobalt border-cobalt" : "bg-surface border-border-strong"}`}>
+                  <motion.span
+                    className="absolute top-0.5 h-3.5 w-3.5 bg-surface"
+                    animate={{ x: demoMode ? 18 : 3 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  />
+                </span>
+                {t.scanApp.demoModeTitle}
               </button>
+
+              {!demoMode && (
+                <div className="flex shrink-0 gap-2">
+                  {(["Macro", "Micro"] as ScanType[]).map((type) => (
+                    <button
+                      key={type}
+                      onClick={() => setScanTypeHint(scanTypeHint === type ? undefined : type)}
+                      className={`px-3 py-2 text-xs font-medium border transition-colors ${
+                        scanTypeHint === type
+                          ? "bg-cobalt text-surface border-cobalt"
+                          : "bg-surface text-muted border-border"
+                      }`}
+                    >
+                      {type === "Macro" ? t.scanApp.macroScan : t.scanApp.microScan}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="min-w-[160px] flex-1">
+                <LanguageSelector value={language} onChange={setLanguage} />
+              </div>
             </div>
 
-            <LanguageSelector value={language} onChange={setLanguage} />
+            <section className="relative w-full overflow-hidden bg-black" style={{ height: "min(74vh, 760px)" }}>
+              {view === "home" && !demoMode && <CameraCapture onCapture={(blob) => handleCapture(blob)} />}
 
-            {!demoMode && (
-              <div className="grid grid-cols-2 gap-2">
-                {(["Macro", "Micro"] as ScanType[]).map((type) => (
+              {view === "home" && demoMode && (
+                <div className="flex h-full items-center justify-center p-6">
+                  <DemoPicker landmarks={demoLandmarks} onPick={handleDemoPick} loading={false} />
+                </div>
+              )}
+
+              {view === "loading" && (
+                <div className="flex h-full flex-col items-center justify-center gap-4">
+                  <div className="h-10 w-10 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                  <p className="eyebrow text-sm text-white/70">{t.scanApp.loadingText}</p>
+                </div>
+              )}
+
+              {view === "error" && (
+                <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center">
+                  <p className="text-sm text-white">{errorMessage}</p>
+                  {!demoMode && <p className="text-xs text-white/60">{t.scanApp.networkHint}</p>}
                   <button
-                    key={type}
-                    onClick={() => setScanTypeHint(scanTypeHint === type ? undefined : type)}
-                    className={`px-4 py-3 text-xs font-medium border transition-colors ${
-                      scanTypeHint === type
-                        ? "bg-cobalt text-surface border-cobalt"
-                        : "bg-surface text-muted border-border"
-                    }`}
+                    onClick={resetHome}
+                    className="border border-white/40 px-5 py-2 text-sm font-medium text-white hover:bg-white hover:text-black transition-colors"
                   >
-                    {type === "Macro" ? t.scanApp.macroScan : t.scanApp.microScan}
+                    {t.scanApp.tryAgain}
                   </button>
-                ))}
-              </div>
-            )}
-            </aside>
-
-            <section className="panel-raised min-h-[620px] flex items-center justify-center p-5 lg:p-8">
-            {view === "home" && !demoMode && <CameraCapture onCapture={(blob) => handleCapture(blob)} />}
-
-            {view === "home" && demoMode && (
-              <DemoPicker landmarks={demoLandmarks} onPick={handleDemoPick} loading={false} />
-            )}
-
-            {view === "loading" && (
-              <div className="flex flex-col items-center gap-4 py-16">
-                <div className="h-10 w-10 rounded-full border-2 border-cobalt border-t-transparent animate-spin" />
-                <p className="eyebrow text-sm text-muted">{t.scanApp.loadingText}</p>
-              </div>
-            )}
-
-            {view === "error" && (
-              <div className="w-full max-w-sm flex flex-col items-center gap-4 border border-dashed border-brick px-4 py-6 text-center">
-                <p className="text-sm text-brick">{errorMessage}</p>
-                {!demoMode && <p className="text-xs text-muted">{t.scanApp.networkHint}</p>}
-                <button
-                  onClick={resetHome}
-                  className="border border-border-strong px-5 py-2 text-sm font-medium hover:bg-border-strong hover:text-surface transition-colors"
-                >
-                  {t.scanApp.tryAgain}
-                </button>
-              </div>
-            )}
+                </div>
+              )}
             </section>
           </motion.div>
         )}

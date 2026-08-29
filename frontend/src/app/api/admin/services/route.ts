@@ -9,7 +9,10 @@ export async function GET() {
 
   const services = await prisma.service.findMany({
     orderBy: { createdAt: "desc" },
-    include: { provider: { select: { displayName: true, email: true } } },
+    include: {
+      provider: { select: { displayName: true, email: true } },
+      bookings: { orderBy: { createdAt: "desc" }, include: { user: { select: { displayName: true } } } },
+    },
   });
   return NextResponse.json({ services });
 }

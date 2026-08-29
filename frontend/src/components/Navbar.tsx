@@ -3,13 +3,31 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 import { fetchCurrentGuide, logoutGuide } from "@/lib/guideApi";
 import type { GuideProfile } from "@/lib/types";
-import { Menu, Phone, X } from "lucide-react";
+import {
+  BedDouble,
+  Compass,
+  Home,
+  Info,
+  LogIn,
+  LogOut,
+  Map,
+  Menu,
+  MessageCircleMore,
+  Phone,
+  ScanLine,
+  Sparkles,
+  UserPlus,
+  Wrench,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 
 const EMERGENCY_NUMBER = "0703285402";
 
@@ -28,15 +46,22 @@ export default function Navbar() {
     fetchCurrentGuide().then(setGuide).catch(() => setGuide(null)).finally(() => setGuideLoading(false));
   }, [user]);
 
-  const NAV_LINKS = [
-    { href: "/", label: t.nav.home },
-    { href: "/demo", label: t.nav.demo },
-    { href: "/about", label: t.nav.about },
-    { href: "/scan", label: t.nav.scan },
-    { href: "/plan", label: t.nav.plan },
-    { href: "/guides", label: t.nav.guides },
-    { href: "/stays", label: t.nav.stays },
-    { href: "/services", label: t.nav.services },
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
+    { href: "/", label: t.nav.home, icon: Home },
+    { href: "/demo", label: t.nav.demo, icon: Sparkles },
+    { href: "/about", label: t.nav.about, icon: Info },
+    { href: "/scan", label: t.nav.scan, icon: ScanLine },
+    { href: "/plan", label: t.nav.plan, icon: Map },
+    { href: "/guides", label: t.nav.guides, icon: Compass },
+    { href: "/stays", label: t.nav.stays, icon: BedDouble },
+    { href: "/services", label: t.nav.services, icon: Wrench },
   ];
 
   async function handleLogout() {
@@ -100,15 +125,13 @@ export default function Navbar() {
         <div className="flex items-center gap-3 sm:gap-4">
           <a
             href={`tel:${EMERGENCY_NUMBER}`}
-            className="flex items-center gap-1.5 rounded-full bg-saffron px-3 py-1.5 text-xs font-medium text-white hover:bg-saffron-light transition-colors sm:px-4 sm:py-2 sm:text-sm"
+            className="hidden items-center gap-1.5 rounded-full bg-saffron px-4 py-2 text-sm font-medium text-white hover:bg-saffron-light transition-colors sm:flex"
           >
             <Phone size={14} className="shrink-0" />
-            <span className="hidden sm:inline">{t.nav.emergency}</span>
+            {t.nav.emergency}
           </a>
 
-          <div className="hidden md:block">
-            <LanguageSwitcher />
-          </div>
+          <LanguageSwitcher />
 
           {!loading && !guideLoading && !user && !guide && (
             <>
@@ -169,45 +192,148 @@ export default function Navbar() {
         </div>
       </div>
 
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-border bg-surface px-5 py-5 grid grid-cols-2 gap-2 text-sm shadow-xl">
-          {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className="rounded-xl bg-background px-4 py-3 text-foreground">
-              {link.label}
-            </Link>
-          ))}
-          {user ? (
-            <>
-              <Link href="/messages" onClick={() => setMobileOpen(false)} className="text-foreground">
-                {t.nav.messages}
-              </Link>
-              <Link href="/profile" onClick={() => setMobileOpen(false)} className="text-foreground">
-                {t.nav.profile}
-              </Link>
-              <button onClick={handleLogout} className="text-left text-brick">
-                {t.nav.logout}
-              </button>
-            </>
-          ) : guide ? (
-            <>
-              <Link href="/guide/dashboard" onClick={() => setMobileOpen(false)} className="rounded-xl bg-background px-4 py-3">{guide.displayName} · Dashboard</Link>
-              <button onClick={handleGuideLogout} className="rounded-xl bg-background px-4 py-3 text-left text-brick">{t.nav.logout}</button>
-            </>
-          ) : (
-            <>
-              <Link href="/login" onClick={() => setMobileOpen(false)} className="text-foreground">
-                {t.nav.login}
-              </Link>
-              <Link href="/register" onClick={() => setMobileOpen(false)} className="text-cobalt font-medium">
-                {t.nav.signup}
-              </Link>
-            </>
-          )}
-          <div className="col-span-2 pt-3 border-t border-border">
-            <LanguageSwitcher />
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              key="backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              className="fixed inset-0 z-[90] bg-black/50 lg:hidden"
+            />
+            <motion.div
+              key="drawer"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "tween", duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-y-0 left-0 z-[95] flex w-[85%] max-w-xs flex-col bg-surface shadow-2xl lg:hidden"
+            >
+              <div className="flex items-center justify-between border-b border-border px-5 py-4">
+                <Logo />
+                <button onClick={() => setMobileOpen(false)} className="icon-action" aria-label="Close menu">
+                  <X size={18} />
+                </button>
+              </div>
+
+              {user && (
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 border-b border-border bg-background/60 px-5 py-4"
+                >
+                  <span className="stamp-ring flex h-10 w-10 shrink-0 items-center justify-center text-sm font-display italic">
+                    {user.displayName.charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{user.displayName}</p>
+                    <p className="text-xs text-muted">{t.nav.profile}</p>
+                  </div>
+                </Link>
+              )}
+              {!user && guide && (
+                <Link
+                  href="/guide/dashboard"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 border-b border-border bg-background/60 px-5 py-4"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron text-sm text-white">
+                    {guide.displayName.charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{guide.displayName}</p>
+                    <p className="text-xs text-muted">Dashboard</p>
+                  </div>
+                </Link>
+              )}
+
+              <nav className="flex-1 overflow-y-auto px-3 py-3">
+                <a
+                  href={`tel:${EMERGENCY_NUMBER}`}
+                  className="mb-2 flex items-center gap-3 rounded-lg bg-saffron/10 px-3 py-2.5 text-sm font-medium text-saffron"
+                >
+                  <Phone size={18} className="shrink-0" />
+                  {t.nav.emergency}
+                </a>
+                {NAV_LINKS.map((link) => {
+                  const Icon = link.icon;
+                  const active = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                        active ? "bg-cobalt/10 font-medium text-cobalt" : "text-foreground hover:bg-background"
+                      }`}
+                    >
+                      <Icon size={18} className="shrink-0" />
+                      {link.label}
+                    </Link>
+                  );
+                })}
+                {user && (
+                  <Link
+                    href="/messages"
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                      pathname === "/messages" ? "bg-cobalt/10 font-medium text-cobalt" : "text-foreground hover:bg-background"
+                    }`}
+                  >
+                    <MessageCircleMore size={18} className="shrink-0" />
+                    {t.nav.messages}
+                  </Link>
+                )}
+              </nav>
+
+              <div className="border-t border-border px-5 py-4">
+                <LanguageSwitcher />
+                <div className="mt-4 flex flex-col gap-2">
+                  {user ? (
+                    <button
+                      onClick={handleLogout}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-brick hover:bg-background"
+                    >
+                      <LogOut size={17} />
+                      {t.nav.logout}
+                    </button>
+                  ) : guide ? (
+                    <button
+                      onClick={handleGuideLogout}
+                      className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-brick hover:bg-background"
+                    >
+                      <LogOut size={17} />
+                      {t.nav.logout}
+                    </button>
+                  ) : (
+                    <>
+                      <Link
+                        href="/login"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm text-foreground hover:border-border-strong"
+                      >
+                        <LogIn size={17} />
+                        {t.nav.login}
+                      </Link>
+                      <Link
+                        href="/register"
+                        onClick={() => setMobileOpen(false)}
+                        className="flex items-center gap-2 rounded-lg bg-cobalt px-3 py-2.5 text-sm font-medium text-white hover:bg-cobalt-light"
+                      >
+                        <UserPlus size={17} />
+                        {t.nav.signup}
+                      </Link>
+                    </>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

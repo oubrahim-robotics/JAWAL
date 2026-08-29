@@ -60,6 +60,8 @@ services:
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       GROQ_API_KEY: ${GROQ_API_KEY}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+    volumes:
+      - jawal_uploads:/app/public/uploads
     ports:
       - "3300:3000"
     depends_on:
@@ -73,3 +75,4 @@ services:
 volumes:
   jawal_db_data:
   jawal_audio_cache:
+  jawal_uploads:

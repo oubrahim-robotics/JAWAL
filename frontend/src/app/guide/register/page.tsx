@@ -6,7 +6,9 @@ import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { registerGuide } from "@/lib/guideApi";
 import { LANGUAGES } from "@/lib/types";
+import { GUIDE_QUIZ } from "@/lib/guideQuiz";
 import AuthSplit from "@/components/AuthSplit";
+import PhotoUploadField from "@/components/PhotoUploadField";
 
 export default function GuideRegisterPage() {
   const { dict: t } = useLocale();
@@ -23,12 +25,7 @@ export default function GuideRegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([-1, -1, -1, -1]);
-  const quiz = [
-    { q: "A guest wants to enter a mosque that restricts non-Muslim entry. What do you do?", a: ["Enter quickly", "Explain the rule and offer a respectful alternative", "Argue with staff"] },
-    { q: "What is the safest response when a traveler has a medical emergency?", a: ["Keep touring", "Post online", "Contact emergency services and stay with them"] },
-    { q: "How should you discuss a disputed historical claim?", a: ["Present your opinion as fact", "Explain context and distinguish fact from interpretation", "Avoid all history"] },
-    { q: "A traveler shares private information. What should a guide do?", a: ["Share it with other guides", "Use it for marketing", "Keep it confidential unless safety requires help"] },
-  ];
+  const quiz = GUIDE_QUIZ;
 
   function toggleLanguage(label: string) {
     setLanguages((prev) => (prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label]));
@@ -83,7 +80,9 @@ export default function GuideRegisterPage() {
           />
         </label>
 
-        <label className="sm:col-span-2 flex flex-col gap-1 text-sm">Profile photo URL<input type="url" required value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder="https://example.com/portrait.jpg" className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt" /><span className="text-xs text-muted">Required. Use a clear portrait photo.</span></label>
+        <div className="sm:col-span-2">
+          <PhotoUploadField label="Profile photo" hint="Required. Use a clear portrait photo." value={photoUrl} onChange={setPhotoUrl} required />
+        </div>
 
         <label className="flex flex-col gap-1 text-sm">
           {t.guideAuth.register.email}

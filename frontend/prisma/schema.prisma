@@ -95,6 +95,7 @@ model Guide {
   status        GuideStatus    @default(PENDING)
   quizScore     Int?
   quizPassed    Boolean        @default(false)
+  quizAnswers   Int[]          @default([])
   createdAt     DateTime       @default(now())
   conversations Conversation[]
   reviews       GuideReview[]

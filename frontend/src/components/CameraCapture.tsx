@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ImageUp } from "lucide-react";
 import { useLocale } from "./LocaleProvider";
 
 interface CameraCaptureProps {
@@ -76,48 +77,52 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
   }
 
   return (
-    <div className="grid w-full gap-6 xl:grid-cols-[minmax(0,1fr)_180px] items-center">
-      <div className="relative w-full aspect-[4/3] min-h-[420px] max-h-[680px] overflow-hidden bg-foreground border border-border-strong">
-        <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover" />
-        {!cameraReady && !cameraError && (
-          <div className="absolute inset-0 flex items-center justify-center text-muted text-sm">
-            {t.scanApp.startingCamera}
-          </div>
-        )}
-        {cameraError && (
-          <div className="absolute inset-0 flex items-center justify-center text-center px-6 text-muted text-sm">
-            {cameraError}
-          </div>
-        )}
-
-        {/* Viewfinder corner brackets */}
-        <div className="pointer-events-none absolute inset-7">
-          <span className="absolute top-0 left-0 h-6 w-6 border-t-2 border-l-2 border-saffron" />
-          <span className="absolute top-0 right-0 h-6 w-6 border-t-2 border-r-2 border-saffron" />
-          <span className="absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-saffron" />
-          <span className="absolute bottom-0 right-0 h-6 w-6 border-b-2 border-r-2 border-saffron" />
+    <div className="relative isolate z-0 h-full w-full overflow-hidden bg-black">
+      <video ref={videoRef} autoPlay playsInline muted className="absolute inset-0 h-full w-full object-cover" />
+      {!cameraReady && !cameraError && (
+        <div className="absolute inset-0 flex items-center justify-center text-center px-6 text-sm text-white/70">
+          {t.scanApp.startingCamera}
         </div>
+      )}
+      {cameraError && (
+        <div className="absolute inset-0 flex items-center justify-center text-center px-6 text-sm text-white/70">
+          {cameraError}
+        </div>
+      )}
+
+      {/* Viewfinder corner brackets */}
+      <div className="pointer-events-none absolute inset-6 sm:inset-10">
+        <span className="absolute top-0 left-0 h-7 w-7 border-t-2 border-l-2 border-saffron" />
+        <span className="absolute top-0 right-0 h-7 w-7 border-t-2 border-r-2 border-saffron" />
+        <span className="absolute bottom-0 left-0 h-7 w-7 border-b-2 border-l-2 border-saffron" />
+        <span className="absolute bottom-0 right-0 h-7 w-7 border-b-2 border-r-2 border-saffron" />
       </div>
 
-      <div className="flex flex-col items-center gap-5">
+      <div className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-8 sm:bottom-10">
+        <button
+          onClick={() => fileInputRef.current?.click()}
+          disabled={disabled}
+          aria-label={t.scanApp.uploadInstead}
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md disabled:opacity-40"
+        >
+          <ImageUp size={20} />
+        </button>
+
         <button
           onClick={captureFromVideo}
           disabled={disabled || !cameraReady}
-          className="relative h-16 w-16 rounded-full bg-foreground disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 transition-transform"
+          className="relative h-[72px] w-[72px] rounded-full bg-white disabled:opacity-40 disabled:cursor-not-allowed active:scale-95 transition-transform"
           aria-label={t.scanApp.captureLabel}
         >
-          <span className="absolute inset-0 rounded-full border-4 border-surface" />
+          <span className="absolute inset-1 rounded-full border-4 border-black/85" />
           {cameraReady && !disabled && (
             <span className="pulse-ring absolute inset-0 rounded-full border-2 border-cobalt" />
           )}
         </button>
-      <button
-        onClick={() => fileInputRef.current?.click()}
-        disabled={disabled}
-        className="text-sm text-cobalt underline underline-offset-4 disabled:opacity-40"
-      >
-        {t.scanApp.uploadInstead}
-      </button>
+
+        <span className="h-12 w-12" aria-hidden />
+      </div>
+
       <input
         ref={fileInputRef}
         type="file"
@@ -126,7 +131,6 @@ export default function CameraCapture({ onCapture, disabled }: CameraCaptureProp
         className="hidden"
         onChange={handleFileChange}
       />
-      </div>
     </div>
   );
 }
