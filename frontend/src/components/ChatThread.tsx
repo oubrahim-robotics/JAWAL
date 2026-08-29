@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowLeft, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { fetchMessages, sendMessage } from "@/lib/guideApi";
 import { fetchServiceMessages, sendServiceMessage } from "@/lib/providerApi";
@@ -13,6 +14,7 @@ interface ThreadMessage {
   id: string;
   senderType: string;
   body: string;
+  createdAt?: string;
 }
 
 export default function ChatThread({
@@ -31,6 +33,7 @@ export default function ChatThread({
   const [viewerType, setViewerType] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
+  const [otherPartyOnline, setOtherPartyOnline] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const fetchThread = kind === "guide" ? fetchMessages : kind === "stay" ? fetchStayMessages : fetchServiceMessages;
@@ -45,6 +48,7 @@ export default function ChatThread({
         if (!cancelled) {
           setMessages(data.messages);
           setViewerType(data.viewerType);
+          setOtherPartyOnline(data.otherPartyOnline);
         }
       } catch {
         // keep last known state on a transient failure
@@ -78,15 +82,15 @@ export default function ChatThread({
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-5 py-8 gap-4 zellige-pattern">
-      <div className="w-full max-w-xl flex items-center gap-3">
-        <Link href={backHref} className="text-sm text-muted hover:text-foreground transition-colors">
-          ← {t.messaging.backToInbox}
-        </Link>
-        <span className="font-display text-lg">{otherPartyName}</span>
-      </div>
+    <main className="flex-1 bg-background px-4 py-6 lg:py-10">
+      <div className="mx-auto flex w-full max-w-4xl flex-col overflow-hidden border border-border bg-surface shadow-[0_18px_55px_rgba(20,30,26,.09)]">
+      <header className="flex items-center gap-4 border-b border-border px-4 py-4 md:px-6">
+        <Link href={backHref} className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted hover:border-cobalt hover:text-cobalt" aria-label={t.messaging.backToInbox}><ArrowLeft size={18}/></Link>
+        <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#eee7d9] font-display text-lg text-cobalt">{otherPartyName.slice(0,1).toUpperCase()}<span className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface ${otherPartyOnline?"bg-emerald-500":"bg-slate-400"}`}/></span>
+        <div><h1 className="font-display text-lg leading-tight">{otherPartyName}</h1><p className={`text-xs ${otherPartyOnline?"text-emerald-600":"text-muted"}`}>{otherPartyOnline?t.messaging.activeNow:t.messaging.offline}</p></div>
+      </header>
 
-      <div className="w-full max-w-xl flex-1 flex flex-col gap-2 border border-border-strong bg-surface p-4 min-h-[50vh] max-h-[60vh] overflow-y-auto">
+      <div className="flex min-h-[55vh] max-h-[65vh] flex-1 flex-col gap-3 overflow-y-auto bg-[linear-gradient(rgba(250,247,240,.92),rgba(250,247,240,.92)),url('/texture-paper.jpg')] p-4 md:p-7">
         {messages === null ? (
           <div className="h-8 w-8 mx-auto my-auto rounded-full border-2 border-cobalt border-t-transparent animate-spin" />
         ) : (
@@ -95,8 +99,8 @@ export default function ChatThread({
             return (
               <div key={m.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
                 <div
-                  className={`max-w-[75%] px-3.5 py-2 text-sm ${
-                    isMine ? "bg-foreground text-surface" : "border border-border bg-surface-raised"
+                  className={`max-w-[78%] rounded-2xl px-4 py-2.5 text-sm leading-6 shadow-sm ${
+                    isMine ? "rounded-br-sm bg-cobalt text-white" : "rounded-bl-sm border border-border bg-white"
                   }`}
                 >
                   {m.body}
@@ -108,22 +112,24 @@ export default function ChatThread({
         <div ref={bottomRef} />
       </div>
 
-      <form onSubmit={handleSend} className="w-full max-w-xl flex gap-2">
+      <form onSubmit={handleSend} className="flex gap-3 border-t border-border bg-surface p-4 md:p-5">
         <input
           type="text"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder={t.messaging.typePlaceholder}
-          className="flex-1 border border-border bg-surface-raised px-3 py-2.5 text-sm outline-none focus:border-cobalt"
+          className="flex-1 rounded-full border border-border bg-background px-5 py-3 text-sm outline-none focus:border-cobalt"
         />
         <button
           type="submit"
           disabled={sending || !draft.trim()}
-          className="bg-foreground text-surface px-5 py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-cobalt text-white hover:bg-cobalt/90 disabled:opacity-50 transition-colors"
+          aria-label={t.messaging.send}
         >
-          {t.messaging.send}
+          <Send size={17}/>
         </button>
       </form>
+      </div>
     </main>
   );
 }

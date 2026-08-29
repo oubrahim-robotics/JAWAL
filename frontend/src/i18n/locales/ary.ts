@@ -230,6 +230,12 @@ const ary: Dictionary = {
     typePlaceholder: "كتب رسالة…",
     send: "صيفط",
     backToInbox: "رجوع للرسائل",
+    online: "متاصل",
+    offline: "ما متاصلش",
+    activeNow: "ناشط دابا",
+    recentlyActive: "كان ناشط قريب",
+    allConversations: "ݣاع المحادثات",
+    inboxSubtitle: "المرشدين والمضيفين ومقدمي الخدمات المحليين ديالك كاملين فبلاصة وحدة.",
   },
   admin: {
     guidesHeading: "طلبات المرشدين",

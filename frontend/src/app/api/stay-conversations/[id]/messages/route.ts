@@ -32,7 +32,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     orderBy: { createdAt: "asc" },
   });
 
-  return NextResponse.json({ messages, viewerType: viewer.senderType });
+  const otherType = viewer.senderType === "user" ? "host" : "user";
+  const last = messages.at(-1);
+  const otherPartyOnline = !!last && last.senderType === otherType && Date.now() - last.createdAt.getTime() < 5 * 60 * 1000;
+  return NextResponse.json({ messages, viewerType: viewer.senderType, otherPartyOnline });
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {

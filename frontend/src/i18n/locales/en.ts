@@ -228,6 +228,12 @@ const en = {
     typePlaceholder: "Write a message…",
     send: "Send",
     backToInbox: "Back to messages",
+    online: "Online",
+    offline: "Offline",
+    activeNow: "Active now",
+    recentlyActive: "Recently active",
+    allConversations: "All conversations",
+    inboxSubtitle: "Your guides, hosts and local providers in one place.",
   },
   admin: {
     guidesHeading: "Guide applications",

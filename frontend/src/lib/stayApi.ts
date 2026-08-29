@@ -158,7 +158,7 @@ export async function fetchHostConversations(): Promise<HostConversationDTO[]> {
 
 export async function fetchStayMessages(
   conversationId: string
-): Promise<{ messages: StayMessageDTO[]; viewerType: "user" | "host" }> {
+): Promise<{ messages: StayMessageDTO[]; viewerType: "user" | "host"; otherPartyOnline: boolean }> {
   const res = await fetch(`/api/stay-conversations/${conversationId}/messages`);
   return parseJsonOrThrow(res);
 }

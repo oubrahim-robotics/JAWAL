@@ -230,6 +230,12 @@ const es: Dictionary = {
     typePlaceholder: "Escribe un mensaje…",
     send: "Enviar",
     backToInbox: "Volver a mensajes",
+    online: "En línea",
+    offline: "Desconectado",
+    activeNow: "Activo ahora",
+    recentlyActive: "Activo recientemente",
+    allConversations: "Todas las conversaciones",
+    inboxSubtitle: "Tus guías, anfitriones y proveedores locales en un solo lugar.",
   },
   admin: {
     guidesHeading: "Solicitudes de guías",

@@ -230,6 +230,12 @@ const zh: Dictionary = {
     typePlaceholder: "输入消息…",
     send: "发送",
     backToInbox: "返回消息列表",
+    online: "在线",
+    offline: "离线",
+    activeNow: "当前在线",
+    recentlyActive: "最近活跃",
+    allConversations: "所有对话",
+    inboxSubtitle: "您的导游、房东和本地服务商都集中在这里。",
   },
   admin: {
     guidesHeading: "向导申请",

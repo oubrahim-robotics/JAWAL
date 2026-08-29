@@ -109,7 +109,7 @@ export async function fetchGuideConversations(): Promise<GuideConversationDTO[]>
   return data.conversations;
 }
 
-export async function fetchMessages(conversationId: string): Promise<{ messages: MessageDTO[]; viewerType: "user" | "guide" }> {
+export async function fetchMessages(conversationId: string): Promise<{ messages: MessageDTO[]; viewerType: "user" | "guide"; otherPartyOnline: boolean }> {
   const res = await fetch(`/api/conversations/${conversationId}/messages`);
   return parseJsonOrThrow(res);
 }

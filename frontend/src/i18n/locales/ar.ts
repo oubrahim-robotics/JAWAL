@@ -230,6 +230,12 @@ const ar: Dictionary = {
     typePlaceholder: "اكتب رسالة…",
     send: "إرسال",
     backToInbox: "العودة إلى الرسائل",
+    online: "متصل",
+    offline: "غير متصل",
+    activeNow: "نشط الآن",
+    recentlyActive: "نشط مؤخراً",
+    allConversations: "كل المحادثات",
+    inboxSubtitle: "مرشدوك ومضيفوك ومقدمو الخدمات المحليون في مكان واحد.",
   },
   admin: {
     guidesHeading: "طلبات المرشدين",

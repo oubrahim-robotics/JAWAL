@@ -136,7 +136,7 @@ export async function fetchProviderConversations(): Promise<ProviderConversation
 
 export async function fetchServiceMessages(
   conversationId: string
-): Promise<{ messages: ServiceMessageDTO[]; viewerType: "user" | "provider" }> {
+): Promise<{ messages: ServiceMessageDTO[]; viewerType: "user" | "provider"; otherPartyOnline: boolean }> {
   const res = await fetch(`/api/service-conversations/${conversationId}/messages`);
   return parseJsonOrThrow(res);
 }

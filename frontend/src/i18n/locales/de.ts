@@ -230,6 +230,12 @@ const de: Dictionary = {
     typePlaceholder: "Nachricht schreiben…",
     send: "Senden",
     backToInbox: "Zurück zu den Nachrichten",
+    online: "Online",
+    offline: "Offline",
+    activeNow: "Jetzt aktiv",
+    recentlyActive: "Kürzlich aktiv",
+    allConversations: "Alle Unterhaltungen",
+    inboxSubtitle: "Deine Guides, Gastgeber und lokalen Anbieter an einem Ort.",
   },
   admin: {
     guidesHeading: "Guide-Bewerbungen",
