@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import Logo from "./Logo";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -38,6 +39,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [guide, setGuide] = useState<GuideProfile | null>(null);
   const [guideLoading, setGuideLoading] = useState(!user);
 
@@ -52,6 +54,10 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
     { href: "/", label: t.nav.home, icon: Home },
@@ -192,6 +198,7 @@ export default function Navbar() {
         </div>
       </div>
 
+      {mounted && createPortal(
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -333,7 +340,9 @@ export default function Navbar() {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </header>
   );
 }
