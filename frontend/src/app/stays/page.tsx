@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BedDouble, MapPin, Search, Sparkles, Users, View } from "lucide-react";
+import { ArrowRight, BedDouble, MapPin, Search, Users, View } from "lucide-react";
 import StarRating from "@/components/StarRating";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
