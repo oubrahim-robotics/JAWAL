@@ -14,6 +14,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "Invalid status." }, { status: 400 });
   }
 
+  if (status === "APPROVED") {
+    const candidate = await prisma.guide.findUnique({ where: { id }, select: { quizPassed: true } });
+    if (!candidate?.quizPassed) {
+      return NextResponse.json({ error: "The guide must pass the qualification quiz before approval." }, { status: 400 });
+    }
+  }
+
   const guide = await prisma.guide.update({ where: { id }, data: { status } });
   return NextResponse.json({ guide });
 }

@@ -24,9 +24,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   const capacity = Number.isFinite(body?.capacity) ? Math.trunc(body.capacity) : 0;
   const amenities = Array.isArray(body?.amenities) ? body.amenities.filter((a: unknown) => typeof a === "string") : [];
   const photoUrl = typeof body?.photoUrl === "string" ? body.photoUrl.trim() || null : null;
+  const panoramaUrl = typeof body?.panoramaUrl === "string" ? body.panoramaUrl.trim() : "";
+  const ownershipDocumentUrl = typeof body?.ownershipDocumentUrl === "string" ? body.ownershipDocumentUrl.trim() : "";
 
-  if (!title || !description || !area || !currency || pricePerNight <= 0 || capacity <= 0) {
-    return NextResponse.json({ error: "Title, description, area, currency, price, and capacity are required." }, { status: 400 });
+  if (!title || !description || !area || !currency || (!photoUrl && !panoramaUrl) || !ownershipDocumentUrl || pricePerNight <= 0 || capacity <= 0) {
+    return NextResponse.json({ error: "Property details, at least one photo or 360 panorama, and proof of ownership are required." }, { status: 400 });
   }
 
   const stay = await prisma.stay.update({
@@ -41,6 +43,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       capacity,
       amenities,
       photoUrl,
+      panoramaUrl,
+      ownershipDocumentUrl,
       status: "PENDING",
     },
   });

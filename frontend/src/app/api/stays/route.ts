@@ -15,6 +15,7 @@ export async function GET() {
       capacity: true,
       amenities: true,
       photoUrl: true,
+      panoramaUrl: true,
       host: { select: { displayName: true } },
       reviews: { select: { rating: true } },
     },

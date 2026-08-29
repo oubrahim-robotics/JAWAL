@@ -14,6 +14,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     return NextResponse.json({ error: "Invalid status." }, { status: 400 });
   }
 
+  if (status === "APPROVED") {
+    const candidate = await prisma.stay.findUnique({ where: { id }, select: { ownershipDocumentUrl: true } });
+    if (!candidate?.ownershipDocumentUrl) {
+      return NextResponse.json({ error: "Ownership proof is required before approval." }, { status: 400 });
+    }
+  }
+
   const stay = await prisma.stay.update({ where: { id }, data: { status } });
   return NextResponse.json({ stay });
 }

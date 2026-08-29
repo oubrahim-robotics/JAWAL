@@ -1,13 +1,23 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [needsSetup, setNeedsSetup] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/admin-auth/setup")
+      .then((res) => res.json())
+      .then((data) => setNeedsSetup(!!data.needsSetup))
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -17,7 +27,7 @@ export default function AdminLoginPage() {
       const res = await fetch("/api/admin-auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
@@ -46,11 +56,22 @@ export default function AdminLoginPage() {
         {error && <p className="text-sm text-brick border border-dashed border-brick px-3 py-2">{error}</p>}
 
         <label className="flex flex-col gap-1 text-sm">
+          Email
+          <input
+            type="email"
+            required
+            autoFocus
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+          />
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm">
           Password
           <input
             type="password"
             required
-            autoFocus
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
@@ -64,6 +85,15 @@ export default function AdminLoginPage() {
         >
           {submitting ? "Logging in…" : "Log in"}
         </button>
+
+        {needsSetup && (
+          <p className="text-center text-sm text-muted">
+            No admin accounts yet.{" "}
+            <Link href="/admin/setup" className="text-cobalt underline underline-offset-4">
+              Set up the first one
+            </Link>
+          </p>
+        )}
       </form>
     </main>
   );

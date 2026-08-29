@@ -1,83 +1,10 @@
 import Link from "next/link";
+import { ArrowRight, BadgeCheck, Languages, MapPin, Search, ShieldCheck, UserRound } from "lucide-react";
 import StarRating from "@/components/StarRating";
-import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 
-export default async function GuidesPage() {
-  const { dict: t } = await getServerDictionary();
-
-  const guides = await prisma.guide.findMany({
-    where: { status: "APPROVED" },
-    orderBy: { createdAt: "desc" },
-    select: {
-      id: true,
-      displayName: true,
-      bio: true,
-      photoUrl: true,
-      languages: true,
-      specialties: true,
-      area: true,
-      priceRange: true,
-      reviews: { select: { rating: true } },
-    },
-  });
-
-  return (
-    <main className="flex-1 flex flex-col items-center px-5 py-14 gap-10 zellige-pattern">
-      <section className="w-full max-w-2xl flex flex-col items-center gap-3 text-center">
-        <p className="eyebrow text-cobalt text-sm">{t.guidesPage.kicker}</p>
-        <h1 className="font-display text-3xl leading-tight">
-          {t.guidesPage.titlePrefix} <em className="not-italic text-cobalt">{t.guidesPage.titleEmphasis}</em>{" "}
-          {t.guidesPage.titleSuffix}
-        </h1>
-        <p className="text-sm text-muted max-w-md">{t.guidesPage.body}</p>
-      </section>
-
-      {guides.length === 0 ? (
-        <p className="text-sm text-muted">{t.guidesPage.empty}</p>
-      ) : (
-        <section className="w-full max-w-4xl grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {guides.map((guide) => (
-            <Link
-              key={guide.id}
-              href={`/guides/${guide.id}`}
-              className="flex flex-col gap-3 border border-border-strong bg-surface p-5 hover:bg-surface-raised transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <span className="stamp-ring flex h-12 w-12 shrink-0 bg-cover bg-center" style={{ backgroundImage: `url(${guide.photoUrl})` }} aria-label={`${guide.displayName} profile photo`} />
-                <div>
-                  <p className="font-display text-lg leading-tight">{guide.displayName}</p>
-                  <p className="text-xs text-muted">{guide.area}</p>
-                </div>
-              </div>
-              {guide.reviews.length > 0 && (
-                <div className="flex items-center gap-1.5 text-xs text-muted">
-                  <StarRating value={guide.reviews.reduce((s, r) => s + r.rating, 0) / guide.reviews.length} />
-                  ({guide.reviews.length})
-                </div>
-              )}
-              <p className="text-sm text-foreground/90 line-clamp-2">{guide.bio}</p>
-              {guide.languages.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {guide.languages.map((lang) => (
-                    <span key={lang} className="text-xs border border-border px-2 py-0.5 text-muted">
-                      {lang}
-                    </span>
-                  ))}
-                </div>
-              )}
-              <span className="text-sm text-cobalt mt-auto">{t.guidesPage.viewProfile} →</span>
-            </Link>
-          ))}
-        </section>
-      )}
-
-      <p className="text-sm text-muted text-center">
-        {t.guidesPage.becomeGuideCta}{" "}
-        <Link href="/guide/register" className="text-cobalt underline underline-offset-4">
-          {t.guidesPage.becomeGuideLink}
-        </Link>
-      </p>
-    </main>
-  );
+export default async function GuidesPage({searchParams}:{searchParams:Promise<{q?:string}>}) {
+  const q=(await searchParams).q?.trim()??"";
+  const guides=await prisma.guide.findMany({where:{status:"APPROVED",...(q?{OR:[{displayName:{contains:q,mode:"insensitive"}},{area:{contains:q,mode:"insensitive"}},{specialties:{has:q}}]}:{})},orderBy:{createdAt:"desc"},select:{id:true,displayName:true,bio:true,photoUrl:true,languages:true,specialties:true,area:true,priceRange:true,dailyRate:true,currency:true,quizPassed:true,reviews:{select:{rating:true}}}});
+  return <main className="flex-1 bg-background pb-20"><section className="relative border-b border-border bg-cover bg-center text-white" style={{backgroundImage:"url('/hero-guides-marketplace.png')"}}><div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/15"/><div className="app-container relative grid items-end gap-10 py-16 lg:grid-cols-[1fr_.65fr] lg:py-24"><div><p className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.22em] text-[#f5c66a]"><ShieldCheck size={16}/>Locally verified experts</p><h1 className="max-w-3xl font-display text-4xl leading-[1.06] lg:text-7xl">Meet Morocco through <em className="text-[#f5c66a]">its people.</em></h1><p className="mt-5 max-w-xl text-base leading-7 text-white/75">Private guides selected for local knowledge, cultural care and real hospitality.</p></div><div className="border-l border-white/30 pl-7"><p className="font-display text-4xl">{guides.length}</p><p className="text-sm text-white/70">approved local guides ready to help</p></div><form className="flex bg-white p-2 shadow-xl lg:col-span-2 lg:max-w-3xl"><label className="flex flex-1 items-center gap-3 px-4"><Search size={19} className="text-cobalt"/><input name="q" defaultValue={q} placeholder="Search by city, name or specialty" className="h-12 w-full bg-transparent text-sm outline-none"/></label><button className="bg-[#1e352f] px-7 text-sm font-semibold text-white">Find a guide</button></form></div></section><section className="app-container pt-10"><div className="mb-7 flex items-end justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.18em] text-cobalt">Human connections</p><h2 className="mt-1 font-display text-3xl">Guides you can trust</h2></div><Link href="/guide/register" className="hidden items-center gap-2 text-sm font-medium text-cobalt sm:flex">Become a guide <ArrowRight size={16}/></Link></div>{guides.length===0?<div className="border border-dashed border-border p-14 text-center text-muted">No guides match your search.</div>:<div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">{guides.map(g=>{const avg=g.reviews.length?g.reviews.reduce((s,r)=>s+r.rating,0)/g.reviews.length:0;return <Link key={g.id} href={`/guides/${g.id}`} className="group overflow-hidden border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_50px_rgba(20,30,26,.13)]"><div className="relative h-64 overflow-hidden bg-[#d9d0bf]">{g.photoUrl?<div className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105" style={{backgroundImage:`url(${g.photoUrl})`}}/>:<div className="absolute inset-0 flex items-center justify-center bg-[#e6dfd2] text-[#786f62]"><UserRound size={72} strokeWidth={1.2}/></div>}<div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"/><div className="absolute bottom-4 left-4 right-4 text-white"><div className="flex items-center gap-2"><h3 className="font-display text-2xl">{g.displayName}</h3>{g.quizPassed&&<BadgeCheck size={19} className="text-[#f5c66a]"/>}</div><p className="flex items-center gap-1 text-xs text-white/75"><MapPin size={13}/>{g.area}</p></div></div><div className="p-5">{avg>0&&<div className="mb-3 flex items-center gap-2 text-xs text-muted"><StarRating value={avg}/><span>{avg.toFixed(1)} · {g.reviews.length} reviews</span></div>}<p className="line-clamp-2 text-sm leading-6 text-muted">{g.bio}</p><div className="mt-4 flex flex-wrap gap-2">{g.specialties.slice(0,3).map(x=><span key={x} className="bg-[#f2e9d8] px-2.5 py-1 text-xs text-[#1e352f]">{x}</span>)}</div><div className="mt-5 flex items-center border-t border-border pt-4 text-xs text-muted"><Languages size={15} className="mr-2"/>{g.languages.slice(0,3).join(" · ")}<strong className="ml-auto text-sm text-foreground">{g.dailyRate?`${g.dailyRate} ${g.currency}/day`:g.priceRange}</strong></div></div></Link>})}</div>}</section></main>;
 }

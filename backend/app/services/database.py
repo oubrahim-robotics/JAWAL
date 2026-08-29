@@ -37,6 +37,7 @@ def grounding_context() -> str:
     for lm in get_landmarks():
         lines.append(
             f"- id={lm['id']} | name={lm['landmark_name']} | scan_type={lm['scan_type']} | "
+            f"lat={lm.get('lat')} | lng={lm.get('lng')} | "
             f"style={lm['era_or_style']} | materials={', '.join(lm['materials_detected'])} | "
             f"context={lm['historical_context']}"
         )

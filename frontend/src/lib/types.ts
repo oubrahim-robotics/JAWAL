@@ -83,6 +83,8 @@ export const INTERESTS: Interest[] = [
   "family",
 ];
 
+export type TransportMode = "walk" | "petit_taxi" | "tram" | "bus" | "car";
+
 export interface TripBlock {
   time: string;
   title: string;
@@ -90,6 +92,9 @@ export interface TripBlock {
   category: string;
   estimated_cost: number;
   landmark_id: string | null;
+  lat: number | null;
+  lng: number | null;
+  transport_mode: TransportMode;
 }
 
 export interface TripDay {
@@ -145,6 +150,8 @@ export interface GuideProfile extends PublicGuideDTO {
 
 export interface AdminGuideDTO extends GuideProfile {
   createdAt: string;
+  quizScore?: number | null;
+  quizPassed?: boolean;
 }
 
 export interface MessageDTO {
@@ -180,6 +187,7 @@ export interface PublicStayDTO {
   capacity: number;
   amenities: string[];
   photoUrl: string | null;
+  panoramaUrl: string | null;
   host: { displayName: string };
   averageRating?: number | null;
   reviewCount?: number;
@@ -197,6 +205,8 @@ export interface HostStayDTO {
   capacity: number;
   amenities: string[];
   photoUrl: string | null;
+  panoramaUrl: string | null;
+  ownershipDocumentUrl: string | null;
   status: StayStatus;
   createdAt: string;
 }
@@ -271,6 +281,105 @@ export interface StayBookingDTO {
   checkIn: string;
   checkOut: string;
   guests: number;
+  totalPrice: number;
+  currency: string;
+  status: BookingStatus;
+  createdAt: string;
+}
+
+export type QrTargetType = "LANDMARK" | "GUIDE" | "STAY";
+
+export interface QrCodeDTO {
+  id: string;
+  code: string;
+  targetType: QrTargetType;
+  targetId: string;
+  targetLabel: string;
+  scanCount: number;
+  createdAt: string;
+}
+
+export type AdminRole = "SUPER_ADMIN" | "MODERATOR";
+
+export interface AdminDTO {
+  id: string;
+  email: string;
+  displayName: string;
+  role: AdminRole;
+  createdAt: string;
+}
+
+export type ServiceStatus = "PENDING" | "APPROVED" | "REJECTED";
+export type ServicePriceUnit = "hour" | "day" | "job";
+
+export interface PublicServiceDTO {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  area: string;
+  price: number;
+  priceUnit: ServicePriceUnit;
+  currency: string;
+  provider: { displayName: string };
+  averageRating?: number | null;
+  reviewCount?: number;
+}
+
+export interface ProviderServiceDTO {
+  id: string;
+  providerId: string;
+  title: string;
+  description: string;
+  category: string;
+  area: string;
+  price: number;
+  priceUnit: ServicePriceUnit;
+  currency: string;
+  status: ServiceStatus;
+  createdAt: string;
+}
+
+export interface AdminServiceDTO extends ProviderServiceDTO {
+  provider: { displayName: string; email: string };
+}
+
+export interface ProviderProfile {
+  id: string;
+  email: string;
+  displayName: string;
+  bio: string;
+  photoUrl: string | null;
+}
+
+export interface ServiceMessageDTO {
+  id: string;
+  serviceConversationId: string;
+  senderType: "user" | "provider";
+  body: string;
+  createdAt: string;
+}
+
+export interface TouristServiceConversationDTO {
+  id: string;
+  service: { id: string; title: string };
+  lastMessage: ServiceMessageDTO | null;
+}
+
+export interface ProviderConversationDTO {
+  id: string;
+  user: { id: string; displayName: string };
+  service: { id: string; title: string };
+  lastMessage: ServiceMessageDTO | null;
+}
+
+export interface ServiceBookingDTO {
+  id: string;
+  serviceId: string;
+  service?: { title: string };
+  user?: { displayName: string };
+  quantity: number;
+  scheduledFor: string | null;
   totalPrice: number;
   currency: string;
   status: BookingStatus;

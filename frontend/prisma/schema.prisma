@@ -23,6 +23,9 @@ model User {
   stayReviews   StayReview[]
   guideBookings GuideBooking[]
   stayBookings  StayBooking[]
+  serviceConversations ServiceConversation[]
+  serviceReviews       ServiceReview[]
+  serviceBookings      ServiceBooking[]
 }
 
 model ScanRecord {
@@ -90,6 +93,8 @@ model Guide {
   dailyRate     Int?
   currency      String         @default("MAD")
   status        GuideStatus    @default(PENDING)
+  quizScore     Int?
+  quizPassed    Boolean        @default(false)
   createdAt     DateTime       @default(now())
   conversations Conversation[]
   reviews       GuideReview[]
@@ -154,6 +159,8 @@ model Stay {
   capacity      Int
   amenities     String[]
   photoUrl      String?
+  panoramaUrl   String?
+  ownershipDocumentUrl String?
   status        StayStatus         @default(PENDING)
   createdAt     DateTime           @default(now())
   conversations StayConversation[]
@@ -259,4 +266,134 @@ model StayBooking {
 
   @@index([userId])
   @@index([stayId])
+}
+
+enum QrTargetType {
+  LANDMARK
+  GUIDE
+  STAY
+}
+
+model QrCode {
+  id          String       @id @default(cuid())
+  code        String       @unique
+  targetType  QrTargetType
+  targetId    String
+  targetLabel String
+  scanCount   Int          @default(0)
+  createdAt   DateTime     @default(now())
+
+  @@index([targetType, targetId])
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  MODERATOR
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  displayName  String
+  role         AdminRole @default(MODERATOR)
+  createdAt    DateTime  @default(now())
+}
+
+enum ServiceStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model ServiceProvider {
+  id            String                @id @default(cuid())
+  email         String                @unique
+  passwordHash  String
+  displayName   String
+  bio           String
+  photoUrl      String?
+  createdAt     DateTime              @default(now())
+  services      Service[]
+  conversations ServiceConversation[]
+}
+
+model Service {
+  id            String                @id @default(cuid())
+  providerId    String
+  provider      ServiceProvider       @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  title         String
+  description   String
+  category      String
+  area          String
+  price         Int
+  priceUnit     String
+  currency      String
+  status        ServiceStatus         @default(PENDING)
+  createdAt     DateTime              @default(now())
+  conversations ServiceConversation[]
+  reviews       ServiceReview[]
+  bookings      ServiceBooking[]
+
+  @@index([status])
+  @@index([providerId])
+}
+
+model ServiceConversation {
+  id         String           @id @default(cuid())
+  userId     String
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerId String
+  provider   ServiceProvider  @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  serviceId  String
+  service    Service          @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  messages   ServiceMessage[]
+  createdAt  DateTime         @default(now())
+
+  @@unique([userId, serviceId])
+  @@index([userId])
+  @@index([providerId])
+  @@index([serviceId])
+}
+
+model ServiceMessage {
+  id                    String              @id @default(cuid())
+  serviceConversationId String
+  serviceConversation   ServiceConversation @relation(fields: [serviceConversationId], references: [id], onDelete: Cascade)
+  senderType            String
+  body                  String
+  createdAt             DateTime            @default(now())
+
+  @@index([serviceConversationId])
+}
+
+model ServiceReview {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  serviceId String
+  service   Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+
+  @@unique([userId, serviceId])
+  @@index([serviceId])
+}
+
+model ServiceBooking {
+  id           String        @id @default(cuid())
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  serviceId    String
+  service      Service       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  quantity     Int
+  scheduledFor DateTime?
+  totalPrice   Int
+  currency     String
+  status       BookingStatus @default(PENDING_PAYMENT)
+  createdAt    DateTime      @default(now())
+
+  @@index([userId])
+  @@index([serviceId])
 }

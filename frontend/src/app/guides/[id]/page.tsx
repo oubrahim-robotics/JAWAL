@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BookGuideButton from "@/components/BookGuideButton";
 import MessageGuideButton from "@/components/MessageGuideButton";
 import ReviewSection from "@/components/ReviewSection";
 import { getServerDictionary } from "@/i18n/server";
@@ -20,6 +21,8 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
       specialties: true,
       area: true,
       priceRange: true,
+      dailyRate: true,
+      currency: true,
       status: true,
     },
   });
@@ -82,7 +85,12 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ id
           )}
         </div>
 
-        <MessageGuideButton guideId={guide.id} />
+        <div className="flex flex-wrap gap-3">
+          <MessageGuideButton guideId={guide.id} />
+          {guide.dailyRate && (
+            <BookGuideButton guideId={guide.id} dailyRate={guide.dailyRate} currency={guide.currency} />
+          )}
+        </div>
       </section>
 
       <section className="w-full max-w-xl">

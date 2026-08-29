@@ -21,6 +21,8 @@ export default async function AdminGuidesPage() {
           area: g.area,
           priceRange: g.priceRange,
           status: g.status,
+          quizScore: g.quizScore,
+          quizPassed: g.quizPassed,
           createdAt: g.createdAt.toISOString(),
         }))}
       />

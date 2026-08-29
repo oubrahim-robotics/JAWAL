@@ -22,6 +22,13 @@ export default function GuideRegisterPage() {
   const [priceRange, setPriceRange] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [quizAnswers, setQuizAnswers] = useState<number[]>([-1, -1, -1, -1]);
+  const quiz = [
+    { q: "A guest wants to enter a mosque that restricts non-Muslim entry. What do you do?", a: ["Enter quickly", "Explain the rule and offer a respectful alternative", "Argue with staff"] },
+    { q: "What is the safest response when a traveler has a medical emergency?", a: ["Keep touring", "Post online", "Contact emergency services and stay with them"] },
+    { q: "How should you discuss a disputed historical claim?", a: ["Present your opinion as fact", "Explain context and distinguish fact from interpretation", "Avoid all history"] },
+    { q: "A traveler shares private information. What should a guide do?", a: ["Share it with other guides", "Use it for marketing", "Keep it confidential unless safety requires help"] },
+  ];
 
   function toggleLanguage(label: string) {
     setLanguages((prev) => (prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label]));
@@ -45,6 +52,7 @@ export default function GuideRegisterPage() {
           .map((s) => s.trim())
           .filter(Boolean),
         priceRange,
+        quizAnswers,
       });
       router.push("/guide/dashboard");
       router.refresh();
@@ -164,6 +172,8 @@ export default function GuideRegisterPage() {
             className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
           />
         </label>
+
+        <fieldset className="sm:col-span-2 mt-4 border-t border-border pt-6"><legend className="font-display text-xl">Guide qualification quiz</legend><p className="mb-5 mt-1 text-xs text-muted">Answer at least 3 of 4 correctly to submit your application.</p><div className="space-y-6">{quiz.map((item, questionIndex) => <div key={item.q}><p className="mb-2 text-sm font-medium">{questionIndex + 1}. {item.q}</p><div className="grid gap-2">{item.a.map((answer, answerIndex) => <label key={answer} className={`flex cursor-pointer items-center gap-3 border px-4 py-3 text-sm ${quizAnswers[questionIndex] === answerIndex ? "border-cobalt bg-cobalt/5" : "border-border"}`}><input type="radio" name={`quiz-${questionIndex}`} required checked={quizAnswers[questionIndex] === answerIndex} onChange={() => setQuizAnswers(current => current.map((value, index) => index === questionIndex ? answerIndex : value))}/>{answer}</label>)}</div></div>)}</div></fieldset>
 
         <button
           type="submit"

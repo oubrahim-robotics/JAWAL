@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BookStayButton from "@/components/BookStayButton";
 import MessageHostButton from "@/components/MessageHostButton";
 import ReviewSection from "@/components/ReviewSection";
+import PanoramaViewer from "@/components/PanoramaViewer";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 
@@ -22,6 +24,7 @@ export default async function StayDetailPage({ params }: { params: Promise<{ id:
       capacity: true,
       amenities: true,
       photoUrl: true,
+      panoramaUrl: true,
       status: true,
       host: { select: { displayName: true } },
     },
@@ -32,14 +35,16 @@ export default async function StayDetailPage({ params }: { params: Promise<{ id:
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-5 py-14 gap-8 zellige-pattern">
-      <div className="w-full max-w-xl">
+    <main className="flex-1 py-10 lg:py-14 zellige-pattern"><div className="app-container flex flex-col gap-8">
+      <div className="w-full">
         <Link href="/stays" className="text-sm text-muted hover:text-foreground transition-colors">
           ← {t.stayDetail.backToStays}
         </Link>
       </div>
 
-      <section className="w-full max-w-xl flex flex-col gap-6 border border-border-strong bg-surface p-7">
+      {stay.panoramaUrl && <PanoramaViewer src={stay.panoramaUrl} title={stay.title} />}
+
+      <section className="grid w-full gap-8 lg:grid-cols-[1fr_420px]"><div className="panel-raised flex flex-col gap-6 p-7 lg:p-9">
         <div>
           <h1 className="font-display text-2xl leading-tight">{stay.title}</h1>
           <p className="text-sm text-muted mt-1">{stay.area}</p>
@@ -77,12 +82,15 @@ export default async function StayDetailPage({ params }: { params: Promise<{ id:
           )}
         </div>
 
-        <MessageHostButton stayId={stay.id} />
+        </div><aside className="panel-raised h-fit p-7 lg:sticky lg:top-28"><div className="flex flex-wrap gap-3">
+          <MessageHostButton stayId={stay.id} />
+          <BookStayButton stayId={stay.id} pricePerNight={stay.pricePerNight} currency={stay.currency} capacity={stay.capacity} />
+        </div></aside>
       </section>
 
-      <section className="w-full max-w-xl">
+      <section className="w-full max-w-3xl">
         <ReviewSection kind="stay" targetId={stay.id} />
       </section>
-    </main>
+    </div></main>
   );
 }

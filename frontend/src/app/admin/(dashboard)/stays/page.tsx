@@ -25,6 +25,8 @@ export default async function AdminStaysPage() {
           capacity: s.capacity,
           amenities: s.amenities,
           photoUrl: s.photoUrl,
+          panoramaUrl: s.panoramaUrl,
+          ownershipDocumentUrl: s.ownershipDocumentUrl,
           status: s.status,
           createdAt: s.createdAt.toISOString(),
           host: s.host,

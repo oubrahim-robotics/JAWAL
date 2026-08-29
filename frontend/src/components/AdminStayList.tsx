@@ -4,7 +4,7 @@ import { useState } from "react";
 import { updateStayStatus } from "@/lib/stayApi";
 import { AdminStayDTO } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
-import { Ban, Check, CircleUserRound, Eye, MapPin, Trash2, UsersRound, X } from "lucide-react";
+import { Ban, Check, CircleUserRound, ExternalLink, Eye, MapPin, Trash2, UsersRound, X } from "lucide-react";
 
 const STATUS_LABEL_KEY = {
   PENDING: "pending",
@@ -64,6 +64,7 @@ export default function AdminStayList({ initialStays }: { initialStays: AdminSta
           <button onClick={() => remove(stay)} className="icon-action text-brick" aria-label="Delete stay"><Trash2 size={16}/></button></div>
         </div>
       ))}
+      {selected?.ownershipDocumentUrl && <a href={selected.ownershipDocumentUrl} target="_blank" rel="noreferrer" className="fixed bottom-8 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 bg-cobalt px-5 py-3 text-sm font-medium text-white shadow-xl"><ExternalLink size={16}/>Open milkiya document</a>}
       {selected && <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/55 p-4" onMouseDown={e => { if (e.target === e.currentTarget) setSelected(null); }}><div className="w-full max-w-2xl bg-surface p-7 shadow-2xl"><div className="flex justify-between"><div><p className="eyebrow text-sm text-cobalt">Property submission</p><h2 className="font-display text-3xl">{selected.title}</h2></div><button onClick={() => setSelected(null)} className="icon-action"><X size={18}/></button></div><div className="mt-6 grid gap-5 sm:grid-cols-2"><div><p className="text-xs text-muted">Host</p><p>{selected.host.displayName}</p><p className="text-xs text-muted">{selected.host.email}</p></div><div><p className="text-xs text-muted">Location</p><p>{selected.area}</p><p className="text-xs text-muted">{selected.address || "No exact address"}</p></div><div className="sm:col-span-2"><p className="text-xs text-muted">Description</p><p className="mt-1 text-sm leading-relaxed">{selected.description}</p></div><div><p className="text-xs text-muted">Price</p><p>{selected.pricePerNight} {selected.currency} / night</p></div><div><p className="text-xs text-muted">Capacity</p><p>{selected.capacity} guests</p></div><div className="sm:col-span-2"><p className="text-xs text-muted">Amenities</p><p className="text-sm">{selected.amenities.join(", ") || "—"}</p></div></div>{selected.status === "PENDING" && <div className="mt-7 flex gap-3 border-t border-border pt-6"><button onClick={() => { handleStatus(selected.id, "APPROVED"); setSelected(null); }} className="flex items-center gap-2 bg-saffron px-5 py-3 text-sm text-white"><Check size={16}/>Approve</button><button onClick={() => { handleStatus(selected.id, "REJECTED"); setSelected(null); }} className="flex items-center gap-2 border border-brick px-5 py-3 text-sm text-brick"><X size={16}/>Reject</button></div>}</div></div>}
     </div>
   );

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { fetchGuideReviews, submitGuideReview } from "@/lib/guideApi";
+import { fetchServiceReviews, submitServiceReview } from "@/lib/providerApi";
 import { fetchStayReviews, submitStayReview } from "@/lib/stayApi";
 import { ReviewsResponse } from "@/lib/types";
 import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 import StarRating from "./StarRating";
 
-export default function ReviewSection({ kind, targetId }: { kind: "guide" | "stay"; targetId: string }) {
+export default function ReviewSection({ kind, targetId }: { kind: "guide" | "stay" | "service"; targetId: string }) {
   const { dict: t } = useLocale();
   const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<ReviewsResponse | null>(null);
@@ -20,8 +21,8 @@ export default function ReviewSection({ kind, targetId }: { kind: "guide" | "sta
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
-  const fetchReviews = kind === "guide" ? fetchGuideReviews : fetchStayReviews;
-  const submitReview = kind === "guide" ? submitGuideReview : submitStayReview;
+  const fetchReviews = kind === "guide" ? fetchGuideReviews : kind === "stay" ? fetchStayReviews : fetchServiceReviews;
+  const submitReview = kind === "guide" ? submitGuideReview : kind === "stay" ? submitStayReview : submitServiceReview;
 
   useEffect(() => {
     fetchReviews(targetId).then(setData);

@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import CameraCapture from "@/components/CameraCapture";
 import DemoPicker from "@/components/DemoPicker";
 import GamificationHeader from "@/components/GamificationHeader";
@@ -25,6 +26,7 @@ const fade = {
 export default function ScanApp() {
   const { user, setUser } = useAuth();
   const { dict: t } = useLocale();
+  const searchParams = useSearchParams();
   const [view, setView] = useState<ViewState>("home");
   const [language, setLanguage] = useState<LanguageCode>("en");
   const [demoMode, setDemoMode] = useState(false);
@@ -34,6 +36,7 @@ export default function ScanApp() {
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isNewBadge, setIsNewBadge] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const autoTriggered = useRef(false);
 
   useEffect(() => {
     if (demoMode && demoLandmarks.length === 0) {
@@ -42,6 +45,15 @@ export default function ScanApp() {
         .catch(() => setDemoLandmarks([]));
     }
   }, [demoMode, demoLandmarks.length]);
+
+  useEffect(() => {
+    const landmarkId = searchParams.get("landmark");
+    if (!landmarkId || autoTriggered.current) return;
+    autoTriggered.current = true;
+    setDemoMode(true);
+    handleDemoPick(landmarkId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   async function applyScanResult(scanResult: ScanResult) {
     try {
@@ -109,7 +121,7 @@ export default function ScanApp() {
 
       <AnimatePresence mode="wait">
         {view === "result" && result ? (
-          <motion.div key="result" {...fade} className="w-full flex justify-center">
+          <motion.div key="result" {...fade} className="w-full">
             <ResultCard result={result} audioUrl={audioUrl} isNewBadge={isNewBadge} onScanAgain={resetHome} />
           </motion.div>
         ) : (

@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { createStay, fetchHostConversations, fetchHostStays, logoutHost, updateStay } from "@/lib/stayApi";
+import { createStay, fetchHostConversations, fetchHostStays, logoutHost, updateStay, uploadOwnershipDocument, uploadStayPanorama, uploadStayPhoto } from "@/lib/stayApi";
 import { HostConversationDTO, HostProfile, HostStayDTO } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 import DashboardShell, { MiniChart } from "./DashboardShell";
-import { House, MessageSquare } from "lucide-react";
+import { FileCheck2, House, ImageIcon, MessageSquare, View } from "lucide-react";
 
 type Tab = "stays" | "messages";
 
@@ -27,6 +27,8 @@ const EMPTY_FORM = {
   capacity: "",
   amenities: "",
   photoUrl: "",
+  panoramaUrl: "",
+  ownershipDocumentUrl: "",
 };
 
 export default function HostDashboard({ host }: { host: HostProfile }) {
@@ -40,6 +42,8 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [uploading, setUploading] = useState<"photo" | "panorama" | "ownership" | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchHostStays()
@@ -67,6 +71,8 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
       capacity: String(stay.capacity),
       amenities: stay.amenities.join(", "),
       photoUrl: stay.photoUrl ?? "",
+      panoramaUrl: stay.panoramaUrl ?? "",
+      ownershipDocumentUrl: stay.ownershipDocumentUrl ?? "",
     });
     setShowForm(true);
     setSaved(false);
@@ -93,6 +99,8 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
         capacity: Number(form.capacity),
         amenities: form.amenities.split(",").map((a) => a.trim()).filter(Boolean),
         photoUrl: form.photoUrl,
+        panoramaUrl: form.panoramaUrl,
+        ownershipDocumentUrl: form.ownershipDocumentUrl,
       };
       const stay = editingId ? await updateStay(editingId, input) : await createStay(input);
       setStays((prev) => {
@@ -104,6 +112,22 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handlePanorama(file?: File) {
+    if (!file) return; setUploadError(null); setUploading("panorama");
+    try { const bitmap = await createImageBitmap(file); const ratio = bitmap.width / bitmap.height; bitmap.close(); if (ratio < 1.8 || ratio > 2.2) throw new Error("A 360 panorama must use an equirectangular 2:1 image."); const url = await uploadStayPanorama(file); setForm(current => ({ ...current, panoramaUrl: url })); }
+    catch (error) { setUploadError(error instanceof Error ? error.message : "Panorama upload failed."); } finally { setUploading(null); }
+  }
+  async function handlePhoto(file?: File) {
+    if (!file) return; setUploadError(null); setUploading("photo");
+    try { const url = await uploadStayPhoto(file); setForm(current => ({ ...current, photoUrl: url })); }
+    catch (error) { setUploadError(error instanceof Error ? error.message : "Photo upload failed."); } finally { setUploading(null); }
+  }
+  async function handleOwnership(file?: File) {
+    if (!file) return; setUploadError(null); setUploading("ownership");
+    try { const url = await uploadOwnershipDocument(file); setForm(current => ({ ...current, ownershipDocumentUrl: url })); }
+    catch (error) { setUploadError(error instanceof Error ? error.message : "Document upload failed."); } finally { setUploading(null); }
   }
 
   async function handleLogout() {
@@ -144,6 +168,12 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
                   className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
                 />
               </label>
+
+              <div className="lg:col-span-2 grid gap-4 border-t border-border pt-5 md:grid-cols-2">
+                <label className="flex cursor-pointer flex-col gap-3 border border-dashed border-border-strong bg-background p-5 text-sm hover:border-cobalt"><span className="flex items-center gap-2 font-medium"><View size={18} className="text-cobalt"/>Optional 360° panorama</span><span className="text-xs text-muted">Upload a 2:1 equirectangular JPG, PNG or WebP, up to 15 MB.</span><input type="file" accept="image/jpeg,image/png,image/webp" className="text-xs" onChange={e => handlePanorama(e.target.files?.[0])}/><span className="text-xs text-saffron">{uploading === "panorama" ? "Uploading…" : form.panoramaUrl ? "Panorama uploaded" : "Optional"}</span></label>
+                <label className="flex cursor-pointer flex-col gap-3 border border-dashed border-border-strong bg-background p-5 text-sm hover:border-cobalt"><span className="flex items-center gap-2 font-medium"><FileCheck2 size={18} className="text-saffron"/>Proof of ownership (milkiya)</span><span className="text-xs text-muted">Required and visible only to administrators. PDF or image, up to 10 MB.</span><input type="file" required={!form.ownershipDocumentUrl} accept="application/pdf,image/jpeg,image/png,image/webp" className="text-xs" onChange={e => handleOwnership(e.target.files?.[0])}/><span className="text-xs text-saffron">{uploading === "ownership" ? "Uploading…" : form.ownershipDocumentUrl ? "Document securely uploaded" : "Required"}</span></label>
+              </div>
+              {uploadError && <p className="lg:col-span-2 text-sm text-brick">{uploadError}</p>}
 
               <label className="flex flex-col gap-1 text-sm">
                 {t.hostDashboard.descriptionLabel}
@@ -241,12 +271,19 @@ export default function HostDashboard({ host }: { host: HostProfile }) {
                   onChange={(e) => setForm({ ...form, photoUrl: e.target.value })}
                   className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
                 />
+                <span className="text-xs text-muted">Paste an image URL, or upload a normal photo below.</span>
+              </label>
+
+              <label className="flex cursor-pointer flex-col gap-2 border border-dashed border-border-strong bg-background p-4 text-sm hover:border-cobalt">
+                <span className="flex items-center gap-2 font-medium"><ImageIcon size={18} className="text-cobalt" />Upload a normal photo</span>
+                <input type="file" accept="image/jpeg,image/png,image/webp" className="text-xs" onChange={e => handlePhoto(e.target.files?.[0])} />
+                <span className="text-xs text-saffron">{uploading === "photo" ? "Uploading…" : form.photoUrl ? "Photo ready" : "JPG, PNG or WebP"}</span>
               </label>
 
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  disabled={saving}
+                  disabled={saving || !!uploading || (!form.photoUrl && !form.panoramaUrl) || !form.ownershipDocumentUrl}
                   className="flex-1 bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
                 >
                   {editingId ? t.hostDashboard.saveChanges : t.hostDashboard.submitStay}

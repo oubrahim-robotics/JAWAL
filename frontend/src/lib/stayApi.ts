@@ -75,6 +75,26 @@ export interface StayInput {
   capacity: number;
   amenities: string[];
   photoUrl: string;
+  panoramaUrl: string;
+  ownershipDocumentUrl: string;
+}
+
+export async function uploadStayPanorama(file: File): Promise<string> {
+  const form = new FormData(); form.append("file", file);
+  const res = await fetch("/api/host/stays/panorama", { method: "POST", body: form });
+  const data = await parseJsonOrThrow(res); return data.url;
+}
+
+export async function uploadStayPhoto(file: File): Promise<string> {
+  const form = new FormData(); form.append("file", file);
+  const res = await fetch("/api/host/stays/photo", { method: "POST", body: form });
+  const data = await parseJsonOrThrow(res); return data.url;
+}
+
+export async function uploadOwnershipDocument(file: File): Promise<string> {
+  const form = new FormData(); form.append("file", file);
+  const res = await fetch("/api/host/stays/ownership", { method: "POST", body: form });
+  const data = await parseJsonOrThrow(res); return data.url;
 }
 
 export async function fetchHostStays(): Promise<HostStayDTO[]> {

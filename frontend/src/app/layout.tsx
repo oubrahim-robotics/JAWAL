@@ -5,6 +5,7 @@ import BackgroundMusic from "@/components/BackgroundMusic";
 import LocaleProvider from "@/components/LocaleProvider";
 import Navbar from "@/components/Navbar";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
+import ChatAssistant from "@/components/ChatAssistant";
 import { LOCALE_META } from "@/i18n/config";
 import { getServerLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/session";
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <AuthProvider initialUser={user}>
             <Navbar />
             {children}
+            <ChatAssistant />
             <BackgroundMusic />
           </AuthProvider>
         </LocaleProvider>

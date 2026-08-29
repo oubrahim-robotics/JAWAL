@@ -1,9 +1,45 @@
 import json
+from math import asin, cos, radians, sin, sqrt
 
 from openai import AsyncOpenAI
 
 from app.config import get_settings
 from app.services.database import grounding_context
+
+EARTH_RADIUS_KM = 6371
+
+
+def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    lat1_r, lng1_r, lat2_r, lng2_r = map(radians, [lat1, lng1, lat2, lng2])
+    d_lat = lat2_r - lat1_r
+    d_lng = lng2_r - lng1_r
+    a = sin(d_lat / 2) ** 2 + cos(lat1_r) * cos(lat2_r) * sin(d_lng / 2) ** 2
+    return 2 * EARTH_RADIUS_KM * asin(sqrt(a))
+
+
+def _transport_mode_for_distance(km: float) -> str:
+    if km < 1.2:
+        return "walk"
+    if km < 8:
+        return "petit_taxi"
+    return "car"
+
+
+def _apply_transport_modes(plan: dict) -> dict:
+    """Transport is computed from real distance between consecutive blocks, not left to the
+    model's spatial guesswork, since that's unreliable for an LLM."""
+    for day in plan.get("days", []):
+        prev_coords: tuple[float, float] | None = None
+        for block in day.get("blocks", []):
+            lat, lng = block.get("lat"), block.get("lng")
+            if prev_coords is None or lat is None or lng is None:
+                block["transport_mode"] = "walk"
+            else:
+                distance = _haversine_km(prev_coords[0], prev_coords[1], lat, lng)
+                block["transport_mode"] = _transport_mode_for_distance(distance)
+            if lat is not None and lng is not None:
+                prev_coords = (lat, lng)
+    return plan
 
 RESPONSE_SCHEMA = {
     "type": "json_schema",
@@ -52,6 +88,8 @@ RESPONSE_SCHEMA = {
                                         },
                                         "estimated_cost": {"type": "integer"},
                                         "landmark_id": {"type": ["string", "null"]},
+                                        "lat": {"type": "number"},
+                                        "lng": {"type": "number"},
                                     },
                                     "required": [
                                         "time",
@@ -60,6 +98,8 @@ RESPONSE_SCHEMA = {
                                         "category",
                                         "estimated_cost",
                                         "landmark_id",
+                                        "lat",
+                                        "lng",
                                     ],
                                     "additionalProperties": False,
                                 },
@@ -96,6 +136,11 @@ reasonable fit exists, but don't force a bad fit.
 - day_total_cost is the sum of that day's block costs. total_estimated_cost is the sum across all days.
 - budget_note: one short sentence noting whether the plan fits the stated daily budget, and by how much.
 - Keep descriptions to 1-2 concise sentences, written for someone deciding whether to go, not a narration script.
+- lat/lng: every block needs real-world coordinates for Casablanca so the app can plot the day's route on a map. \
+If landmark_id matches a database entry, reuse that entry's lat/lng exactly. Otherwise give your best real-world \
+estimate for where that kind of place would actually be (a real Casablanca neighborhood's coordinates near the \
+day's other stops, not a repeated city-center default). Never skip this, a meal or rest block still needs a \
+plausible coordinate near the activity before and after it.
 """
 
 
@@ -132,4 +177,5 @@ async def generate_trip_plan(
         max_tokens=2500,
     )
 
-    return json.loads(response.choices[0].message.content)
+    plan = json.loads(response.choices[0].message.content)
+    return _apply_transport_modes(plan)

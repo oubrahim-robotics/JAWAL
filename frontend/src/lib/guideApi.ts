@@ -29,6 +29,7 @@ export interface RegisterGuideInput {
   priceRange: string;
   dailyRate?: number;
   currency?: string;
+  quizAnswers?: number[];
 }
 
 export async function registerGuide(input: RegisterGuideInput): Promise<GuideProfile> {

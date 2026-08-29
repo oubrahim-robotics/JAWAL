@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { createGuideBooking } from "@/lib/guideApi";
+import { useAuth } from "./AuthProvider";
+import { useLocale } from "./LocaleProvider";
+
+export default function BookGuideButton({
+  guideId,
+  dailyRate,
+  currency,
+}: {
+  guideId: string;
+  dailyRate: number;
+  currency: string;
+}) {
+  const { user, loading } = useAuth();
+  const { dict: t } = useLocale();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [date, setDate] = useState("");
+  const [days, setDays] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (loading) return null;
+
+  if (!user) {
+    return (
+      <Link
+        href={`/login?next=/guides/${guideId}`}
+        className="border border-cobalt text-cobalt px-5 py-2.5 text-sm font-medium hover:bg-cobalt hover:text-surface transition-colors"
+      >
+        {t.booking.signInToBook}
+      </Link>
+    );
+  }
+
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        className="border border-cobalt text-cobalt px-5 py-2.5 text-sm font-medium hover:bg-cobalt hover:text-surface transition-colors"
+      >
+        {t.booking.bookThisGuide}
+      </button>
+    );
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    try {
+      const booking = await createGuideBooking(guideId, date, days);
+      router.push(`/checkout/guide/${booking.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3 border border-cobalt px-5 py-4">
+      <p className="text-sm font-medium">{t.booking.bookThisGuide}</p>
+
+      <div className="flex flex-wrap gap-3">
+        <label className="flex flex-col gap-1 text-sm">
+          {t.booking.dateLabel}
+          <input
+            type="date"
+            required
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          {t.booking.daysLabel}
+          <input
+            type="number"
+            min={1}
+            required
+            value={days}
+            onChange={(e) => setDays(Number(e.target.value))}
+            className="w-24 border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+          />
+        </label>
+      </div>
+
+      <p className="text-sm text-saffron">
+        {t.booking.totalLabel}: {dailyRate * days} {currency}
+      </p>
+
+      {error && <p className="text-sm text-brick">{error}</p>}
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className="bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+      >
+        {submitting ? t.booking.submitting : t.booking.submit}
+      </button>
+    </form>
+  );
+}

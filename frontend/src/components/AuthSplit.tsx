@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 import { ReactNode } from "react";
 import Logo from "./Logo";
 
-export default function AuthSplit({ eyebrow, title, body, children, variant = "traveler" }: { eyebrow: string; title: string; body?: string; children: ReactNode; variant?: "traveler" | "guide" | "host" }) {
-  const labels = variant === "guide" ? ["Local knowledge", "Direct messages", "Flexible tours"] : variant === "host" ? ["Manage stays", "Meet travelers", "Grow bookings"] : ["Scan culture", "Plan journeys", "Meet locals"];
+export default function AuthSplit({ eyebrow, title, body, children, variant = "traveler" }: { eyebrow: string; title: string; body?: string; children: ReactNode; variant?: "traveler" | "guide" | "host" | "provider" }) {
+  const labels = variant === "guide" ? ["Local knowledge", "Direct messages", "Flexible tours"] : variant === "host" ? ["Manage stays", "Meet travelers", "Grow bookings"] : variant === "provider" ? ["Offer your skills", "Direct messages", "Get booked"] : ["Scan culture", "Plan journeys", "Meet locals"];
   return (
     <main className="grid min-h-[calc(100svh-72px)] flex-1 lg:grid-cols-[1.05fr_.95fr]">
       <section className="relative hidden overflow-hidden bg-foreground p-12 text-surface lg:flex lg:flex-col xl:p-16">

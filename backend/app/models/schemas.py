@@ -53,6 +53,9 @@ class TripPlanRequest(BaseModel):
     language: LanguageCode
 
 
+TransportMode = Literal["walk", "petit_taxi", "tram", "bus", "car"]
+
+
 class TripBlock(BaseModel):
     time: str
     title: str
@@ -60,6 +63,9 @@ class TripBlock(BaseModel):
     category: str
     estimated_cost: int
     landmark_id: str | None = None
+    lat: float | None = None
+    lng: float | None = None
+    transport_mode: TransportMode = "walk"
 
 
 class TripDay(BaseModel):

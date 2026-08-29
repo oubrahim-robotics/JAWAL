@@ -9,7 +9,9 @@ import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 import { fetchCurrentGuide, logoutGuide } from "@/lib/guideApi";
 import type { GuideProfile } from "@/lib/types";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
+
+const EMERGENCY_NUMBER = "0703285402";
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
@@ -34,6 +36,7 @@ export default function Navbar() {
     { href: "/plan", label: t.nav.plan },
     { href: "/guides", label: t.nav.guides },
     { href: "/stays", label: t.nav.stays },
+    { href: "/services", label: t.nav.services },
   ];
 
   async function handleLogout() {
@@ -95,6 +98,14 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3 sm:gap-4">
+          <a
+            href={`tel:${EMERGENCY_NUMBER}`}
+            className="flex items-center gap-1.5 rounded-full bg-saffron px-3 py-1.5 text-xs font-medium text-white hover:bg-saffron-light transition-colors sm:px-4 sm:py-2 sm:text-sm"
+          >
+            <Phone size={14} className="shrink-0" />
+            <span className="hidden sm:inline">{t.nav.emergency}</span>
+          </a>
+
           <div className="hidden md:block">
             <LanguageSwitcher />
           </div>

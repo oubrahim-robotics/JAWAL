@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import LanguageSelector from "@/components/LanguageSelector";
@@ -9,9 +10,19 @@ import { saveTripPlan } from "@/lib/accountApi";
 import { INTERESTS, Interest, LanguageCode, TripPlanResult } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 
+const TripRouteMap = dynamic(() => import("./TripRouteMap"), { ssr: false });
+
 type ViewState = "form" | "loading" | "result" | "error";
 
 const CURRENCIES = ["MAD", "EUR", "USD"];
+
+const TRANSPORT_ICON: Record<string, string> = {
+  walk: "🚶",
+  petit_taxi: "🚕",
+  tram: "🚊",
+  bus: "🚌",
+  car: "🚗",
+};
 
 const fade = {
   initial: { opacity: 0, y: 10 },
@@ -94,7 +105,11 @@ export default function TripPlannerApp() {
                 <button onClick={resetForm} className="rounded-full border border-border-strong px-6 py-3 text-sm hover:bg-foreground hover:text-surface transition-colors">{t.planner.planAgain}</button>
               </div>
 
-              <div className="grid gap-5 lg:grid-cols-2">
+              <div className="panel-raised p-4">
+                <TripRouteMap days={result.days} />
+              </div>
+
+              <div className="flex flex-col gap-5">
                 {result.days.map((day) => (
                   <div key={day.day_number} className="panel-raised p-6">
                     <div className="flex items-center justify-between mb-3 gap-3">
@@ -108,7 +123,12 @@ export default function TripPlannerApp() {
                     <div className="border-t border-border">
                       {day.blocks.map((block, i) => (
                         <div key={i} className="flex gap-4 border-b border-border py-3">
-                          <span className="text-xs text-muted shrink-0 w-14">{block.time}</span>
+                          <div className="flex flex-col items-center gap-1 shrink-0 w-14">
+                            <span className="text-xs text-muted">{block.time}</span>
+                            <span className="text-sm" title={block.transport_mode.replace("_", " ")}>
+                              {TRANSPORT_ICON[block.transport_mode] ?? ""}
+                            </span>
+                          </div>
                           <div className="flex-1">
                             <p className="text-sm font-medium">{block.title}</p>
                             <p className="text-xs text-muted mt-0.5">{block.description}</p>
@@ -139,7 +159,7 @@ export default function TripPlannerApp() {
             {view === "form" && (
               <form onSubmit={handleSubmit} className="panel-raised w-full grid sm:grid-cols-2 gap-6 p-6 lg:p-9">
                 <div className="sm:col-span-2">
-                <LanguageSelector value={language} onChange={setLanguage} />
+                <LanguageSelector value={language} onChange={setLanguage} layout="grid" />
                 </div>
 
                 <label className="flex flex-col gap-1 text-sm">

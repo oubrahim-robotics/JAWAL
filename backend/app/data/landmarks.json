@@ -2,6 +2,8 @@
   "landmarks": [
     {
       "id": "hassan_ii_mosque",
+      "lat": 33.6084,
+      "lng": -7.6325,
       "scan_type": "Macro",
       "landmark_name": "Hassan II Mosque",
       "era_or_style": "Contemporary Moroccan / Neo-Moorish (completed 1993)",
@@ -15,6 +17,8 @@
     },
     {
       "id": "zellige_tile",
+      "lat": 33.5723,
+      "lng": -7.5932,
       "scan_type": "Micro",
       "landmark_name": "Zellige Mosaic Tilework",
       "era_or_style": "Traditional Moroccan geometric craftsmanship (Marinid era origins, 14th century)",
@@ -28,6 +32,8 @@
     },
     {
       "id": "cinema_rialto",
+      "lat": 33.5936,
+      "lng": -7.6114,
       "scan_type": "Macro",
       "landmark_name": "Cinéma Rialto",
       "era_or_style": "Art Deco (opened 1930)",
@@ -41,6 +47,8 @@
     },
     {
       "id": "sacre_coeur",
+      "lat": 33.5892,
+      "lng": -7.6247,
       "scan_type": "Macro",
       "landmark_name": "Cathédrale du Sacré-Cœur",
       "era_or_style": "Neo-Gothic / Art Deco hybrid (completed 1930)",
@@ -54,6 +62,8 @@
     },
     {
       "id": "stucco_gebs",
+      "lat": 33.5715,
+      "lng": -7.5921,
       "scan_type": "Micro",
       "landmark_name": "Carved Stucco (Gebs)",
       "era_or_style": "Traditional Moroccan plasterwork craftsmanship",
@@ -67,6 +77,8 @@
     },
     {
       "id": "cedar_wood",
+      "lat": 33.5710,
+      "lng": -7.5935,
       "scan_type": "Micro",
       "landmark_name": "Carved Cedar Wood (Arz)",
       "era_or_style": "Traditional Moroccan woodworking craftsmanship",

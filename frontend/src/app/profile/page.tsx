@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
@@ -21,6 +22,30 @@ export default async function ProfilePage() {
     orderBy: { createdAt: "desc" },
     take: 20,
   });
+
+  const [guideBookings, stayBookings, serviceBookings] = await Promise.all([
+    prisma.guideBooking.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+      include: { guide: { select: { displayName: true } } },
+    }),
+    prisma.stayBooking.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+      include: { stay: { select: { title: true } } },
+    }),
+    prisma.serviceBooking.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+      include: { service: { select: { title: true, priceUnit: true } } },
+    }),
+  ]);
+
+  const STATUS_LABEL = {
+    PENDING_PAYMENT: t.booking.statusPendingPayment,
+    PAID: t.booking.statusPaid,
+    CANCELLED: t.booking.statusCancelled,
+  };
 
   const { level, progress, nextLevelXp } = levelForXp(user.xp);
 
@@ -112,6 +137,73 @@ export default async function ProfilePage() {
                 <span className="text-sm text-saffron font-medium shrink-0">
                   {trip.totalEstimatedCost} {trip.currency}
                 </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="w-full max-w-2xl">
+        <p className="eyebrow text-cobalt text-sm mb-4">{t.booking.myBookingsHeading}</p>
+        {guideBookings.length === 0 && stayBookings.length === 0 && serviceBookings.length === 0 ? (
+          <p className="text-sm text-muted">{t.booking.noBookings}</p>
+        ) : (
+          <div className="border-t border-border-strong">
+            {guideBookings.map((b) => (
+              <div key={b.id} className="flex items-center justify-between border-b border-border py-3.5">
+                <div>
+                  <p className="font-display text-sm">{b.guide.displayName}</p>
+                  <p className="text-xs text-muted">
+                    {b.days} {t.planner.dayLabel.toLowerCase()} · {STATUS_LABEL[b.status]}
+                  </p>
+                </div>
+                {b.status === "PENDING_PAYMENT" ? (
+                  <Link href={`/checkout/guide/${b.id}`} className="text-sm text-cobalt underline underline-offset-4 shrink-0">
+                    {b.totalPrice} {b.currency}
+                  </Link>
+                ) : (
+                  <span className="text-sm text-saffron font-medium shrink-0">
+                    {b.totalPrice} {b.currency}
+                  </span>
+                )}
+              </div>
+            ))}
+            {stayBookings.map((b) => (
+              <div key={b.id} className="flex items-center justify-between border-b border-border py-3.5">
+                <div>
+                  <p className="font-display text-sm">{b.stay.title}</p>
+                  <p className="text-xs text-muted">
+                    {b.guests} {t.staysPage.capacityLabel.toLowerCase()} · {STATUS_LABEL[b.status]}
+                  </p>
+                </div>
+                {b.status === "PENDING_PAYMENT" ? (
+                  <Link href={`/checkout/stay/${b.id}`} className="text-sm text-cobalt underline underline-offset-4 shrink-0">
+                    {b.totalPrice} {b.currency}
+                  </Link>
+                ) : (
+                  <span className="text-sm text-saffron font-medium shrink-0">
+                    {b.totalPrice} {b.currency}
+                  </span>
+                )}
+              </div>
+            ))}
+            {serviceBookings.map((b) => (
+              <div key={b.id} className="flex items-center justify-between border-b border-border py-3.5">
+                <div>
+                  <p className="font-display text-sm">{b.service.title}</p>
+                  <p className="text-xs text-muted">
+                    {b.quantity} {t.servicesPage.unit[b.service.priceUnit as "hour" | "day" | "job"]} · {STATUS_LABEL[b.status]}
+                  </p>
+                </div>
+                {b.status === "PENDING_PAYMENT" ? (
+                  <Link href={`/checkout/service/${b.id}`} className="text-sm text-cobalt underline underline-offset-4 shrink-0">
+                    {b.totalPrice} {b.currency}
+                  </Link>
+                ) : (
+                  <span className="text-sm text-saffron font-medium shrink-0">
+                    {b.totalPrice} {b.currency}
+                  </span>
+                )}
               </div>
             ))}
           </div>

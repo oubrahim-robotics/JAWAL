@@ -52,7 +52,7 @@ export default function BackgroundMusic() {
       <button
         onClick={toggle}
         aria-label={playing ? "Mute background music" : "Play background music"}
-        className="fixed bottom-5 right-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border-strong bg-surface-raised shadow-[2px_2px_0_var(--border-strong)] hover:bg-surface transition-colors"
+        className="fixed bottom-5 left-5 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-border-strong bg-surface-raised shadow-[2px_2px_0_var(--border-strong)] hover:bg-surface transition-colors"
       >
         {playing ? (
           <span className="flex items-end gap-0.5 h-3.5">

@@ -10,7 +10,7 @@ export default async function MessagesPage() {
 
   const { dict: t } = await getServerDictionary();
 
-  const [guideConversations, stayConversations] = await Promise.all([
+  const [guideConversations, stayConversations, serviceConversations] = await Promise.all([
     prisma.conversation.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: "desc" },
@@ -27,9 +27,17 @@ export default async function MessagesPage() {
         messages: { orderBy: { createdAt: "desc" }, take: 1 },
       },
     }),
+    prisma.serviceConversation.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+      include: {
+        service: { select: { id: true, title: true } },
+        messages: { orderBy: { createdAt: "desc" }, take: 1 },
+      },
+    }),
   ]);
 
-  const empty = guideConversations.length === 0 && stayConversations.length === 0;
+  const empty = guideConversations.length === 0 && stayConversations.length === 0 && serviceConversations.length === 0;
 
   return (
     <main className="flex-1 flex flex-col items-center px-5 py-14 gap-8 zellige-pattern">
@@ -71,6 +79,26 @@ export default async function MessagesPage() {
                   >
                     <div>
                       <p className="font-display text-sm">{c.stay.title}</p>
+                      {c.messages[0] && <p className="text-xs text-muted line-clamp-1">{c.messages[0].body}</p>}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {serviceConversations.length > 0 && (
+            <div>
+              <p className="eyebrow text-cobalt text-sm mb-3">{t.nav.services}</p>
+              <div className="border-t border-border-strong">
+                {serviceConversations.map((c) => (
+                  <Link
+                    key={c.id}
+                    href={`/service-messages/${c.id}`}
+                    className="flex items-center justify-between border-b border-border py-3.5 hover:bg-surface-raised transition-colors"
+                  >
+                    <div>
+                      <p className="font-display text-sm">{c.service.title}</p>
                       {c.messages[0] && <p className="text-xs text-muted line-clamp-1">{c.messages[0].body}</p>}
                     </div>
                   </Link>

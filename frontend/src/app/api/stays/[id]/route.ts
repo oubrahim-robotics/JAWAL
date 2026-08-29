@@ -16,6 +16,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       capacity: true,
       amenities: true,
       photoUrl: true,
+      panoramaUrl: true,
       status: true,
       host: { select: { displayName: true } },
       reviews: { select: { rating: true } },

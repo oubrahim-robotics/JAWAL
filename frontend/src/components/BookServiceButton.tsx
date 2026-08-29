@@ -1,0 +1,109 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { createServiceBooking } from "@/lib/providerApi";
+import { useAuth } from "./AuthProvider";
+import { useLocale } from "./LocaleProvider";
+
+export default function BookServiceButton({
+  serviceId,
+  price,
+  priceUnit,
+  currency,
+}: {
+  serviceId: string;
+  price: number;
+  priceUnit: string;
+  currency: string;
+}) {
+  const { user, loading } = useAuth();
+  const { dict: t } = useLocale();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const [scheduledFor, setScheduledFor] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (loading) return null;
+
+  if (!user) {
+    return (
+      <Link
+        href={`/login?next=/services/${serviceId}`}
+        className="border border-cobalt text-cobalt px-5 py-2.5 text-sm font-medium hover:bg-cobalt hover:text-surface transition-colors"
+      >
+        {t.booking.signInToBook}
+      </Link>
+    );
+  }
+
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        className="border border-cobalt text-cobalt px-5 py-2.5 text-sm font-medium hover:bg-cobalt hover:text-surface transition-colors"
+      >
+        {t.booking.bookThisService}
+      </button>
+    );
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(null);
+    try {
+      const booking = await createServiceBooking(serviceId, quantity, scheduledFor);
+      router.push(`/checkout/service/${booking.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="w-full flex flex-col gap-3 border border-cobalt px-5 py-4">
+      <p className="text-sm font-medium">{t.booking.bookThisService}</p>
+
+      <div className="flex flex-wrap gap-3">
+        <label className="flex flex-col gap-1 text-sm">
+          {t.booking.quantityLabel} ({priceUnit})
+          <input
+            type="number"
+            min={1}
+            required
+            value={quantity}
+            onChange={(e) => setQuantity(Number(e.target.value))}
+            className="w-24 border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
+          {t.booking.scheduledForLabel}
+          <input
+            type="date"
+            value={scheduledFor}
+            onChange={(e) => setScheduledFor(e.target.value)}
+            className="border border-border bg-surface-raised px-3 py-2 text-sm outline-none focus:border-cobalt"
+          />
+        </label>
+      </div>
+
+      <p className="text-sm text-saffron">
+        {t.booking.totalLabel}: {price * quantity} {currency}
+      </p>
+
+      {error && <p className="text-sm text-brick">{error}</p>}
+
+      <button
+        type="submit"
+        disabled={submitting}
+        className="bg-foreground text-surface py-2.5 text-sm font-medium hover:bg-cobalt disabled:opacity-50 transition-colors"
+      >
+        {submitting ? t.booking.submitting : t.booking.submit}
+      </button>
+    </form>
+  );
+}

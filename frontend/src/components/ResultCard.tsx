@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { Award, Pause, Play } from "lucide-react";
+import { Award, Compass, History, Layers3, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { ScanResult } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 
@@ -39,34 +39,40 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
       initial={{ opacity: 0, y: 24, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="relative w-full max-w-sm flex flex-col gap-5 pb-10 border border-border-strong bg-surface px-5 pt-6"
+      className="relative grid w-full max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(360px,.75fr)]"
     >
       <motion.span
         initial={{ scale: 1.8, rotate: 25, opacity: 0 }}
         animate={{ scale: 1, rotate: 6, opacity: 1 }}
         transition={{ delay: 0.3, type: "spring", stiffness: 260, damping: 14 }}
-        className="stamp-ring-saffron absolute -top-4 -right-3 flex h-16 w-16 flex-col items-center justify-center bg-surface-raised text-center"
+        className="stamp-ring-saffron absolute -top-4 -right-2 z-20 flex h-20 w-20 flex-col items-center justify-center bg-surface-raised text-center shadow-lg"
       >
         <span className="font-display italic text-base text-saffron leading-none">+{result.xp_awarded}</span>
         <span className="text-[9px] tracking-wider text-muted">XP</span>
       </motion.span>
 
-      <div>
+      <section className="panel-raised flex flex-col gap-7 p-6 lg:p-9">
+      <div className="border-b border-border pb-6">
         <p className="text-[10px] uppercase tracking-widest text-muted mb-2">
           {result.scan_type}
           {t.resultCard.scanRecord}
         </p>
-        <h1 className="font-display text-2xl leading-tight pr-14">{result.landmark_name}</h1>
+        <h1 className="font-display text-4xl leading-tight pr-14 lg:text-5xl">{result.landmark_name}</h1>
         <p className="text-sm text-cobalt italic mt-1.5">{result.persona}</p>
         <p className="text-sm text-muted mt-0.5">{result.era_or_style}</p>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2"><div className="bg-background p-5"><div className="flex items-center gap-2 text-cobalt"><History size={17}/><p className="text-xs uppercase tracking-wider">Era & style</p></div><p className="mt-3 font-display text-xl">{result.era_or_style}</p></div><div className="bg-background p-5"><div className="flex items-center gap-2 text-saffron"><Layers3 size={17}/><p className="text-xs uppercase tracking-wider">Materials</p></div><div className="mt-3 flex flex-wrap gap-2">{result.materials_detected.map(m => <span key={m} className="rounded-full border border-border bg-surface px-3 py-1 text-xs">{m}</span>)}</div></div></div>
+      <div><div className="mb-3 flex items-center gap-2 text-cobalt"><Sparkles size={17}/><p className="text-xs uppercase tracking-wider">The story</p></div><p className="text-base leading-8 text-foreground/85">{result.historical_context}</p></div>
+      <div className="border-l-2 border-cobalt bg-background p-5"><div className="mb-2 flex items-center gap-2 text-cobalt"><Compass size={17}/><p className="text-xs uppercase tracking-wide">{t.resultCard.nextQuest}</p></div><p className="text-sm leading-relaxed">{result.quest_prompt}</p></div>
+      </section>
+      <aside className="flex flex-col gap-5">
       {isNewBadge && result.badge_unlocked && (
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.5, duration: 0.4 }}
-          className="flex items-center gap-3 border border-dashed border-saffron px-4 py-3"
+          className="panel-raised flex items-center gap-3 border-dashed border-saffron px-5 py-4"
         >
           <motion.span
             initial={{ rotate: -20, scale: 1.6 }}
@@ -84,10 +90,10 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
       )}
 
       {audioUrl && (
-        <div className="flex items-center gap-3 border border-border px-4 py-3">
+        <div className="panel-raised p-6"><p className="eyebrow mb-4 text-sm text-cobalt">Audio guide</p><div className="flex items-center gap-4">
           <button
             onClick={togglePlay}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-foreground text-surface text-xs"
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cobalt text-white shadow-lg"
             aria-label={isPlaying ? "Pause narration" : "Play narration"}
           >
             {isPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
@@ -116,31 +122,16 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onEnded={() => setIsPlaying(false)}
-          />
+          /></div>
         </div>
       )}
-
-      <div className="flex flex-wrap gap-1.5">
-        {result.materials_detected.map((m) => (
-          <span key={m} className="text-xs border border-border px-2.5 py-1 text-muted">
-            {m}
-          </span>
-        ))}
-      </div>
-
-      <p className="text-sm leading-relaxed text-foreground/90">{result.historical_context}</p>
-
-      <div className="border-l-2 border-cobalt pl-4 py-1">
-        <p className="text-[10px] uppercase tracking-wide text-cobalt mb-1">{t.resultCard.nextQuest}</p>
-        <p className="text-sm leading-relaxed">{result.quest_prompt}</p>
-      </div>
-
       <button
         onClick={onScanAgain}
-        className="mt-1 border border-border-strong py-3 text-sm font-medium hover:bg-border-strong hover:text-surface transition-colors"
+        className="flex items-center justify-center gap-2 bg-foreground py-4 text-sm font-medium text-surface hover:bg-cobalt transition-colors"
       >
-        {t.resultCard.scanAgain}
+        <RotateCcw size={16}/>{t.resultCard.scanAgain}
       </button>
+      </aside>
     </motion.div>
   );
 }

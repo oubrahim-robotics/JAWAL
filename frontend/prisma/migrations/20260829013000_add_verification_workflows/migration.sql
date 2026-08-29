@@ -1,0 +1,3 @@
+ALTER TABLE "Stay" ADD COLUMN "ownershipDocumentUrl" TEXT;
+ALTER TABLE "Guide" ADD COLUMN "quizScore" INTEGER;
+ALTER TABLE "Guide" ADD COLUMN "quizPassed" BOOLEAN NOT NULL DEFAULT false;

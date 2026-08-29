@@ -123,6 +123,19 @@ export default async function LandingPage() {
           <SocialLinks />
           <p>{t.footer}</p>
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/guide/register" className="hover:text-cobalt transition-colors">
+              {t.guidesPage.becomeGuideLink}
+            </Link>
+            <span className="opacity-40">·</span>
+            <Link href="/host/register" className="hover:text-cobalt transition-colors">
+              {t.staysPage.becomeHostLink}
+            </Link>
+            <span className="opacity-40">·</span>
+            <Link href="/provider/register" className="hover:text-cobalt transition-colors">
+              {t.servicesPage.becomeProviderLink}
+            </Link>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <a href="mailto:contact@techermanos.org" className="hover:text-cobalt transition-colors">
               contact@techermanos.org
             </a>

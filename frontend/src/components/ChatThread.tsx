@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fetchMessages, sendMessage } from "@/lib/guideApi";
+import { fetchServiceMessages, sendServiceMessage } from "@/lib/providerApi";
 import { fetchStayMessages, sendStayMessage } from "@/lib/stayApi";
 import { useLocale } from "./LocaleProvider";
 
@@ -20,7 +21,7 @@ export default function ChatThread({
   otherPartyName,
   backHref,
 }: {
-  kind: "guide" | "stay";
+  kind: "guide" | "stay" | "service";
   conversationId: string;
   otherPartyName: string;
   backHref: string;
@@ -32,8 +33,8 @@ export default function ChatThread({
   const [sending, setSending] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const fetchThread = kind === "guide" ? fetchMessages : fetchStayMessages;
-  const sendThreadMessage = kind === "guide" ? sendMessage : sendStayMessage;
+  const fetchThread = kind === "guide" ? fetchMessages : kind === "stay" ? fetchStayMessages : fetchServiceMessages;
+  const sendThreadMessage = kind === "guide" ? sendMessage : kind === "stay" ? sendStayMessage : sendServiceMessage;
 
   useEffect(() => {
     let cancelled = false;
