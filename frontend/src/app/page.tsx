@@ -1,29 +1,169 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, Compass, Headphones, Languages, MapPin, Sparkles } from "lucide-react";
-import HowItWorks from "@/components/HowItWorks";
-import Reveal from "@/components/Reveal";
-import SocialLinks from "@/components/SocialLinks";
 import { getServerDictionary } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/session";
 import { LANGUAGES } from "@/lib/types";
+import CamelMascot from "@/components/CamelMascot";
+import HeroBackgroundVideo from "@/components/HeroBackgroundVideo";
+import HeroEntrance from "@/components/HeroEntrance";
+import HowItWorks from "@/components/HowItWorks";
+import PassportPanel from "@/components/PassportPanel";
+import Reveal from "@/components/Reveal";
+import ScrollCue from "@/components/ScrollCue";
+import SocialLinks from "@/components/SocialLinks";
 
 export default async function LandingPage() {
-  const user=await getCurrentUser(); const {dict:t}=await getServerDictionary();
-  const primaryHref=user?"/scan":"/register"; const primaryLabel=user?t.hero.ctaStart:t.hero.ctaSignup;
-  const crafts=["/texture-zellige.jpg","/texture-cedar.jpg","/texture-stucco.jpg"];
-  return <main className="flex-1 overflow-hidden bg-background">
-    <section className="relative min-h-[calc(100svh-72px)] overflow-hidden text-white"><video autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-cover"><source src="/hero-bg-loop.mp4" type="video/mp4"/></video><div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/15"/><div className="app-container relative flex min-h-[calc(100svh-72px)] items-center py-16"><div className="max-w-4xl"><p className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.24em] text-[#f5c66a]"><MapPin size={15}/>{t.hero.eyebrow}</p><h1 className="max-w-4xl font-display text-5xl leading-[.96] tracking-[-.035em] sm:text-7xl xl:text-8xl">{t.hero.headline1}<br/><em className="text-[#f5c66a]">{t.hero.headline2}</em></h1><p className="mt-7 max-w-2xl text-base leading-7 text-white/75 sm:text-lg">{t.hero.body}</p><div className="mt-9 flex flex-wrap gap-3"><Link href={primaryHref} className="flex items-center gap-2 bg-cobalt px-7 py-4 text-sm font-semibold text-white transition hover:bg-cobalt/90">{primaryLabel}<ArrowRight size={17}/></Link><Link href={user?"/plan":"/demo"} className="border border-white/50 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur hover:bg-white hover:text-slate-900">{user?t.nav.plan:t.nav.demo}</Link></div><div className="mt-12 grid max-w-3xl grid-cols-3 border-y border-white/20 py-5"><Metric icon={Camera} value="2" label={t.features.items[0].title}/><Metric icon={Languages} value="8" label={t.features.items[1].title}/><Metric icon={Compass} value="100+" label="XP"/></div></div></div></section>
+  const user = await getCurrentUser();
+  const { dict: t } = await getServerDictionary();
+  const primaryHref = user ? "/scan" : "/register";
+  const primaryLabel = user ? t.hero.ctaStart : t.hero.ctaSignup;
 
-    <section className="app-container py-20 lg:py-28"><div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><Reveal><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-cobalt">{t.howItWorks.eyebrow}</p><h2 className="mt-3 font-display text-4xl lg:text-5xl">{t.closing.prefix}<em>{t.closing.emphasis}</em>{t.closing.suffix}</h2></div></Reveal><HowItWorks/></div></section>
+  const craftImages = ["/texture-zellige.jpg", "/texture-cedar.jpg", "/texture-stucco.jpg"];
 
-    <section className="bg-[#183e36] py-20 text-white lg:py-28"><div className="app-container"><Reveal><div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#f5c66a]">{t.craft.eyebrow}</p><h2 className="mt-2 max-w-3xl font-display text-3xl sm:text-5xl">{t.craft.heading}</h2></div><Link href="/scan" className="flex items-center gap-2 text-sm text-[#f5c66a]">{t.hero.ctaStart}<ArrowRight size={16}/></Link></div></Reveal><div className="grid gap-5 md:grid-cols-3">{t.craft.items.map((item,i)=><Reveal key={item.label} delay={i*.08}><article className="group relative min-h-[430px] overflow-hidden"><Image src={crafts[i]} alt={item.label} fill className="object-cover transition duration-700 group-hover:scale-105" sizes="33vw"/><div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"/><div className="absolute bottom-0 p-6"><span className="text-xs text-[#f5c66a]">0{i+1}</span><h3 className="mt-1 font-display text-2xl">{item.label}</h3><p className="mt-2 text-sm text-white/70">{item.detail}</p></div></article></Reveal>)}</div></div></section>
+  return (
+    <main className="flex-1 overflow-x-hidden">
+      {/* HERO: full screen, asymmetric layout, text left, "passport page" specimen right */}
+      <section className="relative min-h-[calc(100svh-72px)] flex items-center py-14 lg:py-20">
+        <HeroBackgroundVideo />
+        <div className="app-container relative z-10 grid gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(520px,1.1fr)] items-center">
+          <HeroEntrance user={!!user} primaryHref={primaryHref} />
+          <PassportPanel />
+        </div>
+        <ScrollCue />
+      </section>
 
-    <section className="app-container py-20 lg:py-28"><div className="mb-10 flex items-end justify-between"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-cobalt">{t.features.eyebrow}</p><h2 className="mt-2 font-display text-4xl">{t.features.items[0].title}</h2></div><Headphones className="hidden text-cobalt md:block" size={42} strokeWidth={1}/></div><div className="grid border-l border-t border-border md:grid-cols-2">{t.features.items.map((f,i)=><article key={f.title} className="border-b border-r border-border p-7 lg:p-10"><span className="text-xs font-semibold text-cobalt">0{i+1}</span><h3 className="mt-5 font-display text-2xl">{f.title}</h3><p className="mt-3 max-w-lg text-sm leading-6 text-muted">{f.body}</p></article>)}</div><div className="mt-8 flex flex-wrap gap-3">{LANGUAGES.map(l=><span key={l.code} className="flex items-center gap-2 border border-border bg-surface px-3 py-2 text-xs text-muted"><span className={`fi fi-${l.country} fis rounded-full`}/>{l.label}</span>)}</div></section>
+      {/* HOW IT WORKS: a route of passport stamps */}
+      <section className="py-20 lg:py-28 border-t border-border">
+        <div className="app-container">
+          <Reveal>
+            <p className="eyebrow text-cobalt text-sm mb-10">{t.howItWorks.eyebrow}</p>
+          </Reveal>
+          <HowItWorks />
+        </div>
+      </section>
 
-    <section className="relative overflow-hidden bg-cover bg-center py-24 text-white lg:py-36" style={{backgroundImage:"url('/hero-guides-marketplace.png')"}}><div className="absolute inset-0 bg-black/70"/><Reveal><div className="app-container relative flex max-w-4xl flex-col items-start"><Sparkles className="mb-5 text-[#f5c66a]"/><h2 className="font-display text-4xl sm:text-6xl">{t.closing.prefix}<em className="text-[#f5c66a]">{t.closing.emphasis}</em>{t.closing.suffix}</h2><Link href={primaryHref} className="mt-8 bg-white px-7 py-4 text-sm font-semibold text-slate-900">{primaryLabel}</Link></div></Reveal></section>
-    <footer className="border-t border-border py-9"><div className="app-container flex flex-col items-center justify-between gap-4 text-xs text-muted md:flex-row"><p>{t.footer}</p><SocialLinks/></div></footer>
-  </main>;
+      {/* CRAFTSMANSHIP: what Micro-Scan actually reveals */}
+      <section className="py-20 lg:py-28 border-t border-border bg-surface/45">
+        <div className="app-container">
+          <Reveal>
+            <p className="eyebrow text-cobalt text-sm mb-2">{t.craft.eyebrow}</p>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <h2 className="font-display text-3xl sm:text-5xl mb-12 max-w-3xl">{t.craft.heading}</h2>
+          </Reveal>
+          <div className="grid sm:grid-cols-3 gap-4 lg:gap-7">
+            {t.craft.items.map((item, i) => (
+              <Reveal key={item.label} delay={i * 0.08}>
+                <figure className="group border border-border bg-surface overflow-hidden transition-transform duration-500 hover:-translate-y-2 hover:shadow-[var(--shadow-soft)]">
+                  <div className="relative aspect-[4/3] lg:aspect-[4/5] overflow-hidden">
+                    <Image src={craftImages[i]} alt={item.label} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 640px) 33vw, 100vw" />
+                  </div>
+                  <figcaption className="px-4 py-3 border-t border-border-strong">
+                    <p className="font-display text-base">{item.label}</p>
+                    <p className="text-xs text-muted">{item.detail}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES: field-guide index list */}
+      <section className="py-20 lg:py-28 border-t border-border">
+        <div className="app-container">
+          <Reveal>
+            <p className="eyebrow text-cobalt text-sm mb-10">{t.features.eyebrow}</p>
+          </Reveal>
+          <div className="grid sm:grid-cols-2 border-t border-l rtl:border-l-0 rtl:border-r border-border">
+            {t.features.items.map((feature, i) => (
+              <Reveal key={feature.title} delay={i * 0.06}>
+                <Feature title={feature.title} body={feature.body} />
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.2}>
+            <div className="mt-10 flex flex-wrap gap-4">
+              {LANGUAGES.map((lang) => (
+                <div key={lang.code} className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-dashed border-border-strong">
+                    <span className={`fi fi-${lang.country} fis !w-6 !h-6 !rounded-full`} />
+                  </span>
+                  <span className="text-sm text-muted">{lang.label}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* CLOSING BAND: inverted for contrast */}
+      <section className="px-5 py-24 lg:py-36 bg-foreground text-surface zellige-pattern-cobalt relative overflow-hidden">
+        <Reveal>
+          <div className="mx-auto max-w-4xl flex flex-col items-center text-center gap-8 relative">
+            <h2 className="text-4xl sm:text-6xl font-display">
+              {t.closing.prefix}
+              <span className="italic">{t.closing.emphasis}</span>
+              {t.closing.suffix}
+            </h2>
+            <Link
+              href={primaryHref}
+              className="bg-surface text-foreground px-7 py-3 text-sm font-medium hover:bg-saffron-light transition-colors"
+            >
+              {primaryLabel}
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+
+      <footer className="border-t border-border-strong">
+        <CamelMascot />
+        <div className="px-5 pb-8 flex flex-col items-center gap-3 text-center text-xs text-muted">
+          <SocialLinks />
+          <p>{t.footer}</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/guide/register" className="hover:text-cobalt transition-colors">
+              {t.guidesPage.becomeGuideLink}
+            </Link>
+            <span className="opacity-40">·</span>
+            <Link href="/host/register" className="hover:text-cobalt transition-colors">
+              {t.staysPage.becomeHostLink}
+            </Link>
+            <span className="opacity-40">·</span>
+            <Link href="/provider/register" className="hover:text-cobalt transition-colors">
+              {t.servicesPage.becomeProviderLink}
+            </Link>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <a href="mailto:contact@techermanos.org" className="hover:text-cobalt transition-colors">
+              contact@techermanos.org
+            </a>
+            <span className="opacity-40">·</span>
+            <a href="tel:0703285402" className="hover:text-cobalt transition-colors">
+              0703285402
+            </a>
+            <span className="opacity-40">·</span>
+            <a
+              href="https://techermanos.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-cobalt transition-colors"
+            >
+              techermanos.org
+            </a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
 }
 
-function Metric({icon:Icon,value,label}:{icon:typeof Camera;value:string;label:string}){return <div className="flex items-center gap-3 px-3 first:pl-0"><Icon size={20} className="text-[#f5c66a]"/><div><strong className="block font-display text-xl">{value}</strong><span className="line-clamp-1 text-[10px] uppercase tracking-wide text-white/60">{label}</span></div></div>}
+function Feature({ title, body }: { title: string; body: string }) {
+  return (
+    <div className="border-r rtl:border-r-0 rtl:border-l border-b border-border p-6">
+      <h3 className="font-display text-lg mb-1.5 text-cobalt">{title}</h3>
+      <p className="text-sm text-muted leading-relaxed">{body}</p>
+    </div>
+  );
+}

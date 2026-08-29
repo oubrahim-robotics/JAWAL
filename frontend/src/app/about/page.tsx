@@ -1,13 +1,118 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Camera, Globe2, HeartHandshake, Sparkles } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { getServerDictionary } from "@/i18n/server";
 
-export default async function AboutPage(){const {dict:t}=await getServerDictionary();const icons=[Camera,Globe2,HeartHandshake];return <main className="flex-1 bg-background">
-  <section className="relative min-h-[68vh] overflow-hidden bg-cover bg-center text-white" style={{backgroundImage:"url('/panoramas/riad-marrakech-360.png')"}}><div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/15"/><div className="app-container relative flex min-h-[68vh] items-end py-16 lg:py-24"><Reveal><div className="max-w-4xl"><p className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.22em] text-[#f5c66a]"><Sparkles size={15}/>{t.about.kicker}</p><h1 className="font-display text-5xl leading-[1] sm:text-7xl">{t.about.titlePrefix}<em className="text-[#f5c66a]">{t.about.titleEmphasis}</em>{t.about.titleSuffix}</h1><p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">{t.about.intro}</p></div></Reveal></div></section>
-  <section className="app-container py-20 lg:py-28"><div className="grid gap-12 lg:grid-cols-[.7fr_1.3fr]"><Reveal><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-cobalt">{t.about.pillarsKicker}</p><h2 className="mt-3 font-display text-4xl">{t.about.whyKicker}</h2></div></Reveal><div className="grid gap-px bg-border md:grid-cols-3">{t.about.pillars.map((p,i)=>{const Icon=icons[i]??Sparkles;return <Reveal key={p.title} delay={i*.08}><article className="h-full bg-surface p-7"><span className="flex h-11 w-11 items-center justify-center bg-[#eee7d9] text-cobalt"><Icon size={20}/></span><h3 className="mt-8 font-display text-xl">{p.title}</h3><p className="mt-3 text-sm leading-6 text-muted">{p.body}</p></article></Reveal>})}</div></div></section>
-  <section className="grid min-h-[620px] lg:grid-cols-2"><div className="relative min-h-[420px]"><Image src="/hero-guides-marketplace.png" alt={t.about.facadeCaption} fill className="object-cover" sizes="50vw"/></div><div className="flex items-center bg-[#183e36] p-8 text-white lg:p-16"><Reveal><div className="max-w-xl"><p className="text-xs font-semibold uppercase tracking-[.2em] text-[#f5c66a]">{t.about.whyKicker}</p><p className="mt-6 font-display text-3xl leading-tight lg:text-4xl">{t.about.whyPara1}</p><p className="mt-6 text-base leading-7 text-white/70">{t.about.whyPara2}</p></div></Reveal></div></section>
-  <section className="app-container py-20 lg:py-28"><div className="grid gap-10 lg:grid-cols-[.65fr_1.35fr]"><div><p className="text-xs font-semibold uppercase tracking-[.2em] text-cobalt">{t.about.fieldNotesKicker}</p><h2 className="mt-3 font-display text-4xl">{t.about.kicker}</h2></div><div className="border-t border-border">{t.about.fieldNotes.map(row=><div key={row.label} className="grid gap-2 border-b border-border py-5 sm:grid-cols-[150px_1fr]"><strong className="text-sm text-cobalt">{row.label}</strong><span className="text-sm leading-6 text-muted">{row.value}</span></div>)}</div></div></section>
-  <section className="relative bg-cover bg-center py-24 text-white" style={{backgroundImage:"url('/hero-services-marketplace.png')"}}><div className="absolute inset-0 bg-black/75"/><Reveal><div className="app-container relative flex flex-col items-start"><h2 className="max-w-3xl font-display text-4xl sm:text-6xl">{t.about.closingPrefix}<em className="text-[#f5c66a]">{t.about.closingEmphasis}</em>{t.about.closingSuffix}</h2><Link href="/demo" className="mt-8 flex items-center gap-2 bg-white px-7 py-4 text-sm font-semibold text-slate-900">{t.about.closingCta}<ArrowRight size={16}/></Link></div></Reveal></section>
-  </main>}
+export default async function AboutPage() {
+  const { dict: t } = await getServerDictionary();
+
+  return (
+    <main className="flex-1">
+      <section className="px-5 pt-16 pb-14 sm:pt-24 sm:pb-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
+            <p className="eyebrow text-cobalt text-lg mb-4">{t.about.kicker}</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1 className="text-4xl sm:text-5xl leading-[1.1] mb-6">
+              {t.about.titlePrefix}
+              <span className="italic text-cobalt">{t.about.titleEmphasis}</span>
+              {t.about.titleSuffix}
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="text-muted text-base sm:text-lg leading-relaxed max-w-xl mx-auto">{t.about.intro}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 border-t border-border-strong">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <p className="eyebrow text-cobalt text-sm mb-10">{t.about.pillarsKicker}</p>
+          </Reveal>
+          <div className="flex flex-col">
+            {t.about.pillars.map((item, i, arr) => (
+              <Reveal key={item.title} delay={i * 0.06}>
+                <div className={`py-7 ${i !== arr.length - 1 ? "border-b border-border" : ""}`}>
+                  <h3 className="font-display text-xl mb-2 text-cobalt">{item.title}</h3>
+                  <p className="text-sm sm:text-base text-muted leading-relaxed max-w-xl">{item.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 border-t border-border-strong">
+        <div className="mx-auto max-w-3xl grid gap-10 sm:grid-cols-[0.85fr_1fr] items-start">
+          <Reveal>
+            <figure className="border border-border-strong bg-surface">
+              <div className="relative aspect-[4/5]">
+                <Image
+                  src="/texture-artdeco.jpg"
+                  alt="Art Deco facade detail, Casablanca"
+                  fill
+                  className="object-cover"
+                  sizes="(min-width: 640px) 40vw, 100vw"
+                />
+              </div>
+              <figcaption className="px-4 py-3 border-t border-border-strong">
+                <p className="text-xs text-muted uppercase tracking-wide">{t.about.facadeCaption}</p>
+              </figcaption>
+            </figure>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div>
+              <p className="eyebrow text-cobalt text-sm mb-3">{t.about.whyKicker}</p>
+              <p className="text-base leading-relaxed text-foreground/90 mb-4">{t.about.whyPara1}</p>
+              <p className="text-base leading-relaxed text-foreground/90">{t.about.whyPara2}</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 border-t border-border-strong">
+        <div className="mx-auto max-w-3xl">
+          <Reveal>
+            <p className="eyebrow text-cobalt text-sm mb-6">{t.about.fieldNotesKicker}</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="border border-dashed border-border-strong p-6 flex flex-col gap-3 text-sm">
+              {t.about.fieldNotes.map((row) => (
+                <Row key={row.label} label={row.label} value={row.value} />
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-5 py-20 bg-foreground text-surface zellige-pattern-cobalt">
+        <Reveal>
+          <div className="mx-auto max-w-xl flex flex-col items-center text-center gap-6">
+            <h2 className="text-3xl sm:text-4xl font-display">
+              {t.about.closingPrefix}
+              <span className="italic">{t.about.closingEmphasis}</span>
+              {t.about.closingSuffix}
+            </h2>
+            <Link
+              href="/demo"
+              className="bg-surface text-foreground px-7 py-3 text-sm font-medium hover:bg-saffron-light transition-colors"
+            >
+              {t.about.closingCta}
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </main>
+  );
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 border-b border-border pb-3 last:border-b-0 last:pb-0">
+      <span className="text-cobalt font-medium w-20 shrink-0">{label}</span>
+      <span className="text-muted">{value}</span>
+    </div>
+  );
+}
