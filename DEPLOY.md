@@ -45,23 +45,34 @@ curl -I http://localhost:3300
 
 ## 4. Point nginx at it
 
-Copy the two `server {}` blocks from `infra/nginx-jawal.conf` into `/home/ultex/ultex_workflow/infra/nginx-prod.conf` (same file your `crm.ultex.ma` / `folders.ultex.ma` blocks already live in). Don't overwrite the file, just append these two blocks.
+Confirmed setup on this VPS: nginx runs only as the `ultex_workflow-nginx-proxy-1` container (no nginx binary on the host itself), reading `/home/ultex/ultex_workflow/infra/nginx-prod.conf` (bind-mounted read-only into the container) and certs from `/etc/letsencrypt` (also bind-mounted read-only, host path mirrors the container path exactly). There's no webroot volume mounted into that container, so `--webroot` doesn't work without editing that shared container's volumes, and `--nginx` doesn't work either (plugin not installed, and it would try to edit `nginx-prod.conf` itself). Use `--standalone` instead: it needs nothing but a few seconds of port 80.
 
-Before reloading nginx with the HTTPS block active, you need a certificate for the new subdomain. Using the same certbot flow your other domains already use (adjust to however certbot actually runs in your setup, e.g. inside a container or directly on the host):
+**a. Append ONLY the port-80 `server{}` block** from `infra/nginx-jawal.conf` into `nginx-prod.conf` first — not the 443 block yet. The 443 block references a cert that doesn't exist until step (c); appending it early crashes the whole nginx-proxy container (nginx won't start at all if any block's `ssl_certificate` is missing a file), which takes `crm.ultex.ma` and `folders.ultex.ma` down with it too since they share this same container. (This already happened once — see below if you need to recover from it.)
 
 ```bash
-# Make sure jawal.techermanos.org's DNS A record already points at this VPS first.
-certbot certonly --nginx -d jawal.techermanos.org
+docker restart ultex_workflow-nginx-proxy-1
+docker ps | grep nginx-proxy   # confirm "Up", not "Restarting"
 ```
 
-That creates `/etc/letsencrypt/live/jawal.techermanos.org/{fullchain,privkey}.pem`, which is what the HTTPS server block in `infra/nginx-jawal.conf` expects.
-
-Then reload nginx:
+**b. Issue the certificate**, stopping/starting the shared nginx container around it (make sure `jawal.techermanos.org`'s DNS A record already points at this VPS first):
 ```bash
-nginx -t && nginx -s reload
-# or however you reload it if nginx itself runs in a container:
-# docker exec <nginx-container> nginx -t && docker exec <nginx-container> nginx -s reload
+certbot certonly --standalone -d jawal.techermanos.org \
+  --pre-hook "docker stop ultex_workflow-nginx-proxy-1" \
+  --post-hook "docker start ultex_workflow-nginx-proxy-1"
 ```
+This causes a ~5-15s outage of every domain nginx-proxy serves (Jawal isn't live yet anyway, so it's really just `crm.ultex.ma`/`folders.ultex.ma`/the ai-backend/admin-frontend routes going briefly unreachable) while certbot binds port 80 itself for the HTTP-01 challenge. The `--pre-hook`/`--post-hook` are saved into the renewal config, so certbot's automatic renewal (~every 90 days) repeats this same brief stop/start on its own instead of failing silently against a container it can't reach.
+
+This creates `/etc/letsencrypt/live/jawal.techermanos.org/{fullchain,privkey}.pem`, which the HTTPS server block in `infra/nginx-jawal.conf` expects, and which the nginx-proxy container already has read access to via its existing `/etc/letsencrypt` mount.
+
+**c. Now append the 443 block** from `infra/nginx-jawal.conf` into `nginx-prod.conf` and restart the container for real:
+```bash
+docker restart ultex_workflow-nginx-proxy-1
+docker ps | grep nginx-proxy   # confirm "Up"
+```
+
+### Recovering if the container is already crash-looping
+
+If you appended the 443 block before the cert existed (nginx-proxy shows `Restarting` in `docker ps`, and `docker logs ultex_workflow-nginx-proxy-1` shows `cannot load certificate ".../jawal.techermanos.org/fullchain.pem"`): edit `nginx-prod.conf`, delete just that 443 block (keep the 80 block, it's harmless), then `docker restart ultex_workflow-nginx-proxy-1`. That restores the other domains immediately; resume at step (b) above once you're ready.
 
 ## 5. First visit
 
