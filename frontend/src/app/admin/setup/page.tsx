@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export default function AdminSetupPage() {
-  const router = useRouter();
   const [checking, setChecking] = useState(true);
   const [alreadySetUp, setAlreadySetUp] = useState(false);
   const [masterKey, setMasterKey] = useState("");
@@ -37,8 +35,7 @@ export default function AdminSetupPage() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.error ?? "Setup failed.");
       }
-      router.push("/admin");
-      router.refresh();
+      window.location.href = "/admin";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Setup failed.");
     } finally {

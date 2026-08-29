@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { loginGuide } from "@/lib/guideApi";
@@ -9,7 +8,6 @@ import AuthSplit from "@/components/AuthSplit";
 
 export default function GuideLoginPage() {
   const { dict: t } = useLocale();
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -21,8 +19,7 @@ export default function GuideLoginPage() {
     setSubmitting(true);
     try {
       await loginGuide({ email, password });
-      router.push("/guide/dashboard");
-      router.refresh();
+      window.location.href = "/guide/dashboard";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.");
     } finally {

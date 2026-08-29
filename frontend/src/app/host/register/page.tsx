@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { registerHost } from "@/lib/stayApi";
@@ -9,7 +8,6 @@ import AuthSplit from "@/components/AuthSplit";
 
 export default function HostRegisterPage() {
   const { dict: t } = useLocale();
-  const router = useRouter();
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,8 +21,7 @@ export default function HostRegisterPage() {
     setSubmitting(true);
     try {
       await registerHost({ email, password, displayName, bio });
-      router.push("/host/dashboard");
-      router.refresh();
+      window.location.href = "/host/dashboard";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed.");
     } finally {

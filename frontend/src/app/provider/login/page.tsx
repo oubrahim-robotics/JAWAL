@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { loginProvider } from "@/lib/providerApi";
@@ -9,7 +8,6 @@ import AuthSplit from "@/components/AuthSplit";
 
 export default function ProviderLoginPage() {
   const { dict: t } = useLocale();
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -21,8 +19,7 @@ export default function ProviderLoginPage() {
     setSubmitting(true);
     try {
       await loginProvider({ email, password });
-      router.push("/provider/dashboard");
-      router.refresh();
+      window.location.href = "/provider/dashboard";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.");
     } finally {

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import { registerGuide } from "@/lib/guideApi";
@@ -12,7 +11,6 @@ import PhotoUploadField from "@/components/PhotoUploadField";
 
 export default function GuideRegisterPage() {
   const { dict: t } = useLocale();
-  const router = useRouter();
   const [displayName, setDisplayName] = useState("");
   const [photoUrl, setPhotoUrl] = useState("");
   const [email, setEmail] = useState("");
@@ -51,8 +49,7 @@ export default function GuideRegisterPage() {
         priceRange,
         quizAnswers,
       });
-      router.push("/guide/dashboard");
-      router.refresh();
+      window.location.href = "/guide/dashboard";
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed.");
     } finally {
