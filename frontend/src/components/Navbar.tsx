@@ -10,7 +10,8 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 import { fetchCurrentGuide, logoutGuide } from "@/lib/guideApi";
-import type { GuideProfile } from "@/lib/types";
+import { fetchCurrentHost, logoutHost } from "@/lib/stayApi";
+import { fetchCurrentProvider, logoutProvider } from "@/lib/providerApi";
 import {
   BedDouble,
   Compass,
@@ -32,6 +33,13 @@ import {
 
 const EMERGENCY_NUMBER = "0703285402";
 
+type OtherAccountKind = "guide" | "host" | "provider";
+interface OtherAccount {
+  kind: OtherAccountKind;
+  displayName: string;
+  dashboardHref: string;
+}
+
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const { dict: t } = useLocale();
@@ -40,12 +48,20 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [guide, setGuide] = useState<GuideProfile | null>(null);
-  const [guideLoading, setGuideLoading] = useState(!user);
+  const [otherAccount, setOtherAccount] = useState<OtherAccount | null>(null);
+  const [otherAccountLoading, setOtherAccountLoading] = useState(!user);
 
   useEffect(() => {
     if (user) return;
-    fetchCurrentGuide().then(setGuide).catch(() => setGuide(null)).finally(() => setGuideLoading(false));
+    Promise.all([fetchCurrentGuide(), fetchCurrentHost(), fetchCurrentProvider()])
+      .then(([g, h, p]) => {
+        if (g) setOtherAccount({ kind: "guide", displayName: g.displayName, dashboardHref: "/guide/dashboard" });
+        else if (h) setOtherAccount({ kind: "host", displayName: h.displayName, dashboardHref: "/host/dashboard" });
+        else if (p) setOtherAccount({ kind: "provider", displayName: p.displayName, dashboardHref: "/provider/dashboard" });
+        else setOtherAccount(null);
+      })
+      .catch(() => setOtherAccount(null))
+      .finally(() => setOtherAccountLoading(false));
   }, [user]);
 
   useEffect(() => {
@@ -78,9 +94,12 @@ export default function Navbar() {
     router.refresh();
   }
 
-  async function handleGuideLogout() {
-    await logoutGuide();
-    setGuide(null);
+  async function handleOtherLogout() {
+    if (!otherAccount) return;
+    if (otherAccount.kind === "guide") await logoutGuide();
+    else if (otherAccount.kind === "host") await logoutHost();
+    else await logoutProvider();
+    setOtherAccount(null);
     setMenuOpen(false);
     setMobileOpen(false);
     router.push("/");
@@ -139,7 +158,7 @@ export default function Navbar() {
 
           <LanguageSwitcher />
 
-          {!loading && !guideLoading && !user && !guide && (
+          {!loading && !otherAccountLoading && !user && !otherAccount && (
             <>
               <Link href="/login" className="hidden md:inline text-sm text-muted hover:text-foreground transition-colors">
                 {t.nav.login}
@@ -175,15 +194,15 @@ export default function Navbar() {
               )}
             </div>
           )}
-          {!user && !guideLoading && guide && (
+          {!user && !otherAccountLoading && otherAccount && (
             <div className="relative hidden md:block">
               <button onClick={() => setMenuOpen(v => !v)} className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm hover:border-border-strong">
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-saffron text-xs text-white">{guide.displayName.charAt(0).toUpperCase()}</span>
-                <span>{guide.displayName}</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-saffron text-xs text-white">{otherAccount.displayName.charAt(0).toUpperCase()}</span>
+                <span>{otherAccount.displayName}</span>
               </button>
               {menuOpen && <div className="absolute right-0 mt-2 w-52 border border-border bg-surface-raised p-2 shadow-xl">
-                <Link href="/guide/dashboard" onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm hover:bg-background">Dashboard</Link>
-                <button onClick={handleGuideLogout} className="block w-full px-3 py-2 text-left text-sm text-brick hover:bg-background">{t.nav.logout}</button>
+                <Link href={otherAccount.dashboardHref} onClick={() => setMenuOpen(false)} className="block px-3 py-2 text-sm hover:bg-background">Dashboard</Link>
+                <button onClick={handleOtherLogout} className="block w-full px-3 py-2 text-left text-sm text-brick hover:bg-background">{t.nav.logout}</button>
               </div>}
             </div>
           )}
@@ -241,17 +260,17 @@ export default function Navbar() {
                   </div>
                 </Link>
               )}
-              {!user && guide && (
+              {!user && otherAccount && (
                 <Link
-                  href="/guide/dashboard"
+                  href={otherAccount.dashboardHref}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-3 border-b border-border bg-background/60 px-5 py-4"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron text-sm text-white">
-                    {guide.displayName.charAt(0).toUpperCase()}
+                    {otherAccount.displayName.charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium">{guide.displayName}</p>
+                    <p className="truncate text-sm font-medium">{otherAccount.displayName}</p>
                     <p className="text-xs text-muted">Dashboard</p>
                   </div>
                 </Link>
@@ -307,9 +326,9 @@ export default function Navbar() {
                       <LogOut size={17} />
                       {t.nav.logout}
                     </button>
-                  ) : guide ? (
+                  ) : otherAccount ? (
                     <button
-                      onClick={handleGuideLogout}
+                      onClick={handleOtherLogout}
                       className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm text-brick hover:bg-background"
                     >
                       <LogOut size={17} />
