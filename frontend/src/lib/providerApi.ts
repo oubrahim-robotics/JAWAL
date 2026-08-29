@@ -23,6 +23,15 @@ export interface RegisterProviderInput {
   password: string;
   displayName: string;
   bio: string;
+  cinDocumentUrl: string;
+}
+
+export async function uploadCinDocument(file: File): Promise<string> {
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch("/api/uploads/cin", { method: "POST", body: form });
+  const data = await parseJsonOrThrow(res);
+  return data.url;
 }
 
 export async function registerProvider(input: RegisterProviderInput): Promise<ProviderProfile> {

@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# private uploads (ownership documents, CIN/national ID scans) — sensitive PII, never commit
+/private_uploads
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
-import { registerGuide } from "@/lib/guideApi";
+import { registerGuide, uploadCinDocument } from "@/lib/guideApi";
 import { LANGUAGES } from "@/lib/types";
 import { GUIDE_QUIZ } from "@/lib/guideQuiz";
 import AuthSplit from "@/components/AuthSplit";
 import PhotoUploadField from "@/components/PhotoUploadField";
+import { FileCheck2 } from "lucide-react";
 
 export default function GuideRegisterPage() {
   const { dict: t } = useLocale();
@@ -20,6 +21,9 @@ export default function GuideRegisterPage() {
   const [languages, setLanguages] = useState<string[]>([]);
   const [specialties, setSpecialties] = useState("");
   const [priceRange, setPriceRange] = useState("");
+  const [cinDocumentUrl, setCinDocumentUrl] = useState("");
+  const [uploadingCin, setUploadingCin] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<number[]>([-1, -1, -1, -1]);
@@ -27,6 +31,20 @@ export default function GuideRegisterPage() {
 
   function toggleLanguage(label: string) {
     setLanguages((prev) => (prev.includes(label) ? prev.filter((l) => l !== label) : [...prev, label]));
+  }
+
+  async function handleCin(file?: File) {
+    if (!file) return;
+    setUploadError(null);
+    setUploadingCin(true);
+    try {
+      const url = await uploadCinDocument(file);
+      setCinDocumentUrl(url);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : "CIN upload failed.");
+    } finally {
+      setUploadingCin(false);
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -47,6 +65,7 @@ export default function GuideRegisterPage() {
           .map((s) => s.trim())
           .filter(Boolean),
         priceRange,
+        cinDocumentUrl,
         quizAnswers,
       });
       window.location.href = "/guide/dashboard";
@@ -169,11 +188,21 @@ export default function GuideRegisterPage() {
           />
         </label>
 
+        <div className="sm:col-span-2 border-t border-border pt-5">
+          <label className="flex cursor-pointer flex-col gap-3 border border-dashed border-border-strong bg-background p-5 text-sm hover:border-cobalt">
+            <span className="flex items-center gap-2 font-medium"><FileCheck2 size={18} className="text-saffron" />CIN (national ID card)</span>
+            <span className="text-xs text-muted">Required and visible only to administrators, for identity verification. PDF or image, up to 10 MB.</span>
+            <input type="file" required={!cinDocumentUrl} accept="application/pdf,image/jpeg,image/png,image/webp" className="text-xs" onChange={(e) => handleCin(e.target.files?.[0])} />
+            <span className="text-xs text-saffron">{uploadingCin ? "Uploading…" : cinDocumentUrl ? "Document securely uploaded" : "Required"}</span>
+          </label>
+          {uploadError && <p className="mt-2 text-sm text-brick">{uploadError}</p>}
+        </div>
+
         <fieldset className="sm:col-span-2 mt-4 border-t border-border pt-6"><legend className="font-display text-xl">Guide qualification quiz</legend><p className="mb-5 mt-1 text-xs text-muted">Answer at least 3 of 4 correctly to submit your application.</p><div className="space-y-6">{quiz.map((item, questionIndex) => <div key={item.q}><p className="mb-2 text-sm font-medium">{questionIndex + 1}. {item.q}</p><div className="grid gap-2">{item.a.map((answer, answerIndex) => <label key={answer} className={`flex cursor-pointer items-center gap-3 border px-4 py-3 text-sm ${quizAnswers[questionIndex] === answerIndex ? "border-cobalt bg-cobalt/5" : "border-border"}`}><input type="radio" name={`quiz-${questionIndex}`} required checked={quizAnswers[questionIndex] === answerIndex} onChange={() => setQuizAnswers(current => current.map((value, index) => index === questionIndex ? answerIndex : value))}/>{answer}</label>)}</div></div>)}</div></fieldset>
 
         <button
           type="submit"
-          disabled={submitting}
+          disabled={submitting || uploadingCin || !cinDocumentUrl}
           className="sm:col-span-2 mt-2 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light disabled:opacity-50 transition-colors"
         >
           {submitting ? t.guideAuth.register.submitting : t.guideAuth.register.submit}

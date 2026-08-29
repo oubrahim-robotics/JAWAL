@@ -4,7 +4,7 @@ import { useState } from "react";
 import { updateServiceStatus } from "@/lib/providerApi";
 import { AdminServiceDTO } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
-import { Ban, Briefcase, Calendar, Check, Eye, MapPin, Trash2, X } from "lucide-react";
+import { Ban, Briefcase, Calendar, Check, Eye, ExternalLink, MapPin, Trash2, X } from "lucide-react";
 
 const BOOKING_STATUS_STYLE: Record<string, string> = {
   PAID: "bg-green-100 text-green-800",
@@ -128,6 +128,17 @@ export default function AdminServiceList({ initialServices }: { initialServices:
           </div>
         </div>
       ))}
+      {selected?.provider.cinDocumentUrl && (
+        <a
+          href={selected.provider.cinDocumentUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="fixed bottom-8 left-1/2 z-[90] flex -translate-x-1/2 items-center gap-2 bg-cobalt px-5 py-3 text-sm font-medium text-white shadow-xl"
+        >
+          <ExternalLink size={16} />
+          Open provider&apos;s CIN document
+        </a>
+      )}
       {selected && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-black/55 p-4"

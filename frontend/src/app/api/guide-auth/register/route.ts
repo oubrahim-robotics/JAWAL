@@ -15,6 +15,7 @@ export async function POST(request: Request) {
   const languages = Array.isArray(body?.languages) ? body.languages.filter((l: unknown) => typeof l === "string") : [];
   const specialties = Array.isArray(body?.specialties) ? body.specialties.filter((s: unknown) => typeof s === "string") : [];
   const priceRange = typeof body?.priceRange === "string" ? body.priceRange.trim() : null;
+  const cinDocumentUrl = typeof body?.cinDocumentUrl === "string" ? body.cinDocumentUrl.trim() : "";
   const quizAnswers = Array.isArray(body?.quizAnswers) ? body.quizAnswers.map(Number) : [];
   const correctAnswers = GUIDE_QUIZ_CORRECT_ANSWERS;
   const quizScore = correctAnswers.reduce((score: number, answer, index) => score + (quizAnswers[index] === answer ? 1 : 0), 0);
@@ -29,6 +30,9 @@ export async function POST(request: Request) {
   if (!displayName || !photoUrl || !bio || !area) {
     return NextResponse.json({ error: "Name, photo, bio, and area are required." }, { status: 400 });
   }
+  if (!cinDocumentUrl) {
+    return NextResponse.json({ error: "A CIN (national ID) document is required." }, { status: 400 });
+  }
   if (quizAnswers.length !== correctAnswers.length) return NextResponse.json({ error: "Complete the guide qualification quiz." }, { status: 400 });
   if (!quizPassed) return NextResponse.json({ error: `Quiz not passed (${quizScore}/${correctAnswers.length}). You need at least 3 correct answers.` }, { status: 400 });
 
@@ -39,7 +43,7 @@ export async function POST(request: Request) {
 
   const passwordHash = await hashPassword(password);
   const guide = await prisma.guide.create({
-    data: { email, passwordHash, displayName, photoUrl, bio, area, languages, specialties, priceRange, quizScore, quizPassed, quizAnswers },
+    data: { email, passwordHash, displayName, photoUrl, bio, area, languages, specialties, priceRange, cinDocumentUrl, quizScore, quizPassed, quizAnswers },
   });
 
   const token = await createGuideSessionToken(guide.id);

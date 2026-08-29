@@ -92,6 +92,7 @@ model Guide {
   priceRange    String?
   dailyRate     Int?
   currency      String         @default("MAD")
+  cinDocumentUrl String?
   status        GuideStatus    @default(PENDING)
   quizScore     Int?
   quizPassed    Boolean        @default(false)
@@ -314,6 +315,7 @@ model ServiceProvider {
   displayName   String
   bio           String
   photoUrl      String?
+  cinDocumentUrl String?
   createdAt     DateTime              @default(now())
   services      Service[]
   conversations ServiceConversation[]

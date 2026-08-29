@@ -7,7 +7,7 @@ export default async function AdminServicesPage() {
   const services = await prisma.service.findMany({
     orderBy: { createdAt: "desc" },
     include: {
-      provider: { select: { displayName: true, email: true } },
+      provider: { select: { displayName: true, email: true, cinDocumentUrl: true } },
       bookings: { orderBy: { createdAt: "desc" }, include: { user: { select: { displayName: true } } } },
     },
   });

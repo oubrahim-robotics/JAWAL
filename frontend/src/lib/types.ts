@@ -153,6 +153,7 @@ export interface AdminGuideDTO extends GuideProfile {
   quizScore?: number | null;
   quizPassed?: boolean;
   quizAnswers?: number[];
+  cinDocumentUrl?: string | null;
 }
 
 export interface MessageDTO {
@@ -343,7 +344,7 @@ export interface ProviderServiceDTO {
 }
 
 export interface AdminServiceDTO extends ProviderServiceDTO {
-  provider: { displayName: string; email: string };
+  provider: { displayName: string; email: string; cinDocumentUrl?: string | null };
   bookings: ServiceBookingDTO[];
 }
 

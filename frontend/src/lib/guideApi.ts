@@ -29,7 +29,16 @@ export interface RegisterGuideInput {
   priceRange: string;
   dailyRate?: number;
   currency?: string;
+  cinDocumentUrl: string;
   quizAnswers?: number[];
+}
+
+export async function uploadCinDocument(file: File): Promise<string> {
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch("/api/uploads/cin", { method: "POST", body: form });
+  const data = await parseJsonOrThrow(res);
+  return data.url;
 }
 
 export async function registerGuide(input: RegisterGuideInput): Promise<GuideProfile> {
@@ -66,7 +75,7 @@ export async function fetchCurrentGuide(): Promise<GuideProfile | null> {
   return data.guide;
 }
 
-export async function updateGuideProfile(input: Omit<RegisterGuideInput, "email" | "password">): Promise<GuideProfile> {
+export async function updateGuideProfile(input: Omit<RegisterGuideInput, "email" | "password" | "cinDocumentUrl">): Promise<GuideProfile> {
   const res = await fetch("/api/guide-auth/profile", {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },

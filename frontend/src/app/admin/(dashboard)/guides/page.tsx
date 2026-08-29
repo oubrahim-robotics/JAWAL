@@ -23,6 +23,7 @@ export default async function AdminGuidesPage() {
           status: g.status,
           quizScore: g.quizScore,
           quizPassed: g.quizPassed,
+          cinDocumentUrl: g.cinDocumentUrl,
           createdAt: g.createdAt.toISOString(),
         }))}
       />
