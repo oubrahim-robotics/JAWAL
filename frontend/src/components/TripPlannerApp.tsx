@@ -230,6 +230,7 @@ export default function TripPlannerApp() {
 
                 <button
                   type="submit"
+                  data-tour="page-plan-submit"
                   className="sm:col-span-2 mt-1 bg-cobalt text-white py-4 text-sm font-medium hover:bg-cobalt-light transition-colors"
                 >
                   {t.planner.submit}

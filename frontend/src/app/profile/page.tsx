@@ -59,7 +59,7 @@ export default async function ProfilePage() {
         <p className="text-sm text-muted">{user.email}</p>
       </section>
 
-      <section className="w-full max-w-2xl border border-border-strong bg-surface p-6">
+      <section data-tour="page-profile-level" className="w-full max-w-2xl border border-border-strong bg-surface p-6">
         <div className="flex items-center justify-between text-sm mb-3">
           <span className="font-display italic">
             {t.profile.level} {level}

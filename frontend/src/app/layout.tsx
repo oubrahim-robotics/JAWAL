@@ -10,6 +10,7 @@ import ChatAssistant from "@/components/ChatAssistant";
 import TourProvider from "@/components/TourProvider";
 import TourOverlay from "@/components/TourOverlay";
 import TourLauncher from "@/components/TourLauncher";
+import TourHint from "@/components/TourHint";
 import { LOCALE_META } from "@/i18n/config";
 import { getServerLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/session";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <BackgroundMusic />
               <BottomNav />
               <TourOverlay />
+              <TourHint />
               <TourLauncher />
             </TourProvider>
           </AuthProvider>

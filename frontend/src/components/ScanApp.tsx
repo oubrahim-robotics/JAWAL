@@ -129,6 +129,7 @@ export default function ScanApp() {
             <div className="mb-4 flex flex-wrap items-center gap-2.5">
               <button
                 onClick={() => setDemoMode((v) => !v)}
+                data-tour="page-scan-demo-toggle"
                 className={`flex shrink-0 items-center gap-2 border px-3 py-2 text-xs font-medium transition-colors ${
                   demoMode ? "border-cobalt bg-cobalt/5 text-cobalt" : "border-border bg-surface-raised text-muted"
                 }`}

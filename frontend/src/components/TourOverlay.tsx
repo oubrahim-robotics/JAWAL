@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Sparkles, X } from "lucide-react";
-import { useTour, TOUR_STEPS } from "./TourProvider";
+import { useTour } from "./TourProvider";
 
 const PADDING = 8;
 
@@ -55,7 +55,7 @@ export default function TourOverlay() {
       skipGuard.current = 0;
       return;
     }
-    if (skipGuard.current >= TOUR_STEPS.length) return;
+    if (skipGuard.current >= tour.totalSteps) return;
     const timer = setTimeout(() => {
       skipGuard.current += 1;
       tour.next();
@@ -134,7 +134,7 @@ export default function TourOverlay() {
             <div className="mb-3 flex items-center justify-between">
               <p className="eyebrow flex items-center gap-1.5 text-xs text-cobalt">
                 <Sparkles size={13} />
-                {tour.stepIndex + 1} / {TOUR_STEPS.length}
+                {tour.stepIndex + 1} / {tour.totalSteps}
               </p>
               <button onClick={tour.skip} className="text-muted hover:text-foreground" aria-label="Skip tour">
                 <X size={16} />
