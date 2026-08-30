@@ -323,10 +323,15 @@ export default function CallPanel({
             <Phone size={18} className="text-cobalt" />
           </div>
 
-          <div className="flex items-center gap-3 border-b border-border px-5 py-3">
-            <label className="flex flex-1 items-center gap-2 text-xs">
+          <div className="flex items-center gap-2 border-b border-border px-4 py-3 sm:gap-3 sm:px-5">
+            <label className="flex min-w-0 flex-1 items-center gap-1.5 text-xs">
               <span className={`fi fi-${flagFor(myLanguage)} fis !h-4 !w-4 shrink-0 !rounded-full`} />
-              <select value={myLanguage} onChange={(e) => setMyLanguage(e.target.value as LanguageCode)} className="w-full bg-transparent outline-none">
+              <select
+                value={myLanguage}
+                onChange={(e) => setMyLanguage(e.target.value as LanguageCode)}
+                className="w-full min-w-0 truncate bg-transparent outline-none"
+                aria-label="Your language"
+              >
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
                     You: {l.label}
@@ -334,12 +339,17 @@ export default function CallPanel({
                 ))}
               </select>
             </label>
-            <label className="flex flex-1 items-center gap-2 text-xs">
+            <label className="flex min-w-0 flex-1 items-center gap-1.5 text-xs">
               <span className={`fi fi-${flagFor(theirLanguage)} fis !h-4 !w-4 shrink-0 !rounded-full`} />
-              <select value={theirLanguage} onChange={(e) => setTheirLanguage(e.target.value as LanguageCode)} className="w-full bg-transparent outline-none">
+              <select
+                value={theirLanguage}
+                onChange={(e) => setTheirLanguage(e.target.value as LanguageCode)}
+                className="w-full min-w-0 truncate bg-transparent outline-none"
+                aria-label={`${otherPartyName}'s language`}
+              >
                 {LANGUAGES.map((l) => (
                   <option key={l.code} value={l.code}>
-                    {otherPartyName}: {l.label}
+                    Them: {l.label}
                   </option>
                 ))}
               </select>
