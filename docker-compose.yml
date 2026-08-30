@@ -45,49 +45,12 @@ services:
       timeout: 5s
       retries: 5
 
-  # TURN relay for WebRTC calls. Without this, calls between peers behind symmetric
-  # NATs (mobile carriers, hotel/conference wifi) negotiate successfully but carry
-  # zero audio — ICE reports "failed". Uses host networking because TURN needs a
-  # large UDP port range that is impractical to publish individually.
-  #
-  # REQUIRES A PUBLICLY REACHABLE IP. A TURN server hands clients a relay address
-  # to send media to; if this host only has a private/LAN address (e.g. 192.168.x.x)
-  # or is exposed via a Cloudflare/ngrok tunnel — which proxy HTTP only, not UDP —
-  # then the relay address is unreachable and calls still fail. In that case either
-  # port-forward UDP/TCP 3478 and UDP 49160-49200 on the router to this host, or drop
-  # this service and point NEXT_PUBLIC_TURN_* at a hosted TURN provider instead.
-  coturn:
-    image: coturn/coturn:4.6
-    restart: unless-stopped
-    network_mode: host
-    command:
-      - -n
-      - --listening-port=3478
-      - --listening-ip=0.0.0.0
-      - --external-ip=${TURN_PUBLIC_IP}
-      - --realm=${TURN_REALM:-jawal.techermanos.org}
-      - --server-name=${TURN_REALM:-jawal.techermanos.org}
-      - --lt-cred-mech
-      - --user=${TURN_USERNAME}:${TURN_PASSWORD}
-      - --min-port=49160
-      - --max-port=49200
-      # No TLS listener: it would need its own certificate, and WebRTC media is
-      # already end-to-end encrypted with DTLS-SRTP regardless of TURN transport.
-      - --no-tls
-      - --no-dtls
-      - --no-multicast-peers
-      - --no-cli
-      - --log-file=stdout
-
   frontend:
     build:
       context: ./frontend
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
-        NEXT_PUBLIC_TURN_URL: ${NEXT_PUBLIC_TURN_URL}
-        NEXT_PUBLIC_TURN_USERNAME: ${NEXT_PUBLIC_TURN_USERNAME}
-        NEXT_PUBLIC_TURN_CREDENTIAL: ${NEXT_PUBLIC_TURN_CREDENTIAL}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://jawal:${POSTGRES_PASSWORD}@db:5432/jawal?schema=public
