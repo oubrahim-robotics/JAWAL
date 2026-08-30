@@ -11,3 +11,5 @@
 
 ⚠ Slow filesystem detected. The benchmark took 758ms. If \\?\D:\projects\ATHAR\frontend\.next\dev is a network drive, consider moving it to a local folder.
 See more: https://nextjs.org/docs/app/guides/local-development
+✓ Finished filesystem cache database compaction in 22.1s
+✓ Finished filesystem cache database compaction in 10.5s
