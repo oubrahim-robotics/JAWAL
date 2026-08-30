@@ -9,7 +9,30 @@ import { LANGUAGES, LanguageCode } from "@/lib/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 const WS_BASE = API_BASE.replace(/^http/, "ws");
-const ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
+// STUN alone only works when both peers sit behind cooperative NATs. On symmetric
+// NATs (very common on mobile carriers, hotel and conference wifi) no direct path
+// exists and the call connects but carries zero media — so a TURN relay is required.
+// Configure your own via env; the Open Relay project's free servers are the fallback.
+const TURN_URL = process.env.NEXT_PUBLIC_TURN_URL;
+const TURN_USERNAME = process.env.NEXT_PUBLIC_TURN_USERNAME;
+const TURN_CREDENTIAL = process.env.NEXT_PUBLIC_TURN_CREDENTIAL;
+
+const ICE_SERVERS: RTCIceServer[] = [
+  { urls: "stun:stun.l.google.com:19302" },
+  { urls: "stun:stun1.l.google.com:19302" },
+  ...(TURN_URL && TURN_USERNAME && TURN_CREDENTIAL
+    ? [{ urls: TURN_URL, username: TURN_USERNAME, credential: TURN_CREDENTIAL }]
+    : [
+        // Public best-effort relay. Fine for demos; run your own coturn for production.
+        { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
+        { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
+        {
+          urls: "turn:openrelay.metered.ca:443?transport=tcp",
+          username: "openrelayproject",
+          credential: "openrelayproject",
+        },
+      ]),
+];
 
 const SPEECH_LOCALE: Record<LanguageCode, string> = {
   darija: "ar-MA",
@@ -60,6 +83,7 @@ export default function CallPanel({
   const [remoteSpeaking, setRemoteSpeaking] = useState(false);
   const [remoteLevel, setRemoteLevel] = useState(0);
   const [mediaFlowing, setMediaFlowing] = useState(false);
+  const [iceState, setIceState] = useState<string>("new");
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -140,6 +164,20 @@ export default function CallPanel({
 
         pc.onicecandidate = (event) => {
           if (event.candidate) sendSignal({ type: "ice-candidate", candidate: event.candidate });
+        };
+
+        pc.oniceconnectionstatechange = () => {
+          setIceState(pc.iceConnectionState);
+          // A failed ICE path can sometimes be recovered by re-gathering candidates,
+          // which is also how a relay gets picked up if the direct path died.
+          if (pc.iceConnectionState === "failed") {
+            setError("Couldn't find a media path — retrying via relay…");
+            try {
+              pc.restartIce();
+            } catch {
+              // older browsers: nothing more we can do here
+            }
+          }
         };
 
         pc.onconnectionstatechange = () => {
@@ -478,7 +516,7 @@ export default function CallPanel({
                     </div>
                     <p className={`text-[11px] ${mediaFlowing ? "text-white/30" : "text-brick"}`}>
                       {!mediaFlowing
-                        ? "No audio arriving — the media link didn't establish"
+                        ? `No audio arriving yet — media link: ${iceState}`
                         : remoteSpeaking
                           ? "Receiving their audio"
                           : "Connected — waiting for them to speak"}
