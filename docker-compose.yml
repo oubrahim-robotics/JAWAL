@@ -49,6 +49,13 @@ services:
   # NATs (mobile carriers, hotel/conference wifi) negotiate successfully but carry
   # zero audio — ICE reports "failed". Uses host networking because TURN needs a
   # large UDP port range that is impractical to publish individually.
+  #
+  # REQUIRES A PUBLICLY REACHABLE IP. A TURN server hands clients a relay address
+  # to send media to; if this host only has a private/LAN address (e.g. 192.168.x.x)
+  # or is exposed via a Cloudflare/ngrok tunnel — which proxy HTTP only, not UDP —
+  # then the relay address is unreachable and calls still fail. In that case either
+  # port-forward UDP/TCP 3478 and UDP 49160-49200 on the router to this host, or drop
+  # this service and point NEXT_PUBLIC_TURN_* at a hosted TURN provider instead.
   coturn:
     image: coturn/coturn:4.6
     restart: unless-stopped
