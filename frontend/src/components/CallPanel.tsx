@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mic, MicOff, Phone, PhoneOff, Subtitles } from "lucide-react";
+import { Mic, MicOff, Phone, PhoneOff, Subtitles, Volume2 } from "lucide-react";
 import { translateText } from "@/lib/api";
 import { LANGUAGES, LanguageCode } from "@/lib/types";
 
@@ -55,6 +55,9 @@ export default function CallPanel({
   const [captions, setCaptions] = useState<Caption[]>([]);
   const [captionsSupported, setCaptionsSupported] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
+  const [needsAudioTap, setNeedsAudioTap] = useState(false);
+  const [remoteSpeaking, setRemoteSpeaking] = useState(false);
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -121,11 +124,12 @@ export default function CallPanel({
         pcRef.current = pc;
         stream.getTracks().forEach((track) => pc.addTrack(track, stream));
 
+        // Hand the stream to state rather than touching the <audio> element here:
+        // this effect runs while the component still renders null (see `mounted`),
+        // so remoteAudioRef.current can legitimately be null at this point and the
+        // incoming voice would be dropped silently.
         pc.ontrack = (event) => {
-          if (remoteAudioRef.current) {
-            remoteAudioRef.current.srcObject = event.streams[0];
-            remoteAudioRef.current.play().catch(() => {});
-          }
+          setRemoteStream(event.streams[0]);
           setState("connected");
         };
 
@@ -192,6 +196,62 @@ export default function CallPanel({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId]);
+
+  // Attach the incoming voice once BOTH the stream and the <audio> element exist.
+  // If the browser refuses autoplay we surface a tap-to-enable button rather than
+  // failing silently, which is what made calls look subtitle-only.
+  useEffect(() => {
+    const audio = remoteAudioRef.current;
+    if (!remoteStream || !audio) return;
+    audio.srcObject = remoteStream;
+    audio.muted = false;
+    audio.volume = 1;
+    audio
+      .play()
+      .then(() => setNeedsAudioTap(false))
+      .catch(() => setNeedsAudioTap(true));
+  }, [remoteStream]);
+
+  // Small "they're talking" indicator so it's obvious the live voice is flowing,
+  // independent of the subtitles.
+  useEffect(() => {
+    if (!remoteStream) return;
+    let raf = 0;
+    let ctx: AudioContext | null = null;
+    try {
+      ctx = new AudioContext();
+      const source = ctx.createMediaStreamSource(remoteStream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 512;
+      source.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const tick = () => {
+        analyser.getByteTimeDomainData(data);
+        let peak = 0;
+        for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
+        setRemoteSpeaking(peak > 6);
+        raf = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch {
+      // level metering is a nicety; never break the call over it
+    }
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx?.close().catch(() => {});
+    };
+  }, [remoteStream]);
+
+  function enableSound() {
+    const audio = remoteAudioRef.current;
+    if (!audio) return;
+    audio.muted = false;
+    audio.volume = 1;
+    audio
+      .play()
+      .then(() => setNeedsAudioTap(false))
+      .catch(() => setNeedsAudioTap(true));
+  }
 
   // Live, automatic captions: as soon as the call connects, continuously listen to my
   // own mic via the browser's speech recognition, translate each finished sentence,
@@ -308,7 +368,7 @@ export default function CallPanel({
         exit={{ opacity: 0 }}
         className="fixed inset-0 z-[250] flex items-end justify-center bg-black/70 sm:items-center"
       >
-        <audio ref={remoteAudioRef} autoPlay />
+        <audio ref={remoteAudioRef} autoPlay playsInline />
 
         <motion.div
           initial={{ y: 24, opacity: 0 }}
@@ -318,10 +378,34 @@ export default function CallPanel({
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div>
               <p className="font-display text-lg">{otherPartyName}</p>
-              <p className={`text-xs ${state === "connected" ? "text-emerald-600" : "text-muted"}`}>{statusLabel}</p>
+              <p className={`flex items-center gap-1.5 text-xs ${state === "connected" ? "text-emerald-600" : "text-muted"}`}>
+                {statusLabel}
+                {state === "connected" && !needsAudioTap && (
+                  <span className="flex items-center gap-0.5" aria-label={remoteSpeaking ? "Speaking" : "Silent"}>
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        className="w-0.5 rounded-full bg-emerald-600"
+                        animate={{ height: remoteSpeaking ? [3, 10, 5, 9, 3] : 3 }}
+                        transition={remoteSpeaking ? { duration: 0.8, repeat: Infinity, delay: i * 0.12 } : { duration: 0.2 }}
+                      />
+                    ))}
+                  </span>
+                )}
+              </p>
             </div>
             <Phone size={18} className="text-cobalt" />
           </div>
+
+          {needsAudioTap && (
+            <button
+              onClick={enableSound}
+              className="flex items-center justify-center gap-2 border-b border-border bg-saffron/15 px-4 py-2.5 text-sm font-medium text-saffron"
+            >
+              <Volume2 size={15} />
+              Tap to hear {otherPartyName}
+            </button>
+          )}
 
           <div className="flex items-center gap-2 border-b border-border px-4 py-3 sm:gap-3 sm:px-5">
             <label className="flex min-w-0 flex-1 items-center gap-1.5 text-xs">
@@ -361,9 +445,11 @@ export default function CallPanel({
               <p className="text-center text-xs text-white/50">Live captions need Chrome or Edge on this device.</p>
             )}
             {captions.length === 0 && captionsSupported && (
-              <p className="flex flex-1 items-center justify-center text-center text-sm text-white/40">
-                Live subtitles of {otherPartyName}&apos;s side will appear here automatically once they speak.
-              </p>
+              <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-white/40">
+                <Volume2 size={22} className="text-white/25" />
+                <p>You&apos;re hearing {otherPartyName}&apos;s real voice.</p>
+                <p className="text-xs">Translated subtitles appear here as they speak.</p>
+              </div>
             )}
             {captions.slice(0, -1).map((c) => (
               <p key={c.id} className="text-right text-sm text-white/35">
