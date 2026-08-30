@@ -41,6 +41,8 @@ export default async function AdminServicesPage() {
               quantity: b.quantity,
               scheduledFor: b.scheduledFor ? b.scheduledFor.toISOString() : null,
               totalPrice: b.totalPrice,
+              originalPrice: b.originalPrice,
+              discountPercent: b.discountPercent,
               currency: b.currency,
               status: b.status,
               createdAt: b.createdAt.toISOString(),

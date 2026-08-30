@@ -41,6 +41,8 @@ export default async function AdminStaysPage() {
             checkOut: b.checkOut.toISOString(),
             guests: b.guests,
             totalPrice: b.totalPrice,
+            originalPrice: b.originalPrice,
+            discountPercent: b.discountPercent,
             currency: b.currency,
             status: b.status,
             createdAt: b.createdAt.toISOString(),

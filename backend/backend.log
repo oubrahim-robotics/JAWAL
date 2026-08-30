@@ -1,1 +1,5 @@
-d:\projects\ATHAR\backend\venv\Scripts\python.exe: No module named uvicorn
+INFO:     Started server process [27416]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60814 - "GET /api/demo/scan?landmark_id=hassan_ii_mosque&language=en HTTP/1.1" 200 OK
