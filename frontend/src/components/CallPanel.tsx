@@ -58,6 +58,7 @@ export default function CallPanel({
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [needsAudioTap, setNeedsAudioTap] = useState(false);
   const [remoteSpeaking, setRemoteSpeaking] = useState(false);
+  const [remoteLevel, setRemoteLevel] = useState(0);
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -122,6 +123,9 @@ export default function CallPanel({
 
         const pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
         pcRef.current = pc;
+        // Exposed for troubleshooting a call that connects but carries no audio:
+        // `await __jowalPc.getStats()` shows whether RTP packets are actually flowing.
+        (window as unknown as { __jowalPc?: RTCPeerConnection }).__jowalPc = pc;
         stream.getTracks().forEach((track) => pc.addTrack(track, stream));
 
         // Hand the stream to state rather than touching the <audio> element here:
@@ -230,6 +234,7 @@ export default function CallPanel({
         let peak = 0;
         for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
         setRemoteSpeaking(peak > 6);
+        setRemoteLevel(Math.min(1, peak / 40));
         raf = requestAnimationFrame(tick);
       };
       tick();
@@ -445,10 +450,27 @@ export default function CallPanel({
               <p className="text-center text-xs text-white/50">Live captions need Chrome or Edge on this device.</p>
             )}
             {captions.length === 0 && captionsSupported && (
-              <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-white/40">
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center text-sm text-white/40">
                 <Volume2 size={22} className="text-white/25" />
                 <p>You&apos;re hearing {otherPartyName}&apos;s real voice.</p>
                 <p className="text-xs">Translated subtitles appear here as they speak.</p>
+                {state === "connected" && (
+                  <>
+                    {/* Reads the incoming stream directly, so it moves even if your
+                        speakers are muted — a quick way to tell "no audio arriving"
+                        apart from "audio arriving but I can't hear it". */}
+                    <div className="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-white/10">
+                      <motion.div
+                        className="h-full rounded-full bg-emerald-500"
+                        animate={{ width: `${Math.round(remoteLevel * 100)}%` }}
+                        transition={{ duration: 0.1 }}
+                      />
+                    </div>
+                    <p className="text-[11px] text-white/30">
+                      {remoteSpeaking ? "Receiving their audio" : "Incoming audio level"}
+                    </p>
+                  </>
+                )}
               </div>
             )}
             {captions.slice(0, -1).map((c) => (
