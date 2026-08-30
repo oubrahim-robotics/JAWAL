@@ -82,3 +82,21 @@ class TripPlanResult(BaseModel):
     total_estimated_cost: int
     budget_note: str
     days: list[TripDay]
+
+
+class TranslateResult(BaseModel):
+    transcript: str
+    translated_text: str
+    audio_url: str
+    to_language: LanguageCode
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class ScanChatResult(BaseModel):
+    question: str
+    answer: str
+    audio_url: str

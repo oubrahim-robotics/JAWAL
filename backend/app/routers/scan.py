@@ -1,12 +1,15 @@
+import json
+
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
-from app.models.schemas import LanguageCode, ScanResult
-from app.services import tts, vision
+from app.models.schemas import LanguageCode, ScanChatResult, ScanResult
+from app.services import landmark_chat, translator, tts, vision
 from app.services.database import find_landmark_by_name
 
 router = APIRouter(prefix="/api", tags=["scan"])
 
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
+MAX_AUDIO_BYTES = 10 * 1024 * 1024
 
 
 @router.post("/scan", response_model=ScanResult)
@@ -48,3 +51,56 @@ async def scan(
         source="live",
         gallery=matched.get("gallery", []) if matched else [],
     )
+
+
+@router.post("/scan/chat", response_model=ScanChatResult)
+async def scan_chat(
+    audio: UploadFile = File(...),
+    landmark_name: str = Form(...),
+    persona: str = Form(...),
+    era_or_style: str = Form(...),
+    historical_context: str = Form(...),
+    language: LanguageCode = Form(...),
+    history: str = Form("[]"),
+):
+    """Continue the conversation with the scanned landmark's persona, by voice."""
+    audio_bytes = await audio.read()
+    if len(audio_bytes) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=400, detail="Recording too long (max 10MB).")
+    if len(audio_bytes) < 500:
+        raise HTTPException(status_code=400, detail="Recording too short — hold the button and ask your question.")
+
+    try:
+        question = await translator.transcribe(audio_bytes, audio.filename or "question.webm")
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Transcription failed: {exc}") from exc
+
+    if not question:
+        raise HTTPException(status_code=400, detail="Couldn't hear a question — try again, a bit closer to the mic.")
+
+    try:
+        history_list = json.loads(history)
+        if not isinstance(history_list, list):
+            history_list = []
+    except (json.JSONDecodeError, TypeError):
+        history_list = []
+
+    try:
+        answer = await landmark_chat.answer_question(
+            landmark_name=landmark_name,
+            persona=persona,
+            era_or_style=era_or_style,
+            historical_context=historical_context,
+            language_code=language,
+            question=question,
+            history=history_list,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Couldn't reach {persona}: {exc}") from exc
+
+    try:
+        audio_filename = await tts.synthesize(answer, language)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Speech synthesis failed: {exc}") from exc
+
+    return ScanChatResult(question=question, answer=answer, audio_url=f"/audio/{audio_filename}")

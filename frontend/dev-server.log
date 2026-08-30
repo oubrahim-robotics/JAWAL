@@ -6,28 +6,1535 @@
 - Local:         http://localhost:3000
 - Network:       http://100.96.159.8:3000
 - Environments: .env.local, .env
-✓ Ready in 1811ms
-✓ Running next.config.ts took 189ms
-⚠ Slow filesystem detected. The benchmark took 978ms. If \\?\D:\projects\ATHAR\frontend\.next\dev is a network drive, consider moving it to a local folder.
+✓ Ready in 9.0s
+✓ Running next.config.ts took 3.7s
+⚠ Slow filesystem detected. The benchmark took 323ms. If \\?\D:\projects\ATHAR\frontend\.next\dev is a network drive, consider moving it to a local folder.
 See more: https://nextjs.org/docs/app/guides/local-development
 
- GET / 200 in 1917ms (next.js: 610ms, application-code: 1306ms)
- GET / 200 in 296ms (next.js: 14ms, application-code: 282ms)
- GET /api/host-auth/me 200 in 420ms (next.js: 158ms, application-code: 261ms)
- GET /api/guide-auth/me 200 in 560ms (next.js: 365ms, application-code: 195ms)
- GET /api/provider-auth/me 200 in 557ms (next.js: 509ms, application-code: 48ms)
- GET /api/auth/me 200 in 119ms (next.js: 85ms, application-code: 33ms)
- GET /api/host-auth/me 200 in 120ms (next.js: 103ms, application-code: 17ms)
- GET /api/guide-auth/me 200 in 47ms (next.js: 9ms, application-code: 38ms)
- GET /api/provider-auth/me 200 in 51ms (next.js: 29ms, application-code: 22ms)
- GET /api/auth/me 200 in 77ms (next.js: 15ms, application-code: 62ms)
- GET / 200 in 431ms (next.js: 57ms, application-code: 374ms)
- GET / 200 in 327ms (next.js: 12ms, application-code: 315ms)
- GET /api/guide-auth/me 200 in 27ms (next.js: 8ms, application-code: 19ms)
- GET /api/host-auth/me 200 in 75ms (next.js: 33ms, application-code: 42ms)
- GET /api/provider-auth/me 200 in 58ms (next.js: 32ms, application-code: 25ms)
- GET /api/auth/me 200 in 71ms (next.js: 22ms, application-code: 49ms)
- GET /api/guide-auth/me 200 in 121ms (next.js: 46ms, application-code: 75ms)
- GET /api/host-auth/me 200 in 121ms (next.js: 75ms, application-code: 46ms)
- GET /api/provider-auth/me 200 in 121ms (next.js: 94ms, application-code: 27ms)
- GET /api/auth/me 200 in 31ms (next.js: 11ms, application-code: 20ms)
+○ Compiling /scan ...
+[browser] Failed to fetch RSC payload for http://localhost:3000/translate. Falling back to browser navigation. TypeError: Failed to fetch
+[browser] Failed to fetch RSC payload for http://localhost:3000/translate. Falling back to browser navigation. TypeError: Failed to fetch
+[browser] Failed to fetch RSC payload for http://localhost:3000/translate. Falling back to browser navigation. TypeError: Failed to fetch
+[browser] Failed to fetch RSC payload for http://localhost:3000/translate. Falling back to browser navigation. TypeError: Failed to fetch
+ GET /scan 200 in 41s (next.js: 38.9s, application-code: 1742ms)
+ GET /scan 200 in 111ms (next.js: 8ms, application-code: 103ms)
+ GET /scan 200 in 156ms (next.js: 62ms, application-code: 94ms)
+ GET /scan 200 in 267ms (next.js: 186ms, application-code: 81ms)
+ GET / 200 in 555ms (next.js: 431ms, application-code: 124ms)
+ GET /translate 200 in 52s (next.js: 52s, application-code: 66ms)
+ GET /translate 200 in 29.0s (next.js: 28.9s, application-code: 88ms)
+ GET /translate 200 in 30.2s (next.js: 30.1s, application-code: 117ms)
+ GET /translate 200 in 29.2s (next.js: 29.1s, application-code: 141ms)
+ GET /manifest.webmanifest 200 in 251ms (next.js: 213ms, application-code: 38ms)
+ GET /translate 200 in 47s (next.js: 46s, application-code: 446ms)
+ GET /translate 200 in 311ms (next.js: 9ms, application-code: 301ms)
+ GET /api/auth/me 200 in 141ms (next.js: 65ms, application-code: 76ms)
+ GET /translate 200 in 362ms (next.js: 45ms, application-code: 316ms)
+ GET /api/auth/me 200 in 72ms (next.js: 35ms, application-code: 37ms)
+ GET /manifest.webmanifest 200 in 21ms (next.js: 11ms, application-code: 11ms)
+ GET /translate 200 in 181ms (next.js: 11ms, application-code: 169ms)
+ GET /api/auth/me 200 in 18ms (next.js: 5ms, application-code: 13ms)
+ GET /api/auth/me 200 in 25ms (next.js: 3ms, application-code: 21ms)
+ GET /icon 200 in 4.3s (next.js: 193ms, application-code: 4.1s)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 4.3s (next.js: 624ms, application-code: 3.7s)
+ GET /translate 200 in 126ms (next.js: 45ms, application-code: 82ms)
+ GET /api/guide-auth/me 200 in 170ms (next.js: 88ms, application-code: 82ms)
+ GET /api/auth/me 200 in 164ms (next.js: 90ms, application-code: 74ms)
+ GET /api/provider-auth/me 200 in 171ms (next.js: 139ms, application-code: 32ms)
+ GET /api/host-auth/me 200 in 322ms (next.js: 214ms, application-code: 109ms)
+ GET /api/guide-auth/me 200 in 29ms (next.js: 7ms, application-code: 22ms)
+ GET /api/provider-auth/me 200 in 29ms (next.js: 12ms, application-code: 17ms)
+ GET /api/auth/me 200 in 29ms (next.js: 20ms, application-code: 9ms)
+ GET /api/host-auth/me 200 in 16ms (next.js: 9ms, application-code: 7ms)
+ GET / 200 in 359ms (next.js: 10ms, application-code: 349ms)
+✓ Finished filesystem cache database compaction in 33.3s
+○ Compiling /_not-found/page ...
+ GET /translate 404 in 14.4s (next.js: 14.1s, application-code: 292ms)
+ GET /translate 404 in 14.4s (next.js: 14.2s, application-code: 261ms)
+ GET /translate 404 in 14.4s (next.js: 14.0s, application-code: 441ms)
+ GET /translate 404 in 14.4s (next.js: 14.1s, application-code: 377ms)
+ GET /translate 404 in 14.4s (next.js: 14.1s, application-code: 343ms)
+ GET /translate 404 in 59s (next.js: 58s, application-code: 214ms)
+ GET /translate 404 in 2.8s (next.js: 35ms, application-code: 2.7s)
+ GET /translate 404 in 2.8s (next.js: 86ms, application-code: 2.7s)
+ GET /translate 404 in 2.8s (next.js: 28ms, application-code: 2.8s)
+ GET /translate 404 in 2.8s (next.js: 63ms, application-code: 2.7s)
+ GET /translate 404 in 2.8s (next.js: 135ms, application-code: 2.6s)
+ GET /translate 404 in 2.8s (next.js: 160ms, application-code: 2.6s)
+ GET /translate 404 in 554ms (next.js: 521ms, application-code: 33ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 952ms (next.js: 494ms, application-code: 458ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 937ms (next.js: 453ms, application-code: 483ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 940ms (next.js: 434ms, application-code: 506ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 944ms (next.js: 408ms, application-code: 536ms)
+ GET /translate 404 in 1024ms (next.js: 996ms, application-code: 28ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 144ms (next.js: 84ms, application-code: 59ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 147ms (next.js: 61ms, application-code: 85ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 150ms (next.js: 33ms, application-code: 117ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 155ms (next.js: 115ms, application-code: 40ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 24ms, application-code: 187ms)
+ GET /translate 404 in 269ms (next.js: 209ms, application-code: 60ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 272ms (next.js: 183ms, application-code: 89ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 275ms (next.js: 159ms, application-code: 116ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 148ms (next.js: 108ms, application-code: 40ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 116ms (next.js: 25ms, application-code: 91ms)
+ GET /translate 404 in 204ms (next.js: 53ms, application-code: 151ms)
+ GET /translate 404 in 206ms (next.js: 133ms, application-code: 73ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 209ms (next.js: 101ms, application-code: 109ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 212ms (next.js: 71ms, application-code: 141ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 170ms (next.js: 135ms, application-code: 35ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 168ms (next.js: 24ms, application-code: 144ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 191ms (next.js: 131ms, application-code: 59ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 193ms (next.js: 102ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 77ms, application-code: 119ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 204ms (next.js: 59ms, application-code: 145ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 162ms (next.js: 128ms, application-code: 34ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 105ms, application-code: 86ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 80ms, application-code: 115ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 197ms (next.js: 56ms, application-code: 141ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 31ms, application-code: 169ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 188ms (next.js: 152ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 204ms (next.js: 137ms, application-code: 67ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 136ms (next.js: 56ms, application-code: 79ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 139ms (next.js: 35ms, application-code: 104ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 113ms, application-code: 78ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 82ms, application-code: 112ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 179ms (next.js: 147ms, application-code: 32ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 181ms (next.js: 124ms, application-code: 57ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 184ms (next.js: 71ms, application-code: 113ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 48ms, application-code: 139ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 191ms (next.js: 25ms, application-code: 165ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 148ms, application-code: 38ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 124ms, application-code: 64ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 200ms (next.js: 105ms, application-code: 96ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 209ms (next.js: 112ms, application-code: 97ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 212ms (next.js: 87ms, application-code: 125ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 215ms (next.js: 55ms, application-code: 159ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 217ms (next.js: 29ms, application-code: 188ms)
+ GET /translate 404 in 210ms (next.js: 169ms, application-code: 41ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 213ms (next.js: 145ms, application-code: 68ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 130ms (next.js: 47ms, application-code: 82ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 335ms (next.js: 24ms, application-code: 312ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 397ms (next.js: 104ms, application-code: 293ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 399ms (next.js: 74ms, application-code: 325ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 398ms (next.js: 356ms, application-code: 42ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 402ms (next.js: 331ms, application-code: 71ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 91ms, application-code: 107ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 64ms, application-code: 137ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 206ms (next.js: 32ms, application-code: 174ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 232ms (next.js: 168ms, application-code: 64ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 239ms (next.js: 127ms, application-code: 112ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 238ms (next.js: 191ms, application-code: 46ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 160ms (next.js: 48ms, application-code: 112ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 163ms (next.js: 23ms, application-code: 139ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 185ms (next.js: 126ms, application-code: 58ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 188ms (next.js: 97ms, application-code: 91ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 83ms, application-code: 116ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 134ms (next.js: 101ms, application-code: 33ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 169ms (next.js: 23ms, application-code: 146ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 134ms, application-code: 60ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 197ms (next.js: 105ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 200ms (next.js: 82ms, application-code: 118ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 209ms (next.js: 63ms, application-code: 146ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 163ms (next.js: 129ms, application-code: 34ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 214ms (next.js: 105ms, application-code: 109ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 216ms (next.js: 81ms, application-code: 135ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 218ms (next.js: 56ms, application-code: 163ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 222ms (next.js: 31ms, application-code: 191ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 172ms, application-code: 38ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 228ms (next.js: 138ms, application-code: 90ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 156ms (next.js: 65ms, application-code: 91ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 159ms (next.js: 28ms, application-code: 131ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 212ms (next.js: 126ms, application-code: 85ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 214ms (next.js: 90ms, application-code: 124ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 207ms (next.js: 172ms, application-code: 35ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 148ms, application-code: 62ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 180ms (next.js: 69ms, application-code: 111ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 182ms (next.js: 46ms, application-code: 136ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 24ms, application-code: 162ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 181ms (next.js: 144ms, application-code: 37ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 183ms (next.js: 119ms, application-code: 64ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 195ms (next.js: 101ms, application-code: 94ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 102ms, application-code: 87ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 79ms, application-code: 113ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 48ms, application-code: 145ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 23ms, application-code: 173ms)
+ GET /translate 404 in 190ms (next.js: 149ms, application-code: 41ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 193ms (next.js: 125ms, application-code: 67ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 130ms (next.js: 47ms, application-code: 83ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 133ms (next.js: 24ms, application-code: 109ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 103ms, application-code: 85ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 191ms (next.js: 73ms, application-code: 117ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 148ms, application-code: 38ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 125ms, application-code: 64ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 216ms (next.js: 77ms, application-code: 139ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 219ms (next.js: 48ms, application-code: 171ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 222ms (next.js: 25ms, application-code: 197ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 216ms (next.js: 180ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 218ms (next.js: 156ms, application-code: 62ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 231ms (next.js: 128ms, application-code: 102ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 105ms, application-code: 87ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 78ms, application-code: 116ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 48ms, application-code: 148ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 23ms, application-code: 175ms)
+ GET /translate 404 in 194ms (next.js: 154ms, application-code: 40ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 130ms, application-code: 66ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 132ms (next.js: 48ms, application-code: 84ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 135ms (next.js: 23ms, application-code: 112ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 105ms, application-code: 84ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 74ms, application-code: 118ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 195ms (next.js: 150ms, application-code: 45ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 197ms (next.js: 126ms, application-code: 71ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 183ms (next.js: 71ms, application-code: 112ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 185ms (next.js: 47ms, application-code: 138ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 24ms, application-code: 165ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 182ms (next.js: 146ms, application-code: 37ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 185ms (next.js: 122ms, application-code: 63ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 197ms (next.js: 105ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 187ms (next.js: 102ms, application-code: 84ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 79ms, application-code: 111ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 48ms, application-code: 144ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 195ms (next.js: 24ms, application-code: 171ms)
+ GET /translate 404 in 190ms (next.js: 147ms, application-code: 43ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 123ms, application-code: 69ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 138ms (next.js: 46ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 140ms (next.js: 22ms, application-code: 118ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 101ms, application-code: 98ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 200ms (next.js: 71ms, application-code: 129ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 195ms (next.js: 159ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 133ms, application-code: 65ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 72ms, application-code: 114ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 188ms (next.js: 47ms, application-code: 141ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 24ms, application-code: 167ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 150ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 188ms (next.js: 126ms, application-code: 63ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 105ms, application-code: 95ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 102ms, application-code: 85ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 78ms, application-code: 110ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 191ms (next.js: 48ms, application-code: 143ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 193ms (next.js: 22ms, application-code: 171ms)
+ GET /translate 404 in 197ms (next.js: 148ms, application-code: 50ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 200ms (next.js: 124ms, application-code: 76ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 133ms (next.js: 48ms, application-code: 84ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 136ms (next.js: 23ms, application-code: 112ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 193ms (next.js: 106ms, application-code: 87ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 195ms (next.js: 76ms, application-code: 119ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 152ms, application-code: 37ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 127ms, application-code: 65ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 538ms (next.js: 85ms, application-code: 452ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 540ms (next.js: 60ms, application-code: 480ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 543ms (next.js: 36ms, application-code: 507ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 526ms (next.js: 490ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 529ms (next.js: 464ms, application-code: 66ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 552ms (next.js: 456ms, application-code: 97ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 207ms (next.js: 104ms, application-code: 103ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 80ms, application-code: 130ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 212ms (next.js: 50ms, application-code: 163ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 215ms (next.js: 25ms, application-code: 190ms)
+ GET /translate 404 in 209ms (next.js: 160ms, application-code: 49ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 212ms (next.js: 135ms, application-code: 76ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 153ms (next.js: 46ms, application-code: 106ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 155ms (next.js: 22ms, application-code: 133ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 214ms (next.js: 122ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 216ms (next.js: 88ms, application-code: 128ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 214ms (next.js: 174ms, application-code: 40ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 216ms (next.js: 149ms, application-code: 67ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 190ms (next.js: 72ms, application-code: 118ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 193ms (next.js: 47ms, application-code: 146ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 22ms, application-code: 174ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 155ms, application-code: 46ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 203ms (next.js: 130ms, application-code: 74ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 215ms (next.js: 110ms, application-code: 105ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 191ms (next.js: 104ms, application-code: 87ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 80ms, application-code: 114ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 49ms, application-code: 147ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 22ms, application-code: 175ms)
+ GET /translate 404 in 194ms (next.js: 152ms, application-code: 42ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 128ms, application-code: 69ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 141ms (next.js: 49ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 144ms (next.js: 23ms, application-code: 121ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 106ms, application-code: 104ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 212ms (next.js: 75ms, application-code: 137ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 208ms (next.js: 166ms, application-code: 42ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 135ms, application-code: 75ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 214ms (next.js: 136ms, application-code: 78ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 221ms (next.js: 117ms, application-code: 104ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 217ms (next.js: 85ms, application-code: 132ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 219ms (next.js: 58ms, application-code: 161ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 219ms (next.js: 30ms, application-code: 189ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 229ms (next.js: 174ms, application-code: 55ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 165ms (next.js: 77ms, application-code: 89ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 168ms (next.js: 51ms, application-code: 117ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 170ms (next.js: 27ms, application-code: 143ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 133ms, application-code: 68ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 203ms (next.js: 104ms, application-code: 99ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 158ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 163ms (next.js: 45ms, application-code: 118ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 166ms (next.js: 20ms, application-code: 145ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 129ms, application-code: 61ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 99ms, application-code: 93ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 202ms (next.js: 81ms, application-code: 121ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 138ms (next.js: 105ms, application-code: 33ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 175ms (next.js: 18ms, application-code: 156ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 202ms (next.js: 141ms, application-code: 61ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 204ms (next.js: 111ms, application-code: 94ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 207ms (next.js: 86ms, application-code: 121ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 215ms (next.js: 57ms, application-code: 158ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 175ms (next.js: 140ms, application-code: 35ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 192ms (next.js: 100ms, application-code: 92ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 75ms, application-code: 119ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 50ms, application-code: 146ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 199ms (next.js: 26ms, application-code: 173ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 189ms (next.js: 154ms, application-code: 35ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 204ms (next.js: 131ms, application-code: 72ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 138ms (next.js: 52ms, application-code: 86ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 140ms (next.js: 25ms, application-code: 115ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 198ms (next.js: 109ms, application-code: 89ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 200ms (next.js: 78ms, application-code: 122ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 203ms (next.js: 156ms, application-code: 47ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 205ms (next.js: 131ms, application-code: 74ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 193ms (next.js: 72ms, application-code: 121ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 47ms, application-code: 148ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 200ms (next.js: 24ms, application-code: 176ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 194ms (next.js: 157ms, application-code: 37ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 196ms (next.js: 132ms, application-code: 64ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 207ms (next.js: 110ms, application-code: 97ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 197ms (next.js: 109ms, application-code: 88ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 199ms (next.js: 81ms, application-code: 118ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 49ms, application-code: 153ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 204ms (next.js: 23ms, application-code: 180ms)
+ GET /translate 404 in 199ms (next.js: 156ms, application-code: 43ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 201ms (next.js: 131ms, application-code: 70ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 149ms (next.js: 49ms, application-code: 100ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 151ms (next.js: 23ms, application-code: 129ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 208ms (next.js: 109ms, application-code: 98ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 210ms (next.js: 77ms, application-code: 133ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 206ms (next.js: 169ms, application-code: 37ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 209ms (next.js: 144ms, application-code: 64ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 133ms (next.js: 16ms, application-code: 117ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 186ms (next.js: 103ms, application-code: 83ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 190ms (next.js: 70ms, application-code: 120ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 197ms (next.js: 50ms, application-code: 147ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 164ms (next.js: 128ms, application-code: 36ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /translate 404 in 166ms (next.js: 103ms, application-code: 63ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1150403503'
+}
+ GET /manifest.webmanifest 200 in 2.2s (next.js: 2.2s, application-code: 7ms)
+ GET /api/auth/me 200 in 1957ms (next.js: 1552ms, application-code: 405ms)
+ GET /api/auth/me 200 in 521ms (next.js: 497ms, application-code: 25ms)
+ GET /icon 200 in 547ms (next.js: 467ms, application-code: 79ms)
+○ Compiling /messages ...
+ GET /translate 404 in 24.1s (next.js: 24.0s, application-code: 16ms)
+ GET /profile 200 in 259ms (next.js: 8ms, application-code: 251ms)
+ GET /profile 200 in 21.1s (next.js: 20.8s, application-code: 348ms)
+ GET /messages 200 in 22.3s (next.js: 21.9s, application-code: 319ms)
+ GET /manifest.webmanifest 200 in 47ms (next.js: 27ms, application-code: 20ms)
+ GET /icon 200 in 91ms (next.js: 5ms, application-code: 87ms)
+ GET / 200 in 563ms (next.js: 496ms, application-code: 67ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 8ms, application-code: 5ms)
+ GET /icon 200 in 81ms (next.js: 5ms, application-code: 77ms)
+✓ Finished filesystem cache database compaction in 24.9s
+✓ Compiled in 290ms
+ GET / 200 in 73ms (next.js: 17ms, application-code: 56ms)
+ GET /manifest.webmanifest 200 in 16ms (next.js: 5ms, application-code: 11ms)
+ GET /icon 200 in 98ms (next.js: 6ms, application-code: 92ms)
+✓ Compiled in 850ms
+⨯ ReferenceError: Languages is not defined
+    at BottomNav (src\components\BottomNav.tsx:18:57)
+  16 |     { href: "/scan", label: t.nav.scan, icon: Camera, active: pathname.startsWith("/scan"), tour: "nav-scan" },
+  17 |     { href: "/plan", label: t.nav.plan, icon: Map, active: pathname.startsWith("/plan"), tour: "nav-plan" },
+> 18 |     { href: "/translate", label: t.nav.translate, icon: Languages, active: pathname.startsWith("/translate"), tour: "nav-translate" },
+     |                                                         ^
+  19 |     {
+  20 |       href: "/guides",
+  21 |       label: t.nav.guides, {
+  digest: '2018872688'
+}
+ GET / 500 in 619ms (next.js: 29ms, application-code: 590ms)
+ GET /manifest.webmanifest 200 in 17ms (next.js: 6ms, application-code: 12ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 351ms
+ GET / 200 in 208ms (next.js: 18ms, application-code: 190ms)
+ GET /manifest.webmanifest 200 in 16ms (next.js: 7ms, application-code: 9ms)
+ GET /api/auth/me 200 in 14ms (next.js: 3ms, application-code: 11ms)
+ GET /api/auth/me 200 in 14ms (next.js: 3ms, application-code: 11ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 79ms (next.js: 4ms, application-code: 74ms)
+ GET /icon 200 in 71ms (next.js: 5ms, application-code: 66ms)
+✓ Compiled in 668ms
+ GET / 200 in 182ms (next.js: 18ms, application-code: 164ms)
+ GET /manifest.webmanifest 200 in 18ms (next.js: 7ms, application-code: 11ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 109ms (next.js: 5ms, application-code: 104ms)
+ GET /icon 200 in 93ms (next.js: 5ms, application-code: 88ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 76ms (next.js: 5ms, application-code: 71ms)
+⚠ Fast Refresh had to perform a full reload when ./src/components/TourProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+✓ Compiled in 638ms
+ GET / 200 in 285ms (next.js: 18ms, application-code: 266ms)
+ GET / 200 in 437ms (next.js: 60ms, application-code: 377ms)
+ GET / 200 in 231ms (next.js: 7ms, application-code: 223ms)
+ GET /manifest.webmanifest 200 in 26ms (next.js: 19ms, application-code: 7ms)
+ GET / 200 in 314ms (next.js: 8ms, application-code: 306ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 92ms (next.js: 6ms, application-code: 87ms)
+ GET /icon 200 in 90ms (next.js: 5ms, application-code: 85ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 92ms (next.js: 5ms, application-code: 87ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 100ms (next.js: 4ms, application-code: 96ms)
+ GET /icon 200 in 215ms (next.js: 4ms, application-code: 211ms)
+ GET /api/auth/me 200 in 22ms (next.js: 4ms, application-code: 18ms)
+ GET /api/auth/me 200 in 30ms (next.js: 4ms, application-code: 27ms)
+⚠ Fast Refresh had to perform a full reload when ./src/components/TourProvider.tsx changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+✓ Compiled in 202ms
+ GET / 200 in 206ms (next.js: 18ms, application-code: 188ms)
+ GET / 200 in 238ms (next.js: 22ms, application-code: 217ms)
+ GET /manifest.webmanifest 200 in 12ms (next.js: 6ms, application-code: 6ms)
+ GET / 200 in 267ms (next.js: 7ms, application-code: 261ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 81ms (next.js: 15ms, application-code: 65ms)
+ GET /icon 200 in 149ms (next.js: 39ms, application-code: 110ms)
+ GET / 200 in 170ms (next.js: 8ms, application-code: 162ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 93ms (next.js: 4ms, application-code: 88ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 5ms, application-code: 7ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 71ms (next.js: 4ms, application-code: 66ms)
+ GET /icon 200 in 67ms (next.js: 4ms, application-code: 63ms)
+ GET /api/auth/me 200 in 15ms (next.js: 3ms, application-code: 11ms)
+ GET /api/auth/me 200 in 13ms (next.js: 3ms, application-code: 10ms)
+✓ Compiled in 1268ms
+⚠ Fast Refresh had to perform a full reload when ./src/i18n/locales/en.ts changed. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET / 200 in 291ms (next.js: 41ms, application-code: 250ms)
+ GET / 200 in 459ms (next.js: 26ms, application-code: 432ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 6ms, application-code: 7ms)
+ GET / 200 in 313ms (next.js: 8ms, application-code: 305ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 123ms (next.js: 16ms, application-code: 107ms)
+ GET /icon 200 in 128ms (next.js: 6ms, application-code: 122ms)
+ GET / 200 in 264ms (next.js: 9ms, application-code: 255ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 94ms (next.js: 4ms, application-code: 90ms)
+ GET /manifest.webmanifest 200 in 11ms (next.js: 6ms, application-code: 5ms)
+ GET /api/auth/me 200 in 15ms (next.js: 3ms, application-code: 12ms)
+ GET /api/auth/me 200 in 18ms (next.js: 3ms, application-code: 15ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 67ms (next.js: 5ms, application-code: 62ms)
+ GET /icon 200 in 76ms (next.js: 4ms, application-code: 72ms)
+ GET / 200 in 152ms (next.js: 8ms, application-code: 144ms)
+ GET /manifest.webmanifest 200 in 38ms (next.js: 28ms, application-code: 10ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 101ms (next.js: 10ms, application-code: 91ms)
+ GET /icon 200 in 90ms (next.js: 4ms, application-code: 86ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 78ms (next.js: 5ms, application-code: 74ms)
+✓ Compiled in 259ms
+ GET / 200 in 527ms (next.js: 14ms, application-code: 513ms)
+ GET /manifest.webmanifest 200 in 15ms (next.js: 6ms, application-code: 9ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 130ms (next.js: 5ms, application-code: 125ms)
+ GET /icon 200 in 127ms (next.js: 5ms, application-code: 122ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 130ms (next.js: 5ms, application-code: 126ms)
+ GET / 200 in 97ms (next.js: 16ms, application-code: 81ms)
+ GET /manifest.webmanifest 200 in 33ms (next.js: 24ms, application-code: 9ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 126ms (next.js: 9ms, application-code: 116ms)
+ GET /icon 200 in 121ms (next.js: 6ms, application-code: 114ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 117ms (next.js: 5ms, application-code: 112ms)
+ GET / 200 in 62ms (next.js: 10ms, application-code: 52ms)
+ GET /manifest.webmanifest 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 110ms (next.js: 6ms, application-code: 104ms)
+ GET /icon 200 in 102ms (next.js: 5ms, application-code: 96ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 104ms (next.js: 5ms, application-code: 99ms)
+ GET / 200 in 48ms (next.js: 8ms, application-code: 41ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 5ms, application-code: 9ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 126ms (next.js: 4ms, application-code: 122ms)
+ GET /icon 200 in 87ms (next.js: 4ms, application-code: 83ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 59ms (next.js: 3ms, application-code: 56ms)
+ GET / 200 in 50ms (next.js: 7ms, application-code: 42ms)
+ GET /manifest.webmanifest 200 in 9ms (next.js: 3ms, application-code: 6ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 67ms (next.js: 4ms, application-code: 64ms)
+ GET /icon 200 in 67ms (next.js: 3ms, application-code: 64ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 65ms (next.js: 4ms, application-code: 60ms)
+✓ Compiled in 26.2s
+ GET / 200 in 50ms (next.js: 8ms, application-code: 42ms)
+ GET /manifest.webmanifest 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 89ms (next.js: 6ms, application-code: 83ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 73ms (next.js: 3ms, application-code: 70ms)
+ GET /icon 200 in 74ms (next.js: 3ms, application-code: 70ms)
+ GET / 200 in 141ms (next.js: 22ms, application-code: 119ms)
+ GET / 200 in 125ms (next.js: 5ms, application-code: 120ms)
+ GET /api/auth/me 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /api/auth/me 200 in 24ms (next.js: 2ms, application-code: 22ms)
+ GET /api/guide-auth/me 200 in 365ms (next.js: 289ms, application-code: 77ms)
+ GET /api/provider-auth/me 200 in 1558ms (next.js: 922ms, application-code: 636ms)
+ GET /api/host-auth/me 200 in 1562ms (next.js: 1520ms, application-code: 42ms)
+ GET /api/guide-auth/me 200 in 16ms (next.js: 9ms, application-code: 7ms)
+ GET /api/provider-auth/me 200 in 17ms (next.js: 5ms, application-code: 11ms)
+ GET /api/host-auth/me 200 in 17ms (next.js: 11ms, application-code: 6ms)
+ GET / 200 in 1578ms (next.js: 15ms, application-code: 1563ms)
+ POST /api/auth/register 200 in 1219ms (next.js: 822ms, application-code: 397ms)
+○ Compiling /api/guides ...
+ GET /api/guides 200 in 9.9s (next.js: 9.8s, application-code: 82ms)
+ POST /api/conversations 200 in 7.0s (next.js: 2.8s, application-code: 4.2s)
+○ Compiling /messages/[id] ...
+ GET /messages/cmtfu1ube0002vm7c1f3u4rwh 200 in 30.2s
+ GET / 200 in 128ms (next.js: 6ms, application-code: 121ms)
+ GET /api/guide-auth/me 200 in 22ms (next.js: 5ms, application-code: 18ms)
+ GET /api/host-auth/me 200 in 34ms (next.js: 14ms, application-code: 20ms)
+ GET /api/provider-auth/me 200 in 25ms (next.js: 14ms, application-code: 10ms)
+ GET /api/auth/me 200 in 27ms (next.js: 8ms, application-code: 19ms)
+ GET /api/guide-auth/me 200 in 25ms (next.js: 17ms, application-code: 8ms)
+ GET /api/host-auth/me 200 in 19ms (next.js: 14ms, application-code: 5ms)
+ GET /api/provider-auth/me 200 in 17ms (next.js: 11ms, application-code: 6ms)
+ GET /api/auth/me 200 in 18ms (next.js: 4ms, application-code: 14ms)
+ GET / 200 in 142ms (next.js: 13ms, application-code: 129ms)
+ POST /api/auth/register 200 in 551ms (next.js: 3ms, application-code: 548ms)
+ GET /api/guides 200 in 17ms (next.js: 5ms, application-code: 12ms)
+ POST /api/conversations 200 in 53ms (next.js: 2ms, application-code: 51ms)
+ GET /messages/cmtfu34z40005vm7ccreose5k 200 in 7.7s (next.js: 7.5s, application-code: 192ms)
+ GET /api/auth/me 200 in 61ms (next.js: 5ms, application-code: 56ms)
+ GET / 200 in 196ms (next.js: 18ms, application-code: 177ms)
+ GET /api/auth/me 200 in 24ms (next.js: 12ms, application-code: 12ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 2.0s (next.js: 2.0s, application-code: 29ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 31ms (next.js: 10ms, application-code: 21ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 41ms (next.js: 18ms, application-code: 23ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 27ms (next.js: 9ms, application-code: 17ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 33ms (next.js: 17ms, application-code: 16ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 34ms (next.js: 14ms, application-code: 20ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 29ms (next.js: 11ms, application-code: 19ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 46ms (next.js: 18ms, application-code: 28ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 31ms (next.js: 10ms, application-code: 21ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 34ms (next.js: 10ms, application-code: 24ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 38ms (next.js: 20ms, application-code: 18ms)
+ GET /api/conversations/cmtfu34z40005vm7ccreose5k/messages 200 in 24ms (next.js: 10ms, application-code: 13ms)
+ GET / 200 in 139ms (next.js: 5ms, application-code: 133ms)
+ GET /api/provider-auth/me 200 in 20ms (next.js: 5ms, application-code: 15ms)
+ GET /api/guide-auth/me 200 in 31ms (next.js: 15ms, application-code: 16ms)
+ GET /api/host-auth/me 200 in 31ms (next.js: 23ms, application-code: 8ms)
+ GET /api/auth/me 200 in 28ms (next.js: 5ms, application-code: 24ms)
+ GET /api/provider-auth/me 200 in 64ms (next.js: 22ms, application-code: 42ms)
+ GET /api/guide-auth/me 200 in 57ms (next.js: 21ms, application-code: 36ms)
+ GET /api/host-auth/me 200 in 57ms (next.js: 28ms, application-code: 30ms)
+ GET /api/auth/me 200 in 12ms (next.js: 6ms, application-code: 6ms)
+ GET / 200 in 173ms (next.js: 15ms, application-code: 159ms)
+ POST /api/auth/register 200 in 110ms (next.js: 5ms, application-code: 104ms)
+ GET /api/guides 200 in 13ms (next.js: 4ms, application-code: 9ms)
+ POST /api/conversations 200 in 29ms (next.js: 4ms, application-code: 25ms)
+ GET / 200 in 133ms (next.js: 6ms, application-code: 127ms)
+ GET /messages/cmtfu4kzd0008vm7cpanu4ljs 200 in 96ms (next.js: 14ms, application-code: 82ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 55ms (next.js: 14ms, application-code: 42ms)
+ GET /api/auth/me 200 in 35ms (next.js: 6ms, application-code: 30ms)
+ GET /api/auth/me 200 in 178ms (next.js: 28ms, application-code: 150ms)
+ GET / 200 in 261ms (next.js: 12ms, application-code: 249ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 20ms (next.js: 5ms, application-code: 15ms)
+ GET /guide/login 200 in 420ms (next.js: 263ms, application-code: 157ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 36ms (next.js: 14ms, application-code: 22ms)
+ GET /api/guide-auth/me 200 in 18ms (next.js: 3ms, application-code: 14ms)
+ GET /api/host-auth/me 200 in 26ms (next.js: 11ms, application-code: 15ms)
+ GET /api/provider-auth/me 200 in 21ms (next.js: 11ms, application-code: 10ms)
+ GET /api/auth/me 200 in 17ms (next.js: 6ms, application-code: 11ms)
+ GET /api/guide-auth/me 200 in 23ms (next.js: 6ms, application-code: 17ms)
+ GET /api/host-auth/me 200 in 26ms (next.js: 14ms, application-code: 12ms)
+ GET /api/provider-auth/me 200 in 23ms (next.js: 6ms, application-code: 17ms)
+ GET /api/auth/me 200 in 71ms (next.js: 35ms, application-code: 36ms)
+ GET / 200 in 180ms (next.js: 16ms, application-code: 164ms)
+ POST /api/guide-auth/login 200 in 605ms (next.js: 503ms, application-code: 101ms)
+ GET /guide/dashboard 200 in 744ms (next.js: 468ms, application-code: 276ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 41ms (next.js: 12ms, application-code: 29ms)
+ GET /guide/messages/cmtfu4kzd0008vm7cpanu4ljs 200 in 995ms (next.js: 916ms, application-code: 79ms)
+ GET /api/host-auth/me 200 in 31ms (next.js: 14ms, application-code: 17ms)
+ GET /api/provider-auth/me 200 in 22ms (next.js: 13ms, application-code: 9ms)
+ GET /api/guide-auth/me 200 in 36ms (next.js: 4ms, application-code: 32ms)
+ GET /api/auth/me 200 in 17ms (next.js: 7ms, application-code: 10ms)
+ GET /api/host-auth/me 200 in 14ms (next.js: 7ms, application-code: 7ms)
+ GET /api/provider-auth/me 200 in 50ms (next.js: 16ms, application-code: 34ms)
+ GET /api/guide-auth/me 200 in 92ms (next.js: 42ms, application-code: 49ms)
+ GET /api/auth/me 200 in 12ms (next.js: 4ms, application-code: 7ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 95ms (next.js: 33ms, application-code: 62ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 17ms (next.js: 6ms, application-code: 12ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 40ms (next.js: 27ms, application-code: 13ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 37ms (next.js: 11ms, application-code: 26ms)
+ GET /api/conversations/cmtfu4kzd0008vm7cpanu4ljs/messages 200 in 33ms (next.js: 9ms, application-code: 24ms)
+ GET / 200 in 493ms (next.js: 10ms, application-code: 484ms)
+ GET /manifest.webmanifest 200 in 25ms (next.js: 13ms, application-code: 12ms)
+ GET /api/auth/me 200 in 24ms (next.js: 5ms, application-code: 19ms)
+ GET /api/auth/me 200 in 30ms (next.js: 4ms, application-code: 26ms)
+ GET /icon 200 in 116ms (next.js: 31ms, application-code: 86ms)
+ GET /icon?dc7f77a2f6f3d6f4 200 in 136ms (next.js: 55ms, application-code: 81ms)
+ GET /guides 200 in 1199ms (next.js: 1091ms, application-code: 108ms)
+ GET /manifest.webmanifest 200 in 13ms (next.js: 5ms, application-code: 8ms)
+ GET /icon 200 in 101ms (next.js: 4ms, application-code: 96ms)
+ GET /guides/cmtdeooaf0000vmu0ycdqohr5 200 in 27.3s (next.js: 27.2s, application-code: 47ms)
+ GET /guides/cmtdeooaf0000vmu0ycdqohr5 200 in 15.8s (next.js: 15.7s, application-code: 85ms)
+ GET /guides/cmtdeooaf0000vmu0ycdqohr5 200 in 11.9s (next.js: 11.8s, application-code: 34ms)
+ GET /guides/cmtdeooaf0000vmu0ycdqohr5 200 in 14.5s (next.js: 14.4s, application-code: 58ms)
+ GET /manifest.webmanifest 200 in 1197ms (next.js: 1189ms, application-code: 8ms)
+ GET /icon 200 in 104ms (next.js: 4ms, application-code: 100ms)
+ GET /api/guides/cmtdeooaf0000vmu0ycdqohr5/reviews 200 in 5.4s (next.js: 4.3s, application-code: 1131ms)
+ GET /api/guides/cmtdeooaf0000vmu0ycdqohr5/reviews 200 in 44ms (next.js: 30ms, application-code: 13ms)
+ POST /api/conversations 200 in 4.5s (next.js: 4.4s, application-code: 87ms)
+✓ Compiled in 63.1s
+ GET /messages/cmtdetey60002vmu0cj2tjwwy 200 in 12.4s (next.js: 12.3s, application-code: 102ms)
+ GET /guides/cmtdeooaf0000vmu0ycdqohr5 200 in 12.5s (next.js: 12.4s, application-code: 145ms)
+ GET /messages/cmtdetey60002vmu0cj2tjwwy 200 in 59ms (next.js: 7ms, application-code: 52ms)
+ GET /manifest.webmanifest 200 in 19ms (next.js: 6ms, application-code: 13ms)
+ GET /api/conversations/cmtdetey60002vmu0cj2tjwwy/messages 200 in 77ms (next.js: 51ms, application-code: 26ms)
+ GET /api/conversations/cmtdetey60002vmu0cj2tjwwy/messages 200 in 27ms (next.js: 4ms, application-code: 23ms)
+ GET /icon 200 in 93ms (next.js: 9ms, application-code: 84ms)
+ GET /api/conversations/cmtdetey60002vmu0cj2tjwwy/messages 200 in 31ms (next.js: 9ms, application-code: 22ms)

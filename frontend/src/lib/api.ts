@@ -1,4 +1,4 @@
-import { DemoLandmarkOption, Interest, LanguageCode, ScanResult, ScanType, TripPlanResult } from "./types";
+import { ChatTurn, DemoLandmarkOption, Interest, LanguageCode, ScanChatResult, ScanResult, ScanType, TranslateResult, TripPlanResult } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -62,6 +62,42 @@ export async function generateTripPlan(input: {
   if (!res.ok) {
     const detail = await res.text();
     throw new Error(`Trip plan failed (${res.status}): ${detail}`);
+  }
+  return res.json();
+}
+
+export async function askLandmark(
+  audio: Blob,
+  context: { landmarkName: string; persona: string; eraOrStyle: string; historicalContext: string },
+  language: LanguageCode,
+  history: ChatTurn[]
+): Promise<ScanChatResult> {
+  const form = new FormData();
+  form.append("audio", audio, "question.webm");
+  form.append("landmark_name", context.landmarkName);
+  form.append("persona", context.persona);
+  form.append("era_or_style", context.eraOrStyle);
+  form.append("historical_context", context.historicalContext);
+  form.append("language", language);
+  form.append("history", JSON.stringify(history));
+
+  const res = await fetch(`${API_BASE}/api/scan/chat`, { method: "POST", body: form });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(`Question failed (${res.status}): ${detail}`);
+  }
+  return res.json();
+}
+
+export async function translateSpeech(audio: Blob, toLanguage: LanguageCode): Promise<TranslateResult> {
+  const form = new FormData();
+  form.append("audio", audio, "speech.webm");
+  form.append("to_language", toLanguage);
+
+  const res = await fetch(`${API_BASE}/api/translate`, { method: "POST", body: form });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(`Translation failed (${res.status}): ${detail}`);
   }
   return res.json();
 }

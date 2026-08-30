@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.config import AUDIO_CACHE_DIR, DEMO_AUDIO_DIR, get_settings
-from app.routers import demo, plan, scan
+from app.routers import call, demo, plan, scan, translate
 
 AUDIO_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 DEMO_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
@@ -23,6 +23,8 @@ app.add_middleware(
 app.include_router(scan.router)
 app.include_router(demo.router)
 app.include_router(plan.router)
+app.include_router(translate.router)
+app.include_router(call.router)
 
 app.mount("/audio", StaticFiles(directory=AUDIO_CACHE_DIR), name="audio")
 app.mount("/demo-audio", StaticFiles(directory=DEMO_AUDIO_DIR), name="demo-audio")

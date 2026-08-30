@@ -1,5 +1,39 @@
-INFO:     Started server process [27416]
+INFO:     Started server process [7012]
 INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
-INFO:     127.0.0.1:60814 - "GET /api/demo/scan?landmark_id=hassan_ii_mosque&language=en HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 64959) - "WebSocket /api/call/ws/test-room-1788095670840" [accepted]
+INFO:     connection open
+INFO:     ('127.0.0.1', 64960) - "WebSocket /api/call/ws/test-room-1788095670840" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed
+INFO:     127.0.0.1:60417 - "GET /api/call/status-room-1788095697247/status HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 60419) - "WebSocket /api/call/ws/status-room-1788095697247" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60417 - "GET /api/call/status-room-1788095697247/status HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:60417 - "GET /api/call/status-room-1788095697247/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62547 - "GET /api/call/cmtfu34z40005vm7ccreose5k/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58738 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58738 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58738 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 60689) - "WebSocket /api/call/ws/cmtfu4kzd0008vm7cpanu4ljs" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58738 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58616 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58616 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58738 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58616 - "GET /api/call/cmtfu4kzd0008vm7cpanu4ljs/status HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 63488) - "WebSocket /api/call/ws/cmtfu4kzd0008vm7cpanu4ljs" [accepted]
+INFO:     connection open
+INFO:     connection closed
+INFO:     connection closed

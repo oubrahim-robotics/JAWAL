@@ -39,6 +39,24 @@ export interface DemoLandmarkOption {
   scan_type: ScanType;
 }
 
+export interface TranslateResult {
+  transcript: string;
+  translated_text: string;
+  audio_url: string;
+  to_language: LanguageCode;
+}
+
+export interface ChatTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ScanChatResult {
+  question: string;
+  answer: string;
+  audio_url: string;
+}
+
 export interface AuthUser {
   id: string;
   email: string;

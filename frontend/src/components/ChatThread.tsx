@@ -1,14 +1,30 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Send } from "lucide-react";
+import { ArrowLeft, Phone, PhoneIncoming, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { fetchMessages, sendMessage } from "@/lib/guideApi";
 import { fetchServiceMessages, sendServiceMessage } from "@/lib/providerApi";
 import { fetchStayMessages, sendStayMessage } from "@/lib/stayApi";
+import CallPanel from "./CallPanel";
 import { useLocale } from "./LocaleProvider";
+import type { Locale } from "@/i18n/config";
+import type { LanguageCode } from "@/lib/types";
 
 const POLL_INTERVAL_MS = 3000;
+const CALL_STATUS_POLL_MS = 4000;
+const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+
+const LOCALE_TO_LANGUAGE: Record<Locale, LanguageCode> = {
+  en: "en",
+  fr: "fr",
+  es: "es",
+  de: "de",
+  it: "it",
+  zh: "zh",
+  ar: "msa",
+  ary: "darija",
+};
 
 interface ThreadMessage {
   id: string;
@@ -28,12 +44,14 @@ export default function ChatThread({
   otherPartyName: string;
   backHref: string;
 }) {
-  const { dict: t } = useLocale();
+  const { dict: t, locale } = useLocale();
   const [messages, setMessages] = useState<ThreadMessage[] | null>(null);
   const [viewerType, setViewerType] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [sending, setSending] = useState(false);
   const [otherPartyOnline, setOtherPartyOnline] = useState(false);
+  const [callOpen, setCallOpen] = useState(false);
+  const [incomingCall, setIncomingCall] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const fetchThread = kind === "guide" ? fetchMessages : kind === "stay" ? fetchStayMessages : fetchServiceMessages;
@@ -67,6 +85,28 @@ export default function ChatThread({
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
+  useEffect(() => {
+    if (kind !== "guide") return;
+    let cancelled = false;
+
+    async function pollCallStatus() {
+      try {
+        const res = await fetch(`${API_BASE}/api/call/${conversationId}/status`);
+        const data = await res.json();
+        if (!cancelled) setIncomingCall(!callOpen && data.participants === 1);
+      } catch {
+        // ignore transient failures
+      }
+    }
+
+    pollCallStatus();
+    const interval = setInterval(pollCallStatus, CALL_STATUS_POLL_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(interval);
+    };
+  }, [kind, conversationId, callOpen]);
+
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
     const text = draft.trim();
@@ -87,8 +127,27 @@ export default function ChatThread({
       <header className="flex items-center gap-4 border-b border-border px-4 py-4 md:px-6">
         <Link href={backHref} className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted hover:border-cobalt hover:text-cobalt" aria-label={t.messaging.backToInbox}><ArrowLeft size={18}/></Link>
         <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#eee7d9] font-display text-lg text-cobalt">{otherPartyName.slice(0,1).toUpperCase()}<span className={`absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface ${otherPartyOnline?"bg-emerald-500":"bg-slate-400"}`}/></span>
-        <div><h1 className="font-display text-lg leading-tight">{otherPartyName}</h1><p className={`text-xs ${otherPartyOnline?"text-emerald-600":"text-muted"}`}>{otherPartyOnline?t.messaging.activeNow:t.messaging.offline}</p></div>
+        <div className="flex-1"><h1 className="font-display text-lg leading-tight">{otherPartyName}</h1><p className={`text-xs ${otherPartyOnline?"text-emerald-600":"text-muted"}`}>{otherPartyOnline?t.messaging.activeNow:t.messaging.offline}</p></div>
+        {kind === "guide" && (
+          <button
+            onClick={() => setCallOpen(true)}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-cobalt text-white hover:bg-cobalt/90 transition-colors"
+            aria-label="Start call"
+          >
+            <Phone size={17} />
+          </button>
+        )}
       </header>
+
+      {incomingCall && (
+        <button
+          onClick={() => setCallOpen(true)}
+          className="flex items-center justify-center gap-2 border-b border-border bg-saffron/10 px-4 py-2.5 text-sm font-medium text-saffron hover:bg-saffron/15 transition-colors"
+        >
+          <PhoneIncoming size={15} />
+          {otherPartyName} is calling — tap to join
+        </button>
+      )}
 
       <div className="flex min-h-[55vh] max-h-[65vh] flex-1 flex-col gap-3 overflow-y-auto bg-[linear-gradient(rgba(250,247,240,.92),rgba(250,247,240,.92)),url('/texture-paper.jpg')] p-4 md:p-7">
         {messages === null ? (
@@ -130,6 +189,16 @@ export default function ChatThread({
         </button>
       </form>
       </div>
+
+      {callOpen && (
+        <CallPanel
+          roomId={conversationId}
+          otherPartyName={otherPartyName}
+          defaultMyLanguage={LOCALE_TO_LANGUAGE[locale]}
+          defaultTheirLanguage={viewerType === "user" ? "darija" : "en"}
+          onClose={() => setCallOpen(false)}
+        />
+      )}
     </main>
   );
 }

@@ -6,6 +6,7 @@ import { Award, Compass, History, Layers3, Pause, Play, RotateCcw, Sparkles } fr
 import { ScanResult } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 import LandmarkGallery from "./LandmarkGallery";
+import LandmarkChat from "./LandmarkChat";
 
 interface ResultCardProps {
   result: ScanResult;
@@ -127,6 +128,7 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
           /></div>
         </div>
       )}
+      <LandmarkChat result={result} />
       <button
         onClick={onScanAgain}
         className="flex items-center justify-center gap-2 bg-foreground py-4 text-sm font-medium text-surface hover:bg-cobalt transition-colors"
