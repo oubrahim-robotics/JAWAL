@@ -46,4 +46,5 @@ async def scan(
         audio_url=audio_url,
         matched_landmark_id=matched["id"] if matched else None,
         source="live",
+        gallery=matched.get("gallery", []) if matched else [],
     )

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/session";
+import { applyLevelDiscount } from "@/lib/xp";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const userId = await getCurrentUserId();
@@ -25,13 +26,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "Invalid date." }, { status: 400 });
   }
 
+  const originalPrice = service.price * quantity;
+  const xpAgg = await prisma.scanRecord.aggregate({ where: { userId }, _sum: { xpAwarded: true } });
+  const { totalPrice, discountPercent } = applyLevelDiscount(originalPrice, xpAgg._sum.xpAwarded ?? 0);
+
   const booking = await prisma.serviceBooking.create({
     data: {
       userId,
       serviceId,
       quantity,
       scheduledFor,
-      totalPrice: service.price * quantity,
+      totalPrice,
+      originalPrice,
+      discountPercent,
       currency: service.currency,
     },
   });

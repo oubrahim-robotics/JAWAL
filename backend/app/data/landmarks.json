@@ -13,7 +13,8 @@
       "quest_unlock_id": "quest_mosque_minaret",
       "quest_prompt": "Look toward the minaret's retractable roof, find the small plaque describing the laser that points toward Mecca, then head to the Habous Quarter for your next discovery.",
       "xp_awarded": 100,
-      "badge_unlocked": "Ocean Sentinel"
+      "badge_unlocked": "Ocean Sentinel",
+      "gallery": ["/landmarks/hassan_ii_mosque/1.jpg", "/landmarks/hassan_ii_mosque/2.jpg"]
     },
     {
       "id": "zellige_tile",
@@ -28,7 +29,8 @@
       "quest_unlock_id": "quest_zellige_pattern",
       "quest_prompt": "Count the number of points on the central star pattern you just scanned, then find a stucco (gebs) carving nearby to compare craftsmanship techniques.",
       "xp_awarded": 50,
-      "badge_unlocked": "Habous Master"
+      "badge_unlocked": "Habous Master",
+      "gallery": ["/landmarks/zellige_tile/1.jpg", "/landmarks/zellige_tile/2.jpg"]
     },
     {
       "id": "cinema_rialto",
@@ -43,7 +45,8 @@
       "quest_unlock_id": "quest_rialto_marquee",
       "quest_prompt": "Spot the geometric sunburst motif above the entrance, then walk toward Boulevard Mohammed V to find another Art Deco facade.",
       "xp_awarded": 75,
-      "badge_unlocked": "Art Deco Explorer"
+      "badge_unlocked": "Art Deco Explorer",
+      "gallery": ["/landmarks/cinema_rialto/1.jpg"]
     },
     {
       "id": "sacre_coeur",
@@ -58,7 +61,8 @@
       "quest_unlock_id": "quest_sacre_coeur_glass",
       "quest_prompt": "Look up at the empty stained-glass window frames, then head into Parc de la Ligue Arabe to find your next quest marker.",
       "xp_awarded": 75,
-      "badge_unlocked": "Art Deco Explorer"
+      "badge_unlocked": "Art Deco Explorer",
+      "gallery": ["/landmarks/sacre_coeur/1.jpg", "/landmarks/sacre_coeur/2.jpg"]
     },
     {
       "id": "stucco_gebs",
@@ -73,7 +77,8 @@
       "quest_unlock_id": "quest_gebs_calligraphy",
       "quest_prompt": "Try to find a hidden word or phrase carved into the plasterwork, then look for cedar wood carvings nearby to compare.",
       "xp_awarded": 50,
-      "badge_unlocked": "Habous Master"
+      "badge_unlocked": "Habous Master",
+      "gallery": ["/landmarks/stucco_gebs/1.jpg", "/landmarks/stucco_gebs/2.jpg"]
     },
     {
       "id": "cedar_wood",
@@ -88,7 +93,8 @@
       "quest_unlock_id": "quest_cedar_muqarnas",
       "quest_prompt": "Look up for a honeycomb-shaped muqarnas ceiling nearby, then find a zellige wall panel to complete the craftsmanship trio.",
       "xp_awarded": 50,
-      "badge_unlocked": "Habous Master"
+      "badge_unlocked": "Habous Master",
+      "gallery": ["/landmarks/cedar_wood/1.jpg", "/landmarks/cedar_wood/2.webp"]
     }
   ]
 }

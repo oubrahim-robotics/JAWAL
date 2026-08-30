@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getServerDictionary } from "@/i18n/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
-import { levelForXp } from "@/lib/xp";
+import { discountPercentForLevel, levelForXp } from "@/lib/xp";
 
 export default async function ProfilePage() {
   const user = await getCurrentUser();
@@ -71,6 +71,15 @@ export default async function ProfilePage() {
         <div className="h-[3px] w-full bg-border overflow-hidden">
           <div className="h-full bg-cobalt" style={{ width: `${Math.round(progress * 100)}%` }} />
         </div>
+        {(() => {
+          const discount = discountPercentForLevel(level);
+          return (
+            <p className="mt-4 flex items-center gap-1.5 text-xs text-saffron">
+              🏅 Level {level} perk: <span className="font-medium">-{discount}%</span> on every guide, stay, and service booking
+              {discount < 20 && <span className="text-muted">&nbsp;· level up to unlock more (up to -20%)</span>}
+            </p>
+          );
+        })()}
       </section>
 
       <section className="w-full max-w-2xl">

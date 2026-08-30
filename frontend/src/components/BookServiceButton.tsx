@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createServiceBooking } from "@/lib/providerApi";
+import { discountPercentForLevel, levelForXp } from "@/lib/xp";
 import { useAuth } from "./AuthProvider";
 import { useLocale } from "./LocaleProvider";
 
@@ -91,9 +92,23 @@ export default function BookServiceButton({
         </label>
       </div>
 
-      <p className="text-sm text-saffron">
-        {t.booking.totalLabel}: {price * quantity} {currency}
-      </p>
+      {(() => {
+        const original = price * quantity;
+        const discount = discountPercentForLevel(levelForXp(user.xp).level);
+        const total = Math.round(original * (1 - discount / 100));
+        return discount > 0 ? (
+          <div className="text-sm">
+            <p className="text-muted line-through">{original} {currency}</p>
+            <p className="text-saffron">
+              {t.booking.totalLabel}: {total} {currency} <span className="text-xs">(Level {levelForXp(user.xp).level} discount: -{discount}%)</span>
+            </p>
+          </div>
+        ) : (
+          <p className="text-sm text-saffron">
+            {t.booking.totalLabel}: {original} {currency}
+          </p>
+        );
+      })()}
 
       {error && <p className="text-sm text-brick">{error}</p>}
 

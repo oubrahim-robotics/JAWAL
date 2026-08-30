@@ -14,12 +14,16 @@ export default function MockCheckoutForm({
   summaryLabel,
   totalPrice,
   currency,
+  originalPrice,
+  discountPercent,
 }: {
   kind: "guide" | "stay" | "service";
   bookingId: string;
   summaryLabel: string;
   totalPrice: number;
   currency: string;
+  originalPrice?: number | null;
+  discountPercent?: number;
 }) {
   const { dict: t } = useLocale();
   const [cardNumber, setCardNumber] = useState("");
@@ -58,7 +62,7 @@ export default function MockCheckoutForm({
 
   return (
     <form onSubmit={handleSubmit} className="grid w-full max-w-6xl gap-6 lg:grid-cols-[.75fr_1.25fr]">
-      <aside className="panel-raised order-2 p-7 lg:order-1"><p className="eyebrow text-sm text-cobalt">{t.checkout.summaryHeading}</p><h2 className="mt-2 font-display text-3xl">Your booking</h2><p className="mt-6 border-y border-border py-5 text-sm leading-relaxed">{summaryLabel}</p><div className="mt-5 flex items-end justify-between"><span className="text-sm text-muted">Total due</span><p className="font-display text-3xl">{totalPrice} <span className="text-base">{currency}</span></p></div><div className="mt-8 space-y-3 border-t border-border pt-6 text-xs text-muted"><p className="flex items-center gap-2"><ShieldCheck size={15} className="text-saffron"/>Booking protected by Jowal</p><p className="flex items-center gap-2"><LockKeyhole size={15} className="text-saffron"/>Secure checkout simulation</p></div></aside>
+      <aside className="panel-raised order-2 p-7 lg:order-1"><p className="eyebrow text-sm text-cobalt">{t.checkout.summaryHeading}</p><h2 className="mt-2 font-display text-3xl">Your booking</h2><p className="mt-6 border-y border-border py-5 text-sm leading-relaxed">{summaryLabel}</p>{!!discountPercent && !!originalPrice && (<div className="mt-5 flex items-center justify-between rounded-full bg-saffron/10 px-4 py-2 text-xs font-medium text-saffron"><span>🏅 Level discount applied</span><span>-{discountPercent}%</span></div>)}<div className="mt-5 flex items-end justify-between">{!!discountPercent && !!originalPrice ? (<div><span className="text-sm text-muted">Total due</span><p className="text-sm text-muted line-through">{originalPrice} {currency}</p><p className="font-display text-3xl">{totalPrice} <span className="text-base">{currency}</span></p></div>) : (<><span className="text-sm text-muted">Total due</span><p className="font-display text-3xl">{totalPrice} <span className="text-base">{currency}</span></p></>)}</div><div className="mt-8 space-y-3 border-t border-border pt-6 text-xs text-muted"><p className="flex items-center gap-2"><ShieldCheck size={15} className="text-saffron"/>Booking protected by Jowal</p><p className="flex items-center gap-2"><LockKeyhole size={15} className="text-saffron"/>Secure checkout simulation</p></div></aside>
       <section className="panel-raised order-1 p-7 lg:order-2 lg:p-9"><div className="mb-7 flex items-center justify-between"><div><p className="eyebrow text-sm text-cobalt">Payment details</p><h2 className="mt-1 font-display text-3xl">Pay securely</h2></div><span className="flex h-12 w-12 items-center justify-center rounded-full bg-background text-cobalt"><CreditCard size={22}/></span></div><div className="grid gap-5">
 
       <label className="flex flex-col gap-1 text-sm">

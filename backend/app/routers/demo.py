@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 
 from app.config import DATA_DIR
 from app.models.schemas import DemoLandmarkOption, LanguageCode, ScanResult
-from app.services.database import get_landmarks
+from app.services.database import get_landmark_by_id, get_landmarks
 
 router = APIRouter(prefix="/api/demo", tags=["demo"])
 
@@ -43,6 +43,7 @@ def demo_scan(landmark_id: str, language: LanguageCode):
     result = dict(match["result"])
     audio_language = "en" if fallback_used else language
     audio_filename = f"{landmark_id}_{audio_language}.mp3"
+    landmark = get_landmark_by_id(landmark_id)
 
     return ScanResult(
         **result,
@@ -50,4 +51,5 @@ def demo_scan(landmark_id: str, language: LanguageCode):
         audio_url=f"/demo-audio/{audio_filename}",
         matched_landmark_id=landmark_id,
         source="demo",
+        gallery=landmark.get("gallery", []) if landmark else [],
     )

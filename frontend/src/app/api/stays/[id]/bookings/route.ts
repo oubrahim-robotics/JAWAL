@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/session";
+import { applyLevelDiscount } from "@/lib/xp";
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const userId = await getCurrentUserId();
@@ -30,6 +31,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: `Guests must be between 1 and ${stay.capacity}.` }, { status: 400 });
   }
 
+  const originalPrice = stay.pricePerNight * nights;
+  const xpAgg = await prisma.scanRecord.aggregate({ where: { userId }, _sum: { xpAwarded: true } });
+  const { totalPrice, discountPercent } = applyLevelDiscount(originalPrice, xpAgg._sum.xpAwarded ?? 0);
+
   const booking = await prisma.stayBooking.create({
     data: {
       userId,
@@ -37,7 +42,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       checkIn,
       checkOut,
       guests,
-      totalPrice: stay.pricePerNight * nights,
+      totalPrice,
+      originalPrice,
+      discountPercent,
       currency: stay.currency,
     },
   });

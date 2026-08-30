@@ -30,6 +30,7 @@ export interface ScanResult {
   audio_url: string | null;
   matched_landmark_id: string | null;
   source: "live" | "demo";
+  gallery: string[];
 }
 
 export interface DemoLandmarkOption {
@@ -271,6 +272,8 @@ export interface GuideBookingDTO {
   date: string;
   days: number;
   totalPrice: number;
+  originalPrice: number | null;
+  discountPercent: number;
   currency: string;
   status: BookingStatus;
   createdAt: string;
@@ -285,6 +288,8 @@ export interface StayBookingDTO {
   checkOut: string;
   guests: number;
   totalPrice: number;
+  originalPrice: number | null;
+  discountPercent: number;
   currency: string;
   status: BookingStatus;
   createdAt: string;
@@ -385,6 +390,8 @@ export interface ServiceBookingDTO {
   quantity: number;
   scheduledFor: string | null;
   totalPrice: number;
+  originalPrice: number | null;
+  discountPercent: number;
   currency: string;
   status: BookingStatus;
   createdAt: string;

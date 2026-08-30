@@ -244,6 +244,8 @@ model GuideBooking {
   date       DateTime
   days       Int
   totalPrice Int
+  originalPrice   Int?
+  discountPercent Int           @default(0)
   currency   String
   status     BookingStatus @default(PENDING_PAYMENT)
   createdAt  DateTime      @default(now())
@@ -262,6 +264,8 @@ model StayBooking {
   checkOut   DateTime
   guests     Int
   totalPrice Int
+  originalPrice   Int?
+  discountPercent Int           @default(0)
   currency   String
   status     BookingStatus @default(PENDING_PAYMENT)
   createdAt  DateTime      @default(now())
@@ -393,6 +397,8 @@ model ServiceBooking {
   quantity     Int
   scheduledFor DateTime?
   totalPrice   Int
+  originalPrice   Int?
+  discountPercent Int           @default(0)
   currency     String
   status       BookingStatus @default(PENDING_PAYMENT)
   createdAt    DateTime      @default(now())

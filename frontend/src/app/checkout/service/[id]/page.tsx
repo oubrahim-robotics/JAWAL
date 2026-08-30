@@ -40,6 +40,8 @@ export default async function ServiceCheckoutPage({ params }: { params: Promise<
           bookingId={booking.id}
           summaryLabel={`${booking.service.title} · ${booking.quantity} ${unitLabel}${scheduledLabel}`}
           totalPrice={booking.totalPrice}
+          originalPrice={booking.originalPrice}
+          discountPercent={booking.discountPercent}
           currency={booking.currency}
         />
       </div>

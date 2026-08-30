@@ -31,6 +31,8 @@ export default async function GuideCheckoutPage({ params }: { params: Promise<{ 
         bookingId={booking.id}
         summaryLabel={`${booking.guide.displayName} · ${booking.days} ${t.booking.daysLabel.toLowerCase()}`}
         totalPrice={booking.totalPrice}
+        originalPrice={booking.originalPrice}
+        discountPercent={booking.discountPercent}
         currency={booking.currency}
       /></div></main>
   );

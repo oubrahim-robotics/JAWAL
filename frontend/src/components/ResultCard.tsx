@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Award, Compass, History, Layers3, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { ScanResult } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
+import LandmarkGallery from "./LandmarkGallery";
 
 interface ResultCardProps {
   result: ScanResult;
@@ -62,6 +63,7 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
         <p className="text-sm text-muted mt-0.5">{result.era_or_style}</p>
       </div>
 
+      {result.gallery.length > 0 && <LandmarkGallery photos={result.gallery} title={result.landmark_name} />}
       <div className="grid gap-4 sm:grid-cols-2"><div className="bg-background p-5"><div className="flex items-center gap-2 text-cobalt"><History size={17}/><p className="text-xs uppercase tracking-wider">Era & style</p></div><p className="mt-3 font-display text-xl">{result.era_or_style}</p></div><div className="bg-background p-5"><div className="flex items-center gap-2 text-saffron"><Layers3 size={17}/><p className="text-xs uppercase tracking-wider">Materials</p></div><div className="mt-3 flex flex-wrap gap-2">{result.materials_detected.map(m => <span key={m} className="rounded-full border border-border bg-surface px-3 py-1 text-xs">{m}</span>)}</div></div></div>
       <div><div className="mb-3 flex items-center gap-2 text-cobalt"><Sparkles size={17}/><p className="text-xs uppercase tracking-wider">The story</p></div><p className="text-base leading-8 text-foreground/85">{result.historical_context}</p></div>
       <div className="border-l-2 border-cobalt bg-background p-5"><div className="mb-2 flex items-center gap-2 text-cobalt"><Compass size={17}/><p className="text-xs uppercase tracking-wide">{t.resultCard.nextQuest}</p></div><p className="text-sm leading-relaxed">{result.quest_prompt}</p></div>

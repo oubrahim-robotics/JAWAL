@@ -23,6 +23,7 @@ class ScanResult(BaseModel):
     audio_url: str | None = None
     matched_landmark_id: str | None = None
     source: Literal["live", "demo"] = "live"
+    gallery: list[str] = Field(default_factory=list)
 
 
 class DemoLandmarkOption(BaseModel):

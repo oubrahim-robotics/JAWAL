@@ -34,6 +34,8 @@ export default async function StayCheckoutPage({ params }: { params: Promise<{ i
         bookingId={booking.id}
         summaryLabel={`${booking.stay.title} · ${checkInLabel} → ${checkOutLabel} · ${booking.guests} ${t.staysPage.capacityLabel.toLowerCase()}`}
         totalPrice={booking.totalPrice}
+        originalPrice={booking.originalPrice}
+        discountPercent={booking.discountPercent}
         currency={booking.currency}
       /></div></main>
   );

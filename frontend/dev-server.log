@@ -15,3 +15,4 @@
  GET /admin/login 200 in 194ms (next.js: 70ms, application-code: 125ms)
  GET /admin/services 307 in 879ms (next.js: 636ms, application-code: 243ms)
  GET /admin/login 200 in 76ms (next.js: 9ms, application-code: 67ms)
+✓ Finished filesystem cache database compaction in 36.7s
