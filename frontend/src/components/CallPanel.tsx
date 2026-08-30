@@ -79,6 +79,7 @@ export default function CallPanel({
   const [remoteLevel, setRemoteLevel] = useState(0);
   const [mediaFlowing, setMediaFlowing] = useState(false);
   const [iceState, setIceState] = useState<string>("new");
+  const pendingCandidatesRef = useRef<RTCIceCandidateInit[]>([]);
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -100,6 +101,18 @@ export default function CallPanel({
   function sendSignal(payload: unknown) {
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify(payload));
+    }
+  }
+
+  async function flushPendingCandidates(pc: RTCPeerConnection) {
+    const queued = pendingCandidatesRef.current;
+    pendingCandidatesRef.current = [];
+    for (const candidate of queued) {
+      try {
+        await pc.addIceCandidate(new RTCIceCandidate(candidate));
+      } catch {
+        // duplicate/expired candidate — safe to skip
+      }
     }
   }
 
@@ -194,16 +207,27 @@ export default function CallPanel({
             sendSignal({ type: "offer", sdp: offer });
           } else if (msg.type === "offer") {
             await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            await flushPendingCandidates(pc);
             const answer = await pc.createAnswer();
             await pc.setLocalDescription(answer);
             sendSignal({ type: "answer", sdp: answer });
           } else if (msg.type === "answer") {
             await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+            await flushPendingCandidates(pc);
           } else if (msg.type === "ice-candidate" && msg.candidate) {
-            try {
-              await pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
-            } catch {
-              // ignore late/duplicate candidates
+            // addIceCandidate throws while remoteDescription is still null, and the
+            // caller starts sending candidates the moment it sets its local offer —
+            // so they routinely arrive before the offer is processed. Queue them
+            // instead of dropping them, or ICE ends up with no remote candidates
+            // and fails outright on any link slower than loopback.
+            if (!pc.remoteDescription) {
+              pendingCandidatesRef.current.push(msg.candidate);
+            } else {
+              try {
+                await pc.addIceCandidate(new RTCIceCandidate(msg.candidate));
+              } catch {
+                // duplicate/expired candidate — safe to skip
+              }
             }
           } else if (msg.type === "caption") {
             setCaptions((prev) => [...prev.slice(-19), { id: crypto.randomUUID(), mine: false, text: msg.translated }]);
@@ -511,9 +535,9 @@ export default function CallPanel({
                     </div>
                     <p className={`text-[11px] ${mediaFlowing ? "text-white/30" : "text-brick"}`}>
                       {!mediaFlowing
-                        ? iceState === "failed" && !HAS_TURN
-                          ? "Media link failed — no TURN relay configured"
-                          : `No audio arriving yet — media link: ${iceState}`
+                        ? iceState === "failed"
+                          ? `Media link failed${HAS_TURN ? "" : " — if you're on different networks, a TURN relay is needed"}`
+                          : `Connecting audio — media link: ${iceState}`
                         : remoteSpeaking
                           ? "Receiving their audio"
                           : "Connected — waiting for them to speak"}
