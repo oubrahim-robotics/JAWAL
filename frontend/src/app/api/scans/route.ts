@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUserId } from "@/lib/session";
+import { checkQuota } from "@/lib/quota";
 
 export async function POST(request: Request) {
   const userId = await getCurrentUserId();
   if (!userId) {
     return NextResponse.json({ error: "You must be signed in to record a scan." }, { status: 401 });
+  }
+
+  const quota = await checkQuota(userId, "scan");
+  if (!quota.allowed) {
+    return NextResponse.json(
+      { error: quota.message, quotaExceeded: true, tier: quota.tier, used: quota.used, limit: quota.limit },
+      { status: 402 }
+    );
   }
 
   const body = await request.json().catch(() => null);
