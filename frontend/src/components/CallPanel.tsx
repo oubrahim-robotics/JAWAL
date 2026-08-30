@@ -20,19 +20,14 @@ const TURN_CREDENTIAL = process.env.NEXT_PUBLIC_TURN_CREDENTIAL;
 const ICE_SERVERS: RTCIceServer[] = [
   { urls: "stun:stun.l.google.com:19302" },
   { urls: "stun:stun1.l.google.com:19302" },
+  // No public-TURN fallback on purpose: the well-known free relays (openrelay.metered.ca)
+  // no longer resolve, and a dead entry just makes ICE fail slowly with a confusing error.
   ...(TURN_URL && TURN_USERNAME && TURN_CREDENTIAL
-    ? [{ urls: TURN_URL, username: TURN_USERNAME, credential: TURN_CREDENTIAL }]
-    : [
-        // Public best-effort relay. Fine for demos; run your own coturn for production.
-        { urls: "turn:openrelay.metered.ca:80", username: "openrelayproject", credential: "openrelayproject" },
-        { urls: "turn:openrelay.metered.ca:443", username: "openrelayproject", credential: "openrelayproject" },
-        {
-          urls: "turn:openrelay.metered.ca:443?transport=tcp",
-          username: "openrelayproject",
-          credential: "openrelayproject",
-        },
-      ]),
+    ? [{ urls: TURN_URL.split(",").map((u) => u.trim()), username: TURN_USERNAME, credential: TURN_CREDENTIAL }]
+    : []),
 ];
+
+export const HAS_TURN = Boolean(TURN_URL && TURN_USERNAME && TURN_CREDENTIAL);
 
 const SPEECH_LOCALE: Record<LanguageCode, string> = {
   darija: "ar-MA",
@@ -516,7 +511,9 @@ export default function CallPanel({
                     </div>
                     <p className={`text-[11px] ${mediaFlowing ? "text-white/30" : "text-brick"}`}>
                       {!mediaFlowing
-                        ? `No audio arriving yet — media link: ${iceState}`
+                        ? iceState === "failed" && !HAS_TURN
+                          ? "Media link failed — no TURN relay configured"
+                          : `No audio arriving yet — media link: ${iceState}`
                         : remoteSpeaking
                           ? "Receiving their audio"
                           : "Connected — waiting for them to speak"}

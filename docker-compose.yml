@@ -45,12 +45,39 @@ services:
       timeout: 5s
       retries: 5
 
+  # TURN relay for WebRTC calls. Without this, calls between peers behind symmetric
+  # NATs (mobile carriers, hotel/conference wifi) negotiate successfully but carry
+  # zero audio — ICE reports "failed". Uses host networking because TURN needs a
+  # large UDP port range that is impractical to publish individually.
+  coturn:
+    image: coturn/coturn:4.6
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - -n
+      - --listening-port=3478
+      - --tls-listening-port=5349
+      - --listening-ip=0.0.0.0
+      - --external-ip=${TURN_PUBLIC_IP}
+      - --realm=${TURN_REALM:-jawal.techermanos.org}
+      - --server-name=${TURN_REALM:-jawal.techermanos.org}
+      - --lt-cred-mech
+      - --user=${TURN_USERNAME}:${TURN_PASSWORD}
+      - --min-port=49160
+      - --max-port=49200
+      - --no-multicast-peers
+      - --no-cli
+      - --log-file=stdout
+
   frontend:
     build:
       context: ./frontend
       args:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+        NEXT_PUBLIC_TURN_URL: ${NEXT_PUBLIC_TURN_URL}
+        NEXT_PUBLIC_TURN_USERNAME: ${NEXT_PUBLIC_TURN_USERNAME}
+        NEXT_PUBLIC_TURN_CREDENTIAL: ${NEXT_PUBLIC_TURN_CREDENTIAL}
     restart: unless-stopped
     environment:
       DATABASE_URL: postgresql://jawal:${POSTGRES_PASSWORD}@db:5432/jawal?schema=public
@@ -60,6 +87,9 @@ services:
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       GROQ_API_KEY: ${GROQ_API_KEY}
       GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      NEXT_PUBLIC_TURN_URL: ${NEXT_PUBLIC_TURN_URL}
+      NEXT_PUBLIC_TURN_USERNAME: ${NEXT_PUBLIC_TURN_USERNAME}
+      NEXT_PUBLIC_TURN_CREDENTIAL: ${NEXT_PUBLIC_TURN_CREDENTIAL}
     volumes:
       - jawal_uploads:/app/public/uploads
     ports:
