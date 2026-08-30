@@ -2,12 +2,16 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Mic, Square, Volume2 } from "lucide-react";
+import { Mic, Play, Square, Volume2 } from "lucide-react";
 import { askLandmark, resolveAudioUrl } from "@/lib/api";
 import { ChatTurn, LanguageCode, ScanResult } from "@/lib/types";
 
+interface Turn extends ChatTurn {
+  audioUrl?: string;
+}
+
 export default function LandmarkChat({ result }: { result: ScanResult }) {
-  const [turns, setTurns] = useState<ChatTurn[]>([]);
+  const [turns, setTurns] = useState<Turn[]>([]);
   const [recording, setRecording] = useState(false);
   const [thinking, setThinking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -16,15 +20,37 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement>(null);
   const startedAtRef = useRef<number>(0);
+  const audioUnlockedRef = useRef(false);
 
   function pickMimeType(): string | undefined {
     const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
     return candidates.find((type) => MediaRecorder.isTypeSupported(type));
   }
 
+  // Mobile browsers only allow audio playback that originates from a user gesture.
+  // The answer arrives after an async fetch, long after the tap, so we "unlock" the
+  // element during the press — after this, later programmatic play() calls are allowed.
+  function unlockAudio() {
+    const audio = audioRef.current;
+    if (!audio || audioUnlockedRef.current) return;
+    audio.muted = true;
+    audio
+      .play()
+      .then(() => {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.muted = false;
+        audioUnlockedRef.current = true;
+      })
+      .catch(() => {
+        audio.muted = false;
+      });
+  }
+
   async function startRecording() {
     if (recording || thinking) return;
     setError(null);
+    unlockAudio();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
@@ -62,6 +88,15 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
     mediaRecorderRef.current = null;
   }
 
+  function play(url: string) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.src = url;
+    audio.play().catch(() => {
+      setError("Tap the ▶ button on the answer to hear it.");
+    });
+  }
+
   async function handleAsk() {
     setRecording(false);
     const heldMs = Date.now() - startedAtRef.current;
@@ -86,18 +121,15 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
           historicalContext: result.historical_context,
         },
         result.language as LanguageCode,
-        turns
+        turns.map(({ role, content }) => ({ role, content }))
       );
+      const answerAudio = resolveAudioUrl(response.audio_url) ?? response.audio_url;
       setTurns((prev) => [
         ...prev,
         { role: "user", content: response.question },
-        { role: "assistant", content: response.answer },
+        { role: "assistant", content: response.answer, audioUrl: answerAudio },
       ]);
-      const audio = audioRef.current;
-      if (audio) {
-        audio.src = resolveAudioUrl(response.audio_url) ?? response.audio_url;
-        audio.play().catch(() => {});
-      }
+      play(answerAudio);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't get an answer, try again.");
     } finally {
@@ -123,9 +155,18 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
               className={`text-sm ${turn.role === "user" ? "self-end text-right" : "self-start text-left"}`}
             >
               <p className="text-[10px] uppercase tracking-wide text-muted">{turn.role === "user" ? "You asked" : result.persona}</p>
-              <p className={`mt-0.5 max-w-[90%] border px-3.5 py-2 ${turn.role === "user" ? "border-cobalt bg-cobalt/5" : "border-saffron bg-saffron/5"}`}>
-                {turn.content}
-              </p>
+              <div className={`mt-0.5 flex max-w-[90%] items-start gap-2 border px-3.5 py-2 ${turn.role === "user" ? "border-cobalt bg-cobalt/5" : "border-saffron bg-saffron/5"}`}>
+                {turn.audioUrl && (
+                  <button
+                    onClick={() => play(turn.audioUrl!)}
+                    aria-label="Play answer"
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-saffron text-white hover:bg-saffron-light"
+                  >
+                    <Play size={11} fill="currentColor" />
+                  </button>
+                )}
+                <span className="flex-1">{turn.content}</span>
+              </div>
             </motion.div>
           ))}
         </div>

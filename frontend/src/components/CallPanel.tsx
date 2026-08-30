@@ -313,7 +313,7 @@ export default function CallPanel({
         <motion.div
           initial={{ y: 24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className="flex h-[92vh] w-full max-w-lg flex-col overflow-hidden bg-surface shadow-2xl sm:h-[80vh] sm:rounded-lg"
+          className="flex h-[100svh] w-full max-w-lg flex-col overflow-hidden bg-surface pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] shadow-2xl sm:h-[80svh] sm:rounded-lg sm:pb-0 sm:pt-0"
         >
           <div className="flex items-center justify-between border-b border-border px-5 py-4">
             <div>
