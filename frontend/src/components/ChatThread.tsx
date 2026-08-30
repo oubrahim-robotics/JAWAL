@@ -53,7 +53,9 @@ export default function ChatThread({
   const [otherPartyOnline, setOtherPartyOnline] = useState(false);
   const [callOpen, setCallOpen] = useState(false);
   const [incomingCall, setIncomingCall] = useState(false);
+  const [declined, setDeclined] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const ringToneRef = useRef<{ ctx: AudioContext; interval: ReturnType<typeof setInterval> } | null>(null);
 
   const fetchThread = kind === "guide" ? fetchMessages : kind === "stay" ? fetchStayMessages : fetchServiceMessages;
   const sendThreadMessage = kind === "guide" ? sendMessage : kind === "stay" ? sendStayMessage : sendServiceMessage;
@@ -94,7 +96,8 @@ export default function ChatThread({
       try {
         const res = await fetch(`${API_BASE}/api/call/${conversationId}/status`);
         const data = await res.json();
-        if (!cancelled) setIncomingCall(!callOpen && data.participants === 1);
+        const ringing = !callOpen && !declined && data.participants === 1;
+        if (!cancelled) setIncomingCall(ringing);
       } catch {
         // ignore transient failures
       }
@@ -106,7 +109,64 @@ export default function ChatThread({
       cancelled = true;
       clearInterval(interval);
     };
-  }, [kind, conversationId, callOpen]);
+  }, [kind, conversationId, callOpen, declined]);
+
+  useEffect(() => {
+    if (!incomingCall) {
+      setDeclined(false);
+    }
+  }, [incomingCall]);
+
+  // A short two-tone ringtone, synthesized on the fly — no audio asset needed.
+  useEffect(() => {
+    if (!incomingCall) {
+      if (ringToneRef.current) {
+        clearInterval(ringToneRef.current.interval);
+        ringToneRef.current.ctx.close().catch(() => {});
+        ringToneRef.current = null;
+      }
+      return;
+    }
+
+    const ctx = new AudioContext();
+    function ring() {
+      const now = ctx.currentTime;
+      [0, 0.28].forEach((offset) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = 880;
+        osc.type = "sine";
+        gain.gain.setValueAtTime(0, now + offset);
+        gain.gain.linearRampToValueAtTime(0.15, now + offset + 0.02);
+        gain.gain.linearRampToValueAtTime(0, now + offset + 0.22);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.25);
+      });
+    }
+    ring();
+    const interval = setInterval(ring, 1800);
+    ringToneRef.current = { ctx, interval };
+
+    return () => {
+      clearInterval(interval);
+      ctx.close().catch(() => {});
+      ringToneRef.current = null;
+    };
+  }, [incomingCall]);
+
+  async function declineCall() {
+    setDeclined(true);
+    try {
+      const ws = new WebSocket(`${API_BASE.replace(/^http/, "ws")}/api/call/ws/${conversationId}`);
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ type: "hangup" }));
+        setTimeout(() => ws.close(), 200);
+      };
+    } catch {
+      // best-effort — the caller will simply time out waiting
+    }
+  }
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -139,16 +199,6 @@ export default function ChatThread({
           </button>
         )}
       </header>
-
-      {incomingCall && (
-        <button
-          onClick={() => setCallOpen(true)}
-          className="flex items-center justify-center gap-2 border-b border-border bg-saffron/10 px-4 py-2.5 text-sm font-medium text-saffron hover:bg-saffron/15 transition-colors"
-        >
-          <PhoneIncoming size={15} />
-          {otherPartyName} is calling — tap to join
-        </button>
-      )}
 
       <div className="flex min-h-[55vh] max-h-[65vh] flex-1 flex-col gap-3 overflow-y-auto bg-[linear-gradient(rgba(250,247,240,.92),rgba(250,247,240,.92)),url('/texture-paper.jpg')] p-4 md:p-7">
         {messages === null ? (
@@ -190,6 +240,48 @@ export default function ChatThread({
         </button>
       </form>
       </div>
+
+      <AnimatePresence>
+        {incomingCall && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[260] flex flex-col items-center justify-center gap-8 bg-black/85 text-white"
+          >
+            <motion.span
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+              className="flex h-24 w-24 items-center justify-center rounded-full bg-saffron/20 text-saffron"
+            >
+              <PhoneIncoming size={36} />
+            </motion.span>
+            <div className="text-center">
+              <p className="text-sm text-white/60">Incoming call</p>
+              <p className="mt-1 font-display text-3xl">{otherPartyName}</p>
+            </div>
+            <div className="flex items-center gap-6">
+              <button
+                onClick={declineCall}
+                aria-label="Decline call"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-brick text-white hover:bg-brick/90"
+              >
+                <PhoneOff size={24} />
+              </button>
+              <button
+                onClick={() => {
+                  setIncomingCall(false);
+                  setCallOpen(true);
+                }}
+                aria-label="Accept call"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500 text-white hover:bg-emerald-600"
+              >
+                <Phone size={24} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {callOpen && (
         <CallPanel

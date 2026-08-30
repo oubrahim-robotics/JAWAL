@@ -79,6 +79,31 @@ export default function CallPanel({
     }
   }
 
+  // Ringback tone while waiting for the other side to pick up — synthesized, no asset needed.
+  useEffect(() => {
+    if (state !== "waiting") return;
+    const ctx = new AudioContext();
+    function ringback() {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 425;
+      osc.type = "sine";
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+      gain.gain.linearRampToValueAtTime(0, now + 0.9);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 1);
+    }
+    ringback();
+    const interval = setInterval(ringback, 2000);
+    return () => {
+      clearInterval(interval);
+      ctx.close().catch(() => {});
+    };
+  }, [state]);
+
   useEffect(() => {
     let cancelled = false;
     callActiveRef.current = true;
