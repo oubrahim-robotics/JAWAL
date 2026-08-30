@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Phone, PhoneIncoming, Send } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, Phone, PhoneIncoming, PhoneOff, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { fetchMessages, sendMessage } from "@/lib/guideApi";
 import { fetchServiceMessages, sendServiceMessage } from "@/lib/providerApi";
@@ -12,7 +13,7 @@ import type { Locale } from "@/i18n/config";
 import type { LanguageCode } from "@/lib/types";
 
 const POLL_INTERVAL_MS = 3000;
-const CALL_STATUS_POLL_MS = 4000;
+const CALL_STATUS_POLL_MS = 1500;
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 const LOCALE_TO_LANGUAGE: Record<Locale, LanguageCode> = {
