@@ -59,6 +59,7 @@ export default function CallPanel({
   const [needsAudioTap, setNeedsAudioTap] = useState(false);
   const [remoteSpeaking, setRemoteSpeaking] = useState(false);
   const [remoteLevel, setRemoteLevel] = useState(0);
+  const [mediaFlowing, setMediaFlowing] = useState(false);
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -216,36 +217,45 @@ export default function CallPanel({
       .catch(() => setNeedsAudioTap(true));
   }, [remoteStream]);
 
-  // Small "they're talking" indicator so it's obvious the live voice is flowing,
-  // independent of the subtitles.
+  // Incoming-audio meter + link diagnostics, read from getStats() rather than Web Audio:
+  // an AudioContext constructed outside a user gesture starts suspended, so an analyser
+  // here reports silence forever even while audio is genuinely arriving.
   useEffect(() => {
-    if (!remoteStream) return;
-    let raf = 0;
-    let ctx: AudioContext | null = null;
-    try {
-      ctx = new AudioContext();
-      const source = ctx.createMediaStreamSource(remoteStream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      source.connect(analyser);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      const tick = () => {
-        analyser.getByteTimeDomainData(data);
-        let peak = 0;
-        for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
-        setRemoteSpeaking(peak > 6);
-        setRemoteLevel(Math.min(1, peak / 40));
-        raf = requestAnimationFrame(tick);
-      };
-      tick();
-    } catch {
-      // level metering is a nicety; never break the call over it
-    }
+    if (state !== "connected") return;
+    let cancelled = false;
+    let lastPackets = 0;
+
+    const interval = setInterval(async () => {
+      const pc = pcRef.current;
+      if (!pc || cancelled) return;
+      try {
+        const report = await pc.getStats();
+        let level: number | undefined;
+        let packets = 0;
+        report.forEach((r) => {
+          if (r.type === "inbound-rtp" && r.kind === "audio") {
+            level = r.audioLevel;
+            packets = r.packetsReceived ?? 0;
+          }
+        });
+        if (cancelled) return;
+        const receiving = packets > lastPackets;
+        lastPackets = packets;
+        setMediaFlowing(packets > 0);
+        // audioLevel is 0..1 already; scale so normal speech fills the bar.
+        const normalized = Math.min(1, (level ?? 0) * 6);
+        setRemoteLevel(normalized);
+        setRemoteSpeaking(receiving && (level ?? 0) > 0.005);
+      } catch {
+        // stats are best-effort
+      }
+    }, 200);
+
     return () => {
-      cancelAnimationFrame(raf);
-      ctx?.close().catch(() => {});
+      cancelled = true;
+      clearInterval(interval);
     };
-  }, [remoteStream]);
+  }, [state]);
 
   function enableSound() {
     const audio = remoteAudioRef.current;
@@ -466,8 +476,12 @@ export default function CallPanel({
                         transition={{ duration: 0.1 }}
                       />
                     </div>
-                    <p className="text-[11px] text-white/30">
-                      {remoteSpeaking ? "Receiving their audio" : "Incoming audio level"}
+                    <p className={`text-[11px] ${mediaFlowing ? "text-white/30" : "text-brick"}`}>
+                      {!mediaFlowing
+                        ? "No audio arriving — the media link didn't establish"
+                        : remoteSpeaking
+                          ? "Receiving their audio"
+                          : "Connected — waiting for them to speak"}
                     </p>
                   </>
                 )}
