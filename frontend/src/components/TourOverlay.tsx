@@ -154,7 +154,7 @@ export default function TourOverlay() {
                 onClick={tour.next}
                 className="flex items-center gap-1.5 bg-cobalt px-5 py-2.5 text-sm font-medium text-white hover:bg-cobalt-light transition-colors"
               >
-                {tour.isLast ? "Explore now" : tour.isFirst ? "Start tour" : "Next"}
+                {tour.isLast ? "Explore now" : tour.isFirst && tour.step.id === "welcome" ? "Start tour" : "Next"}
                 {!tour.isLast && <ArrowRight size={14} />}
               </button>
             </div>
