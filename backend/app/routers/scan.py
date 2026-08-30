@@ -71,7 +71,12 @@ async def scan_chat(
         raise HTTPException(status_code=400, detail="Recording too short — hold the button and ask your question.")
 
     try:
-        question = await translator.transcribe(audio_bytes, audio.filename or "question.webm")
+        question = await translator.transcribe(
+            audio_bytes,
+            audio.filename or "question.webm",
+            language_code=language,
+            context=f"A visitor is asking about {landmark_name}, {era_or_style}.",
+        )
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Transcription failed: {exc}") from exc
 

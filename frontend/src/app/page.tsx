@@ -8,6 +8,7 @@ import HeroBackgroundVideo from "@/components/HeroBackgroundVideo";
 import HeroEntrance from "@/components/HeroEntrance";
 import HowItWorks from "@/components/HowItWorks";
 import PassportPanel from "@/components/PassportPanel";
+import PlansSection from "@/components/PlansSection";
 import Reveal from "@/components/Reveal";
 import ScrollCue from "@/components/ScrollCue";
 import SocialLinks from "@/components/SocialLinks";
@@ -96,6 +97,13 @@ export default async function LandingPage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* PLANS */}
+      <section className="border-t border-border">
+        <Reveal>
+          <PlansSection currentTier={user?.plan} />
+        </Reveal>
       </section>
 
       {/* CLOSING BAND: inverted for contrast */}

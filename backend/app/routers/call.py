@@ -1,6 +1,7 @@
 import json
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel
 
 router = APIRouter(prefix="/api/call", tags=["call"])
 
@@ -42,6 +43,20 @@ async def call_signaling(websocket: WebSocket, room_id: str):
                 pass
         if not room:
             _rooms.pop(room_id, None)
+
+
+class ActiveRoomsRequest(BaseModel):
+    room_ids: list[str]
+
+
+@router.post("/active")
+def active_rooms(payload: ActiveRoomsRequest):
+    """Bulk presence check so a user can be notified of an incoming call from anywhere
+    in the app, not only while sitting inside that one conversation thread.
+
+    A room with exactly one participant is someone waiting for an answer."""
+    ringing = [rid for rid in payload.room_ids if len(_rooms.get(rid, [])) == 1]
+    return {"ringing": ringing}
 
 
 @router.get("/{room_id}/status")

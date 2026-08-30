@@ -73,7 +73,8 @@ export async function askLandmark(
   history: ChatTurn[]
 ): Promise<ScanChatResult> {
   const form = new FormData();
-  form.append("audio", audio, "question.webm");
+  const ext = audio.type.includes("mp4") ? "mp4" : "webm";
+  form.append("audio", audio, `question.${ext}`);
   form.append("landmark_name", context.landmarkName);
   form.append("persona", context.persona);
   form.append("era_or_style", context.eraOrStyle);

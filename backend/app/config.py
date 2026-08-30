@@ -21,6 +21,20 @@ LANGUAGE_VOICE_MAP = {
     "zh": "zh-CN-XiaoxiaoNeural",
 }
 
+# ISO-639-1 codes Whisper accepts. Passing this instead of letting Whisper auto-detect
+# is the single biggest accuracy win on short clips — auto-detect frequently guesses
+# wrong on a few seconds of speech, especially for Darija.
+WHISPER_LANGUAGE_MAP = {
+    "darija": "ar",
+    "msa": "ar",
+    "en": "en",
+    "fr": "fr",
+    "es": "es",
+    "de": "de",
+    "it": "it",
+    "zh": "zh",
+}
+
 LANGUAGE_LABELS = {
     "darija": "Moroccan Darija",
     "msa": "Modern Standard Arabic",

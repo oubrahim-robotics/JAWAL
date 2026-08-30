@@ -15,13 +15,31 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const startedAtRef = useRef<number>(0);
+
+  function pickMimeType(): string | undefined {
+    const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+    return candidates.find((type) => MediaRecorder.isTypeSupported(type));
+  }
 
   async function startRecording() {
     if (recording || thinking) return;
     setError(null);
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const recorder = new MediaRecorder(stream);
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+          channelCount: 1,
+          sampleRate: 48000,
+        },
+      });
+      const mimeType = pickMimeType();
+      const recorder = new MediaRecorder(stream, {
+        ...(mimeType ? { mimeType } : {}),
+        audioBitsPerSecond: 128000,
+      });
       chunksRef.current = [];
       recorder.ondataavailable = (e) => {
         if (e.data.size > 0) chunksRef.current.push(e.data);
@@ -31,6 +49,7 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
         void handleAsk();
       };
       mediaRecorderRef.current = recorder;
+      startedAtRef.current = Date.now();
       recorder.start();
       setRecording(true);
     } catch {
@@ -45,9 +64,16 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
 
   async function handleAsk() {
     setRecording(false);
-    const blob = new Blob(chunksRef.current, { type: "audio/webm" });
+    const heldMs = Date.now() - startedAtRef.current;
+    const blob = new Blob(chunksRef.current, { type: chunksRef.current[0]?.type || "audio/webm" });
     chunksRef.current = [];
-    if (blob.size < 500) return;
+
+    // Anything under ~0.7s is almost always an accidental tap, and sending it to Whisper
+    // is what produces nonsense transcripts.
+    if (heldMs < 700 || blob.size < 2000) {
+      setError("Hold the button while you speak, then release.");
+      return;
+    }
 
     setThinking(true);
     try {

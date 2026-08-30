@@ -11,6 +11,7 @@ import TourProvider from "@/components/TourProvider";
 import TourOverlay from "@/components/TourOverlay";
 import TourLauncher from "@/components/TourLauncher";
 import TourHint from "@/components/TourHint";
+import IncomingCallWatcher from "@/components/IncomingCallWatcher";
 import { LOCALE_META } from "@/i18n/config";
 import { getServerLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/session";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <TourOverlay />
               <TourHint />
               <TourLauncher />
+              <IncomingCallWatcher />
             </TourProvider>
           </AuthProvider>
         </LocaleProvider>

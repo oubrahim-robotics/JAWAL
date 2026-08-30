@@ -2,12 +2,15 @@ import { cookies } from "next/headers";
 import { prisma } from "./prisma";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "./auth";
 
+import type { PlanTier } from "./plans";
+
 export interface CurrentUser {
   id: string;
   email: string;
   displayName: string;
   xp: number;
   badges: string[];
+  plan: PlanTier;
 }
 
 export async function getCurrentUserId(): Promise<string | null> {
@@ -36,5 +39,6 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     displayName: user.displayName,
     xp: user.scans.reduce((sum, s) => sum + s.xpAwarded, 0),
     badges: user.badges.map((b) => b.name),
+    plan: user.plan as PlanTier,
   };
 }

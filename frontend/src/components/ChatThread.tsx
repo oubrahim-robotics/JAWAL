@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Phone, PhoneIncoming, PhoneOff, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -46,6 +47,7 @@ export default function ChatThread({
   backHref: string;
 }) {
   const { dict: t, locale } = useLocale();
+  const searchParams = useSearchParams();
   const [messages, setMessages] = useState<ThreadMessage[] | null>(null);
   const [viewerType, setViewerType] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -116,6 +118,15 @@ export default function ChatThread({
       setDeclined(false);
     }
   }, [incomingCall]);
+
+  // Arriving here from the global incoming-call overlay ("?call=1") means the call
+  // was already accepted — open the call panel straight away.
+  useEffect(() => {
+    if (searchParams.get("call")) {
+      setCallOpen(true);
+      setIncomingCall(false);
+    }
+  }, [searchParams]);
 
   // A short two-tone ringtone, synthesized on the fly — no audio asset needed.
   useEffect(() => {
