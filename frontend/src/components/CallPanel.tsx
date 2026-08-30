@@ -80,6 +80,9 @@ export default function CallPanel({
   const [mediaFlowing, setMediaFlowing] = useState(false);
   const [iceState, setIceState] = useState<string>("new");
   const pendingCandidatesRef = useRef<RTCIceCandidateInit[]>([]);
+  const [localCandTypes, setLocalCandTypes] = useState<Record<string, number>>({});
+  const [remoteCandTypes, setRemoteCandTypes] = useState<Record<string, number>>({});
+  const [candError, setCandError] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
@@ -171,7 +174,16 @@ export default function CallPanel({
         };
 
         pc.onicecandidate = (event) => {
-          if (event.candidate) sendSignal({ type: "ice-candidate", candidate: event.candidate });
+          if (event.candidate) {
+            const type = event.candidate.type ?? "unknown";
+            setLocalCandTypes((prev) => ({ ...prev, [type]: (prev[type] ?? 0) + 1 }));
+            sendSignal({ type: "ice-candidate", candidate: event.candidate });
+          }
+        };
+
+        pc.onicecandidateerror = (event) => {
+          const e = event as RTCPeerConnectionIceErrorEvent;
+          setCandError(`${e.errorCode}: ${e.errorText}`);
         };
 
         pc.oniceconnectionstatechange = () => {
@@ -220,6 +232,8 @@ export default function CallPanel({
             // so they routinely arrive before the offer is processed. Queue them
             // instead of dropping them, or ICE ends up with no remote candidates
             // and fails outright on any link slower than loopback.
+            const rtype = (msg.candidate.candidate?.match(/ typ (\w+)/) ?? [])[1] ?? "unknown";
+            setRemoteCandTypes((prev) => ({ ...prev, [rtype]: (prev[rtype] ?? 0) + 1 }));
             if (!pc.remoteDescription) {
               pendingCandidatesRef.current.push(msg.candidate);
             } else {
@@ -536,12 +550,34 @@ export default function CallPanel({
                     <p className={`text-[11px] ${mediaFlowing ? "text-white/30" : "text-brick"}`}>
                       {!mediaFlowing
                         ? iceState === "failed"
-                          ? `Media link failed${HAS_TURN ? "" : " — if you're on different networks, a TURN relay is needed"}`
+                          ? "Media link failed"
                           : `Connecting audio — media link: ${iceState}`
                         : remoteSpeaking
                           ? "Receiving their audio"
                           : "Connected — waiting for them to speak"}
                     </p>
+
+                    {/* Shown on screen (not just devtools) so a phone can be diagnosed too.
+                        "mine" vs "theirs" tells you which side failed to produce a usable
+                        path, which is what distinguishes a NAT problem from a config one. */}
+                    {!mediaFlowing && (
+                      <div className="mt-2 space-y-0.5 text-[10px] text-white/40">
+                        <p>
+                          my candidates:{" "}
+                          {Object.keys(localCandTypes).length
+                            ? Object.entries(localCandTypes).map(([k, v]) => `${k}×${v}`).join("  ")
+                            : "none yet"}
+                        </p>
+                        <p>
+                          their candidates:{" "}
+                          {Object.keys(remoteCandTypes).length
+                            ? Object.entries(remoteCandTypes).map(([k, v]) => `${k}×${v}`).join("  ")
+                            : "none yet"}
+                        </p>
+                        <p>turn configured: {HAS_TURN ? "yes" : "no"}</p>
+                        {candError && <p className="text-brick/80">ice error {candError}</p>}
+                      </div>
+                    )}
                   </>
                 )}
               </div>

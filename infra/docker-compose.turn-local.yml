@@ -1,0 +1,51 @@
+# Local TURN relay for testing calls between two devices (laptop <-> phone) on your
+# own network, or across networks during development.
+#
+# The well-known free public relays (openrelay.metered.ca) no longer resolve, so
+# there is no usable zero-setup option — running one locally is the reliable path.
+#
+# Usage:
+#   1. Find your machine's LAN IP (the one your phone can reach):
+#        Windows:  ipconfig      -> IPv4 Address, e.g. 192.168.1.42
+#        macOS:    ipconfig getifaddr en0
+#        Linux:    hostname -I | awk '{print $1}'
+#
+#   2. Start it (replace with your IP):
+#        TURN_LAN_IP=192.168.1.42 docker compose -f infra/docker-compose.turn-local.yml up -d
+#
+#   3. Put these in frontend/.env.local, then restart `npm run dev`
+#      (NEXT_PUBLIC_* is read at build/dev-start time, so a restart is required):
+#        NEXT_PUBLIC_TURN_URL=turn:192.168.1.42:3478?transport=udp,turn:192.168.1.42:3478?transport=tcp
+#        NEXT_PUBLIC_TURN_USERNAME=jawal
+#        NEXT_PUBLIC_TURN_CREDENTIAL=jawaldev
+#
+#   4. Allow the ports through your firewall. On Windows this is usually the step
+#      that silently blocks everything — Docker Desktop normally prompts, but if it
+#      did not, add inbound rules for TCP/UDP 3478 and UDP 49160-49200.
+#
+# Stop with:
+#   docker compose -f infra/docker-compose.turn-local.yml down
+
+services:
+  coturn:
+    image: coturn/coturn:4.6
+    container_name: jawal-turn-local
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - -n
+      - --listening-port=3478
+      - --listening-ip=0.0.0.0
+      - --external-ip=${TURN_LAN_IP}
+      - --realm=jawal.local
+      - --server-name=jawal.local
+      - --lt-cred-mech
+      - --user=jawal:jawaldev
+      - --min-port=49160
+      - --max-port=49200
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      - --no-cli
+      - --log-file=stdout
+      - --verbose
