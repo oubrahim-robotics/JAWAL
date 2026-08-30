@@ -89,6 +89,20 @@ export async function askLandmark(
   return res.json();
 }
 
+export async function translateText(text: string, toLanguage: LanguageCode): Promise<string> {
+  const res = await fetch(`${API_BASE}/api/translate/text`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, to_language: toLanguage }),
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    throw new Error(`Translation failed (${res.status}): ${detail}`);
+  }
+  const data = await res.json();
+  return data.translated_text;
+}
+
 export async function translateSpeech(audio: Blob, toLanguage: LanguageCode): Promise<TranslateResult> {
   const form = new FormData();
   form.append("audio", audio, "speech.webm");

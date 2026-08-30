@@ -3,27 +3,31 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mic, MicOff, Phone, PhoneOff, Send } from "lucide-react";
-import { resolveAudioUrl, translateSpeech } from "@/lib/api";
+import { Mic, MicOff, Phone, PhoneOff, Subtitles } from "lucide-react";
+import { translateText } from "@/lib/api";
 import { LANGUAGES, LanguageCode } from "@/lib/types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 const WS_BASE = API_BASE.replace(/^http/, "ws");
 const ICE_SERVERS = [{ urls: "stun:stun.l.google.com:19302" }];
 
+const SPEECH_LOCALE: Record<LanguageCode, string> = {
+  darija: "ar-MA",
+  msa: "ar-SA",
+  en: "en-US",
+  fr: "fr-FR",
+  es: "es-ES",
+  de: "de-DE",
+  it: "it-IT",
+  zh: "zh-CN",
+};
+
 type CallState = "idle" | "connecting" | "waiting" | "connected" | "ended" | "error";
 
 interface Caption {
   id: string;
   mine: boolean;
-  originalText: string;
-  translatedText: string;
-  translatedLanguageLabel: string;
-  audioUrl?: string;
-}
-
-function labelFor(code: LanguageCode): string {
-  return LANGUAGES.find((l) => l.code === code)?.label ?? code;
+  text: string;
 }
 
 function flagFor(code: LanguageCode): string {
@@ -49,17 +53,15 @@ export default function CallPanel({
   const [myLanguage, setMyLanguage] = useState<LanguageCode>(defaultMyLanguage);
   const [theirLanguage, setTheirLanguage] = useState<LanguageCode>(defaultTheirLanguage);
   const [captions, setCaptions] = useState<Caption[]>([]);
-  const [recording, setRecording] = useState(false);
-  const [translating, setTranslating] = useState(false);
+  const [captionsSupported, setCaptionsSupported] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const pcRef = useRef<RTCPeerConnection | null>(null);
   const localStreamRef = useRef<MediaStream | null>(null);
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
   const remoteAudioRef = useRef<HTMLAudioElement>(null);
-  const translateAudioRef = useRef<HTMLAudioElement>(null);
+  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const callActiveRef = useRef(true);
   const myLanguageRef = useRef(myLanguage);
   const theirLanguageRef = useRef(theirLanguage);
 
@@ -71,8 +73,15 @@ export default function CallPanel({
     theirLanguageRef.current = theirLanguage;
   }, [theirLanguage]);
 
+  function sendSignal(payload: unknown) {
+    if (wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.send(JSON.stringify(payload));
+    }
+  }
+
   useEffect(() => {
     let cancelled = false;
+    callActiveRef.current = true;
 
     async function start() {
       try {
@@ -96,9 +105,7 @@ export default function CallPanel({
         };
 
         pc.onicecandidate = (event) => {
-          if (event.candidate) {
-            sendSignal({ type: "ice-candidate", candidate: event.candidate });
-          }
+          if (event.candidate) sendSignal({ type: "ice-candidate", candidate: event.candidate });
         };
 
         pc.onconnectionstatechange = () => {
@@ -109,7 +116,6 @@ export default function CallPanel({
 
         const ws = new WebSocket(`${WS_BASE}/api/call/ws/${roomId}`);
         wsRef.current = ws;
-
         ws.onopen = () => setState("waiting");
 
         ws.onmessage = async (event) => {
@@ -132,22 +138,8 @@ export default function CallPanel({
             } catch {
               // ignore late/duplicate candidates
             }
-          } else if (msg.type === "translation") {
-            setCaptions((prev) => [
-              ...prev,
-              {
-                id: crypto.randomUUID(),
-                mine: false,
-                originalText: msg.originalText,
-                translatedText: msg.translatedText,
-                translatedLanguageLabel: labelFor(myLanguageRef.current),
-                audioUrl: msg.audioUrl,
-              },
-            ]);
-            if (translateAudioRef.current && msg.audioUrl) {
-              translateAudioRef.current.src = resolveAudioUrl(msg.audioUrl) ?? msg.audioUrl;
-              translateAudioRef.current.play().catch(() => {});
-            }
+          } else if (msg.type === "caption") {
+            setCaptions((prev) => [...prev.slice(-19), { id: crypto.randomUUID(), mine: false, text: msg.translated }]);
           } else if (msg.type === "room-full") {
             setError("This call already has two people in it.");
             setState("error");
@@ -163,22 +155,89 @@ export default function CallPanel({
       }
     }
 
-    function sendSignal(payload: unknown) {
-      if (wsRef.current?.readyState === WebSocket.OPEN) {
-        wsRef.current.send(JSON.stringify(payload));
-      }
-    }
-
     start();
 
     return () => {
       cancelled = true;
+      callActiveRef.current = false;
+      recognitionRef.current?.stop();
       wsRef.current?.close();
       pcRef.current?.close();
       localStreamRef.current?.getTracks().forEach((t) => t.stop());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [roomId]);
+
+  // Live, automatic captions: as soon as the call connects, continuously listen to my
+  // own mic via the browser's speech recognition, translate each finished sentence,
+  // and push it to the other side as a subtitle — no button, no audio round-trip.
+  useEffect(() => {
+    if (state !== "connected") return;
+
+    const SpeechRecognitionCtor: { new (): SpeechRecognition } | undefined =
+      window.SpeechRecognition ?? window.webkitSpeechRecognition;
+    if (!SpeechRecognitionCtor) {
+      setCaptionsSupported(false);
+      return;
+    }
+
+    const recognition = new SpeechRecognitionCtor();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.lang = SPEECH_LOCALE[myLanguageRef.current];
+    recognitionRef.current = recognition;
+
+    recognition.onresult = (event: SpeechRecognitionEvent) => {
+      const result = event.results[event.results.length - 1];
+      const text = result[0]?.transcript?.trim();
+      if (!text) return;
+      void (async () => {
+        try {
+          const translated = await translateText(text, theirLanguageRef.current);
+          sendSignal({ type: "caption", original: text, translated });
+        } catch {
+          // a dropped caption isn't worth surfacing as an error mid-call
+        }
+      })();
+    };
+
+    recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        setCaptionsSupported(false);
+      }
+    };
+
+    recognition.onend = () => {
+      if (callActiveRef.current) {
+        try {
+          recognition.start();
+        } catch {
+          // already running
+        }
+      }
+    };
+
+    try {
+      recognition.start();
+    } catch {
+      setCaptionsSupported(false);
+    }
+
+    return () => {
+      recognitionRef.current = null;
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      recognition.stop();
+    };
+  }, [state]);
+
+  // Re-apply the recognition language live if the user changes their "You speak" pick mid-call.
+  useEffect(() => {
+    if (recognitionRef.current) {
+      recognitionRef.current.lang = SPEECH_LOCALE[myLanguage];
+    }
+  }, [myLanguage]);
 
   function toggleMute() {
     const stream = localStreamRef.current;
@@ -189,6 +248,8 @@ export default function CallPanel({
   }
 
   function hangUp() {
+    callActiveRef.current = false;
+    recognitionRef.current?.stop();
     if (wsRef.current?.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ type: "hangup" }));
     }
@@ -197,66 +258,6 @@ export default function CallPanel({
     localStreamRef.current?.getTracks().forEach((t) => t.stop());
     setState("ended");
     onClose();
-  }
-
-  async function startTranslateRecording() {
-    const stream = localStreamRef.current;
-    if (!stream || recording || translating) return;
-    setError(null);
-    try {
-      const recorder = new MediaRecorder(stream);
-      chunksRef.current = [];
-      recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) chunksRef.current.push(e.data);
-      };
-      recorder.onstop = () => void finishTranslateRecording();
-      recorderRef.current = recorder;
-      recorder.start();
-      setRecording(true);
-    } catch {
-      setError("Couldn't start recording.");
-    }
-  }
-
-  function stopTranslateRecording() {
-    recorderRef.current?.stop();
-    recorderRef.current = null;
-  }
-
-  async function finishTranslateRecording() {
-    setRecording(false);
-    const blob = new Blob(chunksRef.current, { type: "audio/webm" });
-    chunksRef.current = [];
-    if (blob.size < 500) return;
-
-    setTranslating(true);
-    try {
-      const result = await translateSpeech(blob, theirLanguageRef.current);
-      setCaptions((prev) => [
-        ...prev,
-        {
-          id: crypto.randomUUID(),
-          mine: true,
-          originalText: result.transcript,
-          translatedText: result.translated_text,
-          translatedLanguageLabel: labelFor(result.to_language),
-        },
-      ]);
-      if (wsRef.current?.readyState === WebSocket.OPEN) {
-        wsRef.current.send(
-          JSON.stringify({
-            type: "translation",
-            originalText: result.transcript,
-            translatedText: result.translated_text,
-            audioUrl: result.audio_url,
-          })
-        );
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Translation failed.");
-    } finally {
-      setTranslating(false);
-    }
   }
 
   if (!mounted) return null;
@@ -272,6 +273,8 @@ export default function CallPanel({
             ? "Call ended"
             : "Call failed";
 
+  const latestCaption = captions[captions.length - 1];
+
   return createPortal(
     <AnimatePresence>
       <motion.div
@@ -281,7 +284,6 @@ export default function CallPanel({
         className="fixed inset-0 z-[250] flex items-end justify-center bg-black/70 sm:items-center"
       >
         <audio ref={remoteAudioRef} autoPlay />
-        <audio ref={translateAudioRef} />
 
         <motion.div
           initial={{ y: 24, opacity: 0 }}
@@ -319,26 +321,36 @@ export default function CallPanel({
             </label>
           </div>
 
-          <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-            {captions.length === 0 && (
-              <p className="mt-8 text-center text-sm text-muted">
-                Hold the translate button below when you say something the other person won&apos;t understand.
+          <div className="flex flex-1 flex-col justify-end gap-3 overflow-y-auto bg-[#141210] p-5">
+            {!captionsSupported && (
+              <p className="text-center text-xs text-white/50">Live captions need Chrome or Edge on this device.</p>
+            )}
+            {captions.length === 0 && captionsSupported && (
+              <p className="flex flex-1 items-center justify-center text-center text-sm text-white/40">
+                Live subtitles of {otherPartyName}&apos;s side will appear here automatically once they speak.
               </p>
             )}
-            {captions.map((c) => (
-              <div key={c.id} className={`flex flex-col gap-1 ${c.mine ? "items-end text-right" : "items-start text-left"}`}>
-                <p className="text-[10px] uppercase tracking-wide text-muted">{c.originalText}</p>
-                <div className={`max-w-[85%] border px-3.5 py-2 text-sm ${c.mine ? "border-cobalt bg-cobalt/5" : "border-saffron bg-saffron/5"}`}>
-                  <span className="mr-1 text-[10px] uppercase tracking-wide text-muted">→ {c.translatedLanguageLabel}</span>
-                  {c.translatedText}
-                </div>
-              </div>
+            {captions.slice(0, -1).map((c) => (
+              <p key={c.id} className="text-right text-sm text-white/35">
+                {c.text}
+              </p>
             ))}
+            {latestCaption && (
+              <motion.p
+                key={latestCaption.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-start gap-2 text-right text-xl font-medium leading-snug text-white"
+              >
+                <Subtitles size={18} className="mt-1 shrink-0 text-saffron" />
+                <span className="flex-1">{latestCaption.text}</span>
+              </motion.p>
+            )}
           </div>
 
-          {error && <p className="px-5 pb-2 text-center text-xs text-brick">{error}</p>}
+          {error && <p className="px-5 py-2 text-center text-xs text-brick">{error}</p>}
 
-          <div className="flex items-center justify-center gap-4 border-t border-border p-5">
+          <div className="flex items-center justify-center gap-6 border-t border-border p-5">
             <button
               onClick={toggleMute}
               aria-label={muted ? "Unmute" : "Mute"}
@@ -348,24 +360,11 @@ export default function CallPanel({
             </button>
 
             <button
-              onPointerDown={startTranslateRecording}
-              onPointerUp={stopTranslateRecording}
-              onPointerLeave={() => recording && stopTranslateRecording()}
-              disabled={translating || state !== "connected"}
-              className={`flex h-16 flex-1 max-w-[200px] items-center justify-center gap-2 text-sm font-medium transition-colors disabled:opacity-40 ${
-                recording ? "bg-brick text-white" : "bg-saffron text-white hover:bg-saffron-light"
-              }`}
-            >
-              <Send size={16} />
-              {recording ? "Listening…" : translating ? "Translating…" : "Hold to translate"}
-            </button>
-
-            <button
               onClick={hangUp}
               aria-label="Hang up"
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-brick text-white hover:bg-brick/90"
+              className="flex h-14 w-14 items-center justify-center rounded-full bg-brick text-white hover:bg-brick/90"
             >
-              <PhoneOff size={18} />
+              <PhoneOff size={20} />
             </button>
           </div>
         </motion.div>

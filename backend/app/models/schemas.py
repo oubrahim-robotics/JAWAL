@@ -91,6 +91,15 @@ class TranslateResult(BaseModel):
     to_language: LanguageCode
 
 
+class TextTranslateRequest(BaseModel):
+    text: str
+    to_language: LanguageCode
+
+
+class TextTranslateResult(BaseModel):
+    translated_text: str
+
+
 class ChatTurn(BaseModel):
     role: Literal["user", "assistant"]
     content: str

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
-from app.models.schemas import LanguageCode, TranslateResult
+from app.models.schemas import LanguageCode, TextTranslateRequest, TextTranslateResult, TranslateResult
 from app.services import translator, tts
 
 router = APIRouter(prefix="/api/translate", tags=["translate"])
@@ -43,3 +43,17 @@ async def translate_speech(
         audio_url=f"/audio/{audio_filename}",
         to_language=to_language,
     )
+
+
+@router.post("/text", response_model=TextTranslateResult)
+async def translate_text_only(payload: TextTranslateRequest):
+    """Text-only translation for live captions — the browser's own speech recognition
+    already produced the transcript, so no audio round-trip or TTS is needed here."""
+    text = payload.text.strip()
+    if not text:
+        raise HTTPException(status_code=400, detail="No text to translate.")
+    try:
+        translated = await translator.translate_text(text, payload.to_language)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Translation failed: {exc}") from exc
+    return TextTranslateResult(translated_text=translated)
