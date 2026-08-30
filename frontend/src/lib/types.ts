@@ -63,6 +63,7 @@ export interface AuthUser {
   displayName: string;
   xp: number;
   badges: string[];
+  plan?: "FREE" | "PLUS" | "PREMIUM";
 }
 
 export interface ScanRecordDTO {
