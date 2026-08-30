@@ -21,7 +21,15 @@ const fade = {
   transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as const },
 };
 
-export default function DemoScanApp() {
+export default function DemoScanApp({
+  onResult,
+  continueLabel,
+  onContinue,
+}: {
+  onResult?: (result: ScanResult) => void;
+  continueLabel?: string;
+  onContinue?: () => void;
+} = {}) {
   const { user, setUser } = useAuth();
   const { dict: t } = useLocale();
   const [view, setView] = useState<ViewState>("pick");
@@ -65,6 +73,7 @@ export default function DemoScanApp() {
       setResult(scanResult);
       setAudioUrl(resolveAudioUrl(scanResult.audio_url));
       setView("result");
+      onResult?.(scanResult);
     } catch (err) {
       setErrorMessage(err instanceof Error ? err.message : t.scanApp.demoUnavailable);
       setView("error");
@@ -84,6 +93,14 @@ export default function DemoScanApp() {
         {view === "result" && result ? (
           <motion.div key="result" {...fade} className="w-full flex flex-col items-center gap-4">
             <ResultCard result={result} audioUrl={audioUrl} isNewBadge={isNewBadge} onScanAgain={reset} />
+            {onContinue && (
+              <button
+                onClick={onContinue}
+                className="w-full max-w-sm bg-cobalt py-3.5 text-sm font-medium text-white hover:bg-cobalt-light transition-colors"
+              >
+                {continueLabel ?? "Continue"}
+              </button>
+            )}
             {!user && (
               <div className="w-full max-w-sm border border-dashed border-cobalt px-4 py-3 text-center">
                 <p className="text-sm">

@@ -1,5 +1,5 @@
 import Reveal from "@/components/Reveal";
-import DemoScanApp from "@/components/DemoScanApp";
+import DemoJourney from "@/components/DemoJourney";
 import { getServerDictionary } from "@/i18n/server";
 
 export default async function DemoPage() {
@@ -27,7 +27,7 @@ export default async function DemoPage() {
 
       <section className="px-5 pb-24">
         <Reveal delay={0.2}>
-          <DemoScanApp />
+          <DemoJourney />
         </Reveal>
       </section>
     </main>

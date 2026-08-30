@@ -90,6 +90,14 @@ export default function RegisterPage() {
             {t.auth.register.loginLink}
           </Link>
         </p>
+
+        <p className="text-center text-sm text-muted border-t border-border pt-5">
+          Just exploring?{" "}
+          <Link href="/demo" className="text-cobalt underline underline-offset-4">
+            Try the full demo
+          </Link>{" "}
+          — no account needed.
+        </p>
       </form>
     </AuthSplit>
   );
