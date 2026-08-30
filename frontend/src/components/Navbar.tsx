@@ -75,6 +75,14 @@ export default function Navbar() {
     setMounted(true);
   }, []);
 
+  const NAV_TOUR_TOKEN: Record<string, string> = {
+    "/scan": "nav-scan",
+    "/plan": "nav-plan",
+    "/guides": "nav-guides",
+    "/stays": "nav-stays",
+    "/services": "nav-services",
+  };
+
   const NAV_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
     { href: "/", label: t.nav.home, icon: Home },
     { href: "/demo", label: t.nav.demo, icon: Sparkles },
@@ -118,6 +126,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              data-tour={NAV_TOUR_TOKEN[link.href]}
               className={`rounded-full px-3.5 py-2 transition-all ${
                 pathname === link.href ? "bg-foreground text-surface" : "text-muted hover:bg-surface-raised hover:text-foreground"
               }`}
@@ -156,7 +165,9 @@ export default function Navbar() {
             {t.nav.emergency}
           </a>
 
-          <LanguageSwitcher />
+          <span data-tour="nav-lang">
+            <LanguageSwitcher />
+          </span>
 
           {!loading && !otherAccountLoading && !user && !otherAccount && (
             <>
@@ -165,6 +176,7 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/register"
+                data-tour="nav-account"
                 className="hidden md:inline-block rounded-full bg-cobalt px-5 py-2.5 text-sm font-medium text-white hover:bg-cobalt-light transition-colors"
               >
                 {t.nav.signup}
@@ -172,7 +184,7 @@ export default function Navbar() {
             </>
           )}
           {!loading && user && (
-            <div className="relative hidden md:block">
+            <div className="relative hidden md:block" data-tour="nav-account">
               <button
                 onClick={() => setMenuOpen((v) => !v)}
                 className="flex items-center gap-2 border border-border px-3 py-1.5 text-sm hover:border-border-strong transition-colors"

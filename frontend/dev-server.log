@@ -6,10 +6,8 @@
 - Local:         http://localhost:3000
 - Network:       http://100.96.159.8:3000
 - Environments: .env.local, .env
-✓ Ready in 9.6s
-✓ Running next.config.ts took 578ms
-⚠ Slow filesystem detected. The benchmark took 228ms. If \\?\D:\projects\ATHAR\frontend\.next\dev is a network drive, consider moving it to a local folder.
-See more: https://nextjs.org/docs/app/guides/local-development
+✓ Ready in 557ms
+✓ Running next.config.ts took 48ms
 
- GET /demo 200 in 3.0s (next.js: 1733ms, application-code: 1284ms)
- GET /register 200 in 85ms (next.js: 32ms, application-code: 53ms)
+⚠ Slow filesystem detected. The benchmark took 758ms. If \\?\D:\projects\ATHAR\frontend\.next\dev is a network drive, consider moving it to a local folder.
+See more: https://nextjs.org/docs/app/guides/local-development

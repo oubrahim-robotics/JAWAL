@@ -7,6 +7,9 @@ import Navbar from "@/components/Navbar";
 import BottomNav from "@/components/BottomNav";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import ChatAssistant from "@/components/ChatAssistant";
+import TourProvider from "@/components/TourProvider";
+import TourOverlay from "@/components/TourOverlay";
+import TourLauncher from "@/components/TourLauncher";
 import { LOCALE_META } from "@/i18n/config";
 import { getServerLocale } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/session";
@@ -58,11 +61,15 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ServiceWorkerRegistration />
         <LocaleProvider initialLocale={locale}>
           <AuthProvider initialUser={user}>
-            <Navbar />
-            {children}
-            <ChatAssistant />
-            <BackgroundMusic />
-            <BottomNav />
+            <TourProvider>
+              <Navbar />
+              {children}
+              <ChatAssistant />
+              <BackgroundMusic />
+              <BottomNav />
+              <TourOverlay />
+              <TourLauncher />
+            </TourProvider>
           </AuthProvider>
         </LocaleProvider>
       </body>
