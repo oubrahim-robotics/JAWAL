@@ -91,7 +91,13 @@ const PAGE_TOURS: TourDef[] = [
 ];
 
 const STORAGE_PREFIX = "jowal_tour_v1_seen_";
-const EXCLUDED_PREFIXES = ["/admin", "/guide", "/host", "/provider", "/checkout", "/login"];
+// Roots for other account types' dashboards (guide/host/provider/admin) plus auth/checkout flows.
+// Matched as exact-path-or-subpath so "/guide" doesn't also swallow the "/guides" tourist marketplace.
+const EXCLUDED_ROOTS = ["/admin", "/guide", "/host", "/provider", "/checkout", "/login"];
+
+function isExcludedPath(pathname: string): boolean {
+  return EXCLUDED_ROOTS.some((root) => pathname === root || pathname.startsWith(root + "/"));
+}
 
 function isSeen(id: string): boolean {
   try {
@@ -136,7 +142,7 @@ export default function TourProvider({ children }: { children: React.ReactNode }
   const [available, setAvailable] = useState(false);
   const [hint, setHint] = useState<TourDef | null>(null);
 
-  const eligiblePath = !EXCLUDED_PREFIXES.some((p) => pathname?.startsWith(p));
+  const eligiblePath = !!pathname && !isExcludedPath(pathname);
 
   // Global first-visit tour: fires once, ever, on whichever eligible page loads first.
   useEffect(() => {
