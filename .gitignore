@@ -8,3 +8,7 @@ node_modules/
 out/
 .DS_Store
 TEST_ACCOUNTS.md
+/backend/backend.log
+/frontend/dev-server.log
+D:\projects\ATHAR\frontend\dev-server.log
+D:\projects\ATHAR\backend\backend.log
