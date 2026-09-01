@@ -175,7 +175,7 @@ export default function IncomingCallWatcher() {
             <PhoneIncoming size={36} />
           </motion.span>
           <div className="text-center">
-            <p className="text-sm text-white/60">Incoming call</p>
+            <p className="text-sm text-white/60">Wants to talk with live translation</p>
             <p className="mt-1 font-display text-3xl">{ringing.otherPartyName}</p>
           </div>
           <div className="flex items-center gap-6">

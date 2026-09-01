@@ -96,12 +96,20 @@ export default function CallPanel({
 
   useEffect(() => {
     activeRef.current = true;
+    // Scoped to this socket: React StrictMode mounts effects twice in dev, and the
+    // teardown close() fires onerror on the discarded socket. Without this guard the
+    // dead socket paints a scary "couldn't reach the server" over a healthy session.
+    let disposed = false;
     const ws = new WebSocket(`${WS_BASE}/api/call/ws/${roomId}`);
     wsRef.current = ws;
 
-    ws.onopen = () => setState((s) => (s === "connecting" ? "waiting" : s));
+    ws.onopen = () => {
+      if (disposed) return;
+      setState((s) => (s === "connecting" ? "waiting" : s));
+    };
 
     ws.onmessage = (event) => {
+      if (disposed) return;
       const msg = JSON.parse(event.data);
       if (msg.type === "peer-joined" || msg.type === "hello") {
         setState("live");
@@ -121,11 +129,13 @@ export default function CallPanel({
     };
 
     ws.onerror = () => {
+      if (disposed) return;
       setError("Couldn't reach the translation server.");
       setState("error");
     };
 
     return () => {
+      disposed = true;
       activeRef.current = false;
       recognitionRef.current?.stop();
       ws.close();

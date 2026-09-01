@@ -11,14 +11,8 @@ COPY . .
 # container startup, so they must arrive as build args here, not just as runtime env.
 ARG NEXT_PUBLIC_API_URL
 ARG NEXT_PUBLIC_SITE_URL
-ARG NEXT_PUBLIC_TURN_URL
-ARG NEXT_PUBLIC_TURN_USERNAME
-ARG NEXT_PUBLIC_TURN_CREDENTIAL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
-ENV NEXT_PUBLIC_TURN_URL=$NEXT_PUBLIC_TURN_URL
-ENV NEXT_PUBLIC_TURN_USERNAME=$NEXT_PUBLIC_TURN_USERNAME
-ENV NEXT_PUBLIC_TURN_CREDENTIAL=$NEXT_PUBLIC_TURN_CREDENTIAL
 # Generates the Prisma client's query engine for this container's Linux platform,
 # separate from whatever engine a developer's machine generated locally.
 RUN npx prisma generate

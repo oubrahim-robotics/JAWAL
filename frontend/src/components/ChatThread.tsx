@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Phone, PhoneIncoming, PhoneOff, Send } from "lucide-react";
+import { ArrowLeft, Languages, Phone, PhoneIncoming, PhoneOff, Send } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { fetchMessages, sendMessage } from "@/lib/guideApi";
 import { fetchServiceMessages, sendServiceMessage } from "@/lib/providerApi";
@@ -204,9 +204,10 @@ export default function ChatThread({
           <button
             onClick={() => setCallOpen(true)}
             className="flex h-10 w-10 items-center justify-center rounded-full bg-cobalt text-white hover:bg-cobalt/90 transition-colors"
-            aria-label="Start call"
+            aria-label="Start live translation"
+            title="Live translation"
           >
-            <Phone size={17} />
+            <Languages size={17} />
           </button>
         )}
       </header>
@@ -268,7 +269,7 @@ export default function ChatThread({
               <PhoneIncoming size={36} />
             </motion.span>
             <div className="text-center">
-              <p className="text-sm text-white/60">Incoming call</p>
+              <p className="text-sm text-white/60">Wants to talk with live translation</p>
               <p className="mt-1 font-display text-3xl">{otherPartyName}</p>
             </div>
             <div className="flex items-center gap-6">
