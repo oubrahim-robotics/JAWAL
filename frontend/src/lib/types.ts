@@ -54,7 +54,7 @@ export interface ChatTurn {
 export interface ScanChatResult {
   question: string;
   answer: string;
-  audio_url: string;
+  audio_url: string | null;
 }
 
 export interface AuthUser {

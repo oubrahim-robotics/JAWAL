@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Award, Compass, History, Layers3, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { ScanResult } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
+import { speakText } from "@/lib/speech";
 import LandmarkGallery from "./LandmarkGallery";
 import LandmarkChat from "./LandmarkChat";
 
@@ -28,6 +29,15 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
 
   function togglePlay() {
     const audio = audioRef.current;
+    if (!audioUrl) {
+      if (isPlaying && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        setIsPlaying(false);
+      } else {
+        setIsPlaying(speakText(result.narrative_script, result.language, () => setIsPlaying(false)));
+      }
+      return;
+    }
     if (!audio) return;
     if (audio.paused) {
       audio.play();
@@ -92,7 +102,6 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
         </motion.div>
       )}
 
-      {audioUrl && (
         <div className="panel-raised p-6"><p className="eyebrow mb-4 text-sm text-cobalt">Audio guide</p><div className="flex items-center gap-4">
           <button
             onClick={togglePlay}
@@ -104,7 +113,7 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
           <div className="flex-1">
             <p className="text-sm">{t.resultCard.listen}</p>
             <p className="text-xs text-muted">
-              {t.resultCard.narratedBy} {result.persona}
+              {audioUrl ? `${t.resultCard.narratedBy} ${result.persona}` : "Using your browser's voice"}
             </p>
           </div>
           {isPlaying && (
@@ -119,15 +128,14 @@ export default function ResultCard({ result, audioUrl, isNewBadge, onScanAgain }
               ))}
             </div>
           )}
-          <audio
+          {audioUrl && <audio
             ref={audioRef}
             src={audioUrl}
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             onEnded={() => setIsPlaying(false)}
-          /></div>
+          />}</div>
         </div>
-      )}
       <LandmarkChat result={result} />
       <button
         onClick={onScanAgain}

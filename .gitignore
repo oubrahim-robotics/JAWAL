@@ -2,6 +2,7 @@ venv/
 __pycache__/
 *.pyc
 .env
+frontend/.env.local
 backend/app/data/audio_cache/*.mp3
 node_modules/
 .next/

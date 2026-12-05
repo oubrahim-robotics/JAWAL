@@ -1,4 +1,5 @@
 import json
+import logging
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
@@ -7,6 +8,7 @@ from app.services import landmark_chat, translator, tts, vision
 from app.services.database import find_landmark_by_name
 
 router = APIRouter(prefix="/api", tags=["scan"])
+logger = logging.getLogger(__name__)
 
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
@@ -37,11 +39,12 @@ async def scan(
 
     matched = find_landmark_by_name(result["landmark_name"])
 
+    audio_url = None
     try:
         audio_filename = await tts.synthesize(result["narrative_script"], language)
         audio_url = f"/audio/{audio_filename}"
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Audio synthesis failed: {exc}") from exc
+        logger.warning("Scan narration synthesis failed (%s)", type(exc).__name__)
 
     return ScanResult(
         **result,
@@ -103,9 +106,11 @@ async def scan_chat(
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"Couldn't reach {persona}: {exc}") from exc
 
+    audio_url = None
     try:
         audio_filename = await tts.synthesize(answer, language)
+        audio_url = f"/audio/{audio_filename}"
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Speech synthesis failed: {exc}") from exc
+        logger.warning("Voice answer synthesis failed (%s)", type(exc).__name__)
 
-    return ScanChatResult(question=question, answer=answer, audio_url=f"/audio/{audio_filename}")
+    return ScanChatResult(question=question, answer=answer, audio_url=audio_url)

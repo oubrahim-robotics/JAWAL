@@ -21,7 +21,8 @@ Fill in real values:
 - `POSTGRES_PASSWORD`: any strong password (this is a dedicated Postgres instance just for Jawal, isolated from your other apps' databases).
 - `JWT_SECRET`: `openssl rand -hex 32`
 - `ADMIN_PASSWORD`: the one-time key you'll use once at `/admin/setup` to create the first admin account (not a regular login password after that).
-- `OPENAI_API_KEY`: your real key (used by the trip planner and the AI scan feature).
+- `OPENAI_API_KEY`: your real key (used by the chatbot, trip planner, and AI scan feature).
+- `OPENAI_MODEL`: optional model override for the chatbot (defaults to `gpt-4o-mini`).
 - `NEXT_PUBLIC_API_URL` / `NEXT_PUBLIC_SITE_URL`: leave as `https://jawal.techermanos.org` unless the domain changes.
 
 `.env` is git-ignored, keep it off the repo.

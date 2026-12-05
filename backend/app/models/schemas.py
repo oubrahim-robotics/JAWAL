@@ -108,4 +108,4 @@ class ChatTurn(BaseModel):
 class ScanChatResult(BaseModel):
     question: str
     answer: str
-    audio_url: str
+    audio_url: str | None = None

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Mic, Play, Square, Volume2 } from "lucide-react";
 import { askLandmark, resolveAudioUrl } from "@/lib/api";
+import { speakText } from "@/lib/speech";
 import { ChatTurn, LanguageCode, ScanResult } from "@/lib/types";
 
 interface Turn extends ChatTurn {
@@ -97,6 +98,16 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
     });
   }
 
+  function playTurn(turn: Turn) {
+    if (turn.audioUrl) {
+      play(turn.audioUrl);
+      return;
+    }
+    if (!speakText(turn.content, result.language as LanguageCode)) {
+      setError("Audio playback is unavailable in this browser. You can still read the answer.");
+    }
+  }
+
   async function handleAsk() {
     setRecording(false);
     const heldMs = Date.now() - startedAtRef.current;
@@ -123,13 +134,15 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
         result.language as LanguageCode,
         turns.map(({ role, content }) => ({ role, content }))
       );
-      const answerAudio = resolveAudioUrl(response.audio_url) ?? response.audio_url;
+      const answerAudio = response.audio_url
+        ? resolveAudioUrl(response.audio_url) ?? response.audio_url
+        : undefined;
       setTurns((prev) => [
         ...prev,
         { role: "user", content: response.question },
         { role: "assistant", content: response.answer, audioUrl: answerAudio },
       ]);
-      play(answerAudio);
+      if (answerAudio) play(answerAudio);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Couldn't get an answer, try again.");
     } finally {
@@ -156,13 +169,13 @@ export default function LandmarkChat({ result }: { result: ScanResult }) {
             >
               <p className="text-[10px] uppercase tracking-wide text-muted">{turn.role === "user" ? "You asked" : result.persona}</p>
               <div className={`mt-0.5 flex max-w-[90%] items-start gap-2 border px-3.5 py-2 ${turn.role === "user" ? "border-cobalt bg-cobalt/5" : "border-saffron bg-saffron/5"}`}>
-                {turn.audioUrl && (
+                {turn.role === "assistant" && (
                   <button
-                    onClick={() => play(turn.audioUrl!)}
-                    aria-label="Play answer"
+                    onClick={() => playTurn(turn)}
+                    aria-label={turn.audioUrl ? "Play answer" : "Read answer aloud"}
                     className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-saffron text-white hover:bg-saffron-light"
                   >
-                    <Play size={11} fill="currentColor" />
+                    {turn.audioUrl ? <Play size={11} fill="currentColor" /> : <Volume2 size={12} />}
                   </button>
                 )}
                 <span className="flex-1">{turn.content}</span>

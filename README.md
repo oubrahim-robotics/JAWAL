@@ -8,7 +8,7 @@ AI-powered PWA that turns a phone camera into a cultural lens for Casablanca's h
 
 - **Frontend**: Next.js 16 (App Router) + Tailwind. Landing page, camera capture UI, auth pages, profile. [frontend/](frontend/)
 - **Accounts & gamification**: Postgres + Prisma, owned entirely by the Next.js app (email/password auth, JWT session cookie, XP/badges/scan history tied to the account). [frontend/prisma/schema.prisma](frontend/prisma/schema.prisma)
-- **AI backend**: FastAPI, stateless. GPT-4o-mini vision for classification + structured JSON, Edge-TTS for free neural narration. [backend/](backend/)
+- **AI backend**: FastAPI, stateless. GPT-4o-mini vision for classification + structured JSON, Edge-TTS for free neural narration. The Next.js app also uses OpenAI for its travel chatbot. [backend/](backend/)
 - **Grounding DB**: [backend/app/data/landmarks.json](backend/app/data/landmarks.json), real Casablanca landmarks/craft facts the AI is anchored to, to prevent hallucination
 - **Demo Mode failsafe**: [backend/app/data/demo/scans.json](backend/app/data/demo/scans.json) + pre-generated MP3s, zero network calls, can't fail on venue Wi-Fi
 
@@ -61,7 +61,7 @@ Open http://localhost:3000. Config lives in two files (both git-ignored):
 
 ## Two AI modes (inside `/scan`)
 
-- **Live mode**: camera/upload → FastAPI `POST /api/scan` → GPT-4o-mini vision classifies Macro/Micro, extracts facts (grounded against the landmarks DB), writes a persona narrative script → Edge-TTS synthesizes audio → returned to the app → recorded to the account via `POST /api/scans` (Next.js/Prisma).
+- **Live mode**: camera/upload → FastAPI `POST /api/scan` → GPT-4o-mini vision classifies Macro/Micro, extracts facts (grounded against the landmarks DB), writes a persona narrative script → Edge-TTS synthesizes audio → returned to the app → recorded to the account via `POST /api/scans` (Next.js/Prisma). The Jwala chat assistant calls OpenAI from the Next.js server using `OPENAI_API_KEY`.
 - **Demo Mode** (toggle in the UI): picks from a fixed landmark list, hits FastAPI `GET /api/demo/scan`, returns pre-cached JSON + a pre-generated static MP3. No OpenAI call, no live TTS call, safe for the live pitch. Still recorded to the account the same way.
 
 ## Pitch script coverage
